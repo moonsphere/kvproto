@@ -15,816 +15,6 @@ typedef struct kvproto_bytes_view {
     size_t len;
 } kvproto_bytes_view;
 
-typedef struct kvproto_slice_bool {
-    bool *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_bool;
-
-typedef struct kvproto_slice_int32_t {
-    int32_t *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_int32_t;
-
-typedef struct kvproto_slice_kvproto_bytes_view {
-    kvproto_bytes_view *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_kvproto_bytes_view;
-
-typedef struct kvproto_slice_kvproto_string_view {
-    kvproto_string_view *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_kvproto_string_view;
-
-typedef struct kvproto_slice_ptrBackupRange {
-    backup_BackupRange * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrBackupRange;
-
-typedef struct kvproto_slice_ptrBatchCommandsRequest_Request {
-    tikvpb_BatchCommandsRequest_Request * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrBatchCommandsRequest_Request;
-
-typedef struct kvproto_slice_ptrBatchCommandsResponse_Response {
-    tikvpb_BatchCommandsResponse_Response * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrBatchCommandsResponse_Response;
-
-typedef struct kvproto_slice_ptrChangePeer {
-    pdpb_ChangePeer * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrChangePeer;
-
-typedef struct kvproto_slice_ptrChangePeerRequest {
-    raft_cmdpb_ChangePeerRequest * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrChangePeerRequest;
-
-typedef struct kvproto_slice_ptrCommandRequest {
-    enginepb_CommandRequest * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrCommandRequest;
-
-typedef struct kvproto_slice_ptrCommandResponse {
-    enginepb_CommandResponse * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrCommandResponse;
-
-typedef struct kvproto_slice_ptrConfigEntry {
-    configpb_ConfigEntry * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrConfigEntry;
-
-typedef struct kvproto_slice_ptrDataFileGroup {
-    backup_DataFileGroup * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrDataFileGroup;
-
-typedef struct kvproto_slice_ptrDataFileInfo {
-    backup_DataFileInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrDataFileInfo;
-
-typedef struct kvproto_slice_ptrDeleteSpansOfFile {
-    backup_DeleteSpansOfFile * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrDeleteSpansOfFile;
-
-typedef struct kvproto_slice_ptrDemoteFailedVoters {
-    pdpb_DemoteFailedVoters * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrDemoteFailedVoters;
-
-typedef struct kvproto_slice_ptrDfsStatItem {
-    pdpb_DfsStatItem * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrDfsStatItem;
-
-typedef struct kvproto_slice_ptrEncryptedContent {
-    encryptionpb_EncryptedContent * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrEncryptedContent;
-
-typedef struct kvproto_slice_ptrEvent {
-    cdcpb_Event * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrEvent;
-
-typedef struct kvproto_slice_ptrEvent_Row {
-    cdcpb_Event_Row * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrEvent_Row;
-
-typedef struct kvproto_slice_ptrFile {
-    backup_File * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrFile;
-
-typedef struct kvproto_slice_ptrFlushEvent {
-    logbackup_FlushEvent * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrFlushEvent;
-
-typedef struct kvproto_slice_ptrFlushResult {
-    logbackup_FlushResult * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrFlushResult;
-
-typedef struct kvproto_slice_ptrGCBarrierInfo {
-    pdpb_GCBarrierInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGCBarrierInfo;
-
-typedef struct kvproto_slice_ptrGCSafePointV2 {
-    pdpb_GCSafePointV2 * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGCSafePointV2;
-
-typedef struct kvproto_slice_ptrGCState {
-    pdpb_GCState * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGCState;
-
-typedef struct kvproto_slice_ptrGetRangePropertiesResponse_RangeProperty {
-    debugpb_GetRangePropertiesResponse_RangeProperty * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGetRangePropertiesResponse_RangeProperty;
-
-typedef struct kvproto_slice_ptrGlobalConfigItem {
-    pdpb_GlobalConfigItem * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGlobalConfigItem;
-
-typedef struct kvproto_slice_ptrGlobalGCBarrierInfo {
-    pdpb_GlobalGCBarrierInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGlobalGCBarrierInfo;
-
-typedef struct kvproto_slice_ptrGrantedRUTokenBucket {
-    resource_manager_GrantedRUTokenBucket * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGrantedRUTokenBucket;
-
-typedef struct kvproto_slice_ptrGrantedRawResourceTokenBucket {
-    resource_manager_GrantedRawResourceTokenBucket * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGrantedRawResourceTokenBucket;
-
-typedef struct kvproto_slice_ptrGroupTagRecordItem {
-    resource_usage_agent_GroupTagRecordItem * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrGroupTagRecordItem;
-
-typedef struct kvproto_slice_ptrIDMap {
-    backup_IDMap * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrIDMap;
-
-typedef struct kvproto_slice_ptrKVMeta {
-    import_sstpb_KVMeta * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKVMeta;
-
-typedef struct kvproto_slice_ptrKVPair {
-    import_kvpb_KVPair * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKVPair;
-
-typedef struct kvproto_slice_ptrKeyError {
-    kvrpcpb_KeyError * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKeyError;
-
-typedef struct kvproto_slice_ptrKeyRange {
-    coprocessor_KeyRange * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKeyRange;
-
-typedef struct kvproto_slice_ptrKeySpace {
-    gcpb_KeySpace * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKeySpace;
-
-typedef struct kvproto_slice_ptrKeyValue {
-    meta_storagepb_KeyValue * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKeyValue;
-
-typedef struct kvproto_slice_ptrKeyspaceGroupMember {
-    tsopb_KeyspaceGroupMember * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKeyspaceGroupMember;
-
-typedef struct kvproto_slice_ptrKeyspaceMeta {
-    keyspacepb_KeyspaceMeta * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKeyspaceMeta;
-
-typedef struct kvproto_slice_ptrKvPair {
-    import_sstpb_KvPair * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrKvPair;
-
-typedef struct kvproto_slice_ptrLeaderInfo {
-    kvrpcpb_LeaderInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrLeaderInfo;
-
-typedef struct kvproto_slice_ptrListFailPointsResponse_Entry {
-    debugpb_ListFailPointsResponse_Entry * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrListFailPointsResponse_Entry;
-
-typedef struct kvproto_slice_ptrLocalConfig {
-    configpb_LocalConfig * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrLocalConfig;
-
-typedef struct kvproto_slice_ptrLockInfo {
-    kvrpcpb_LockInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrLockInfo;
-
-typedef struct kvproto_slice_ptrLogFileCompaction {
-    backup_LogFileCompaction * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrLogFileCompaction;
-
-typedef struct kvproto_slice_ptrLogFileSubcompaction {
-    backup_LogFileSubcompaction * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrLogFileSubcompaction;
-
-typedef struct kvproto_slice_ptrLogMessage {
-    diagnosticspb_LogMessage * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrLogMessage;
-
-typedef struct kvproto_slice_ptrMember {
-    pdpb_Member * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrMember;
-
-typedef struct kvproto_slice_ptrMergedRecord {
-    raft_serverpb_MergedRecord * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrMergedRecord;
-
-typedef struct kvproto_slice_ptrMetaEdit {
-    backup_MetaEdit * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrMetaEdit;
-
-typedef struct kvproto_slice_ptrMutation {
-    import_kvpb_Mutation * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrMutation;
-
-typedef struct kvproto_slice_ptrMvccDebugInfo {
-    kvrpcpb_MvccDebugInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrMvccDebugInfo;
-
-typedef struct kvproto_slice_ptrMvccValue {
-    kvrpcpb_MvccValue * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrMvccValue;
-
-typedef struct kvproto_slice_ptrMvccWrite {
-    kvrpcpb_MvccWrite * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrMvccWrite;
-
-typedef struct kvproto_slice_ptrPair {
-    import_sstpb_Pair * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPair;
-
-typedef struct kvproto_slice_ptrPeer {
-    metapb_Peer * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPeer;
-
-typedef struct kvproto_slice_ptrPeerReport {
-    pdpb_PeerReport * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPeerReport;
-
-typedef struct kvproto_slice_ptrPeerStat {
-    pdpb_PeerStat * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPeerStat;
-
-typedef struct kvproto_slice_ptrPeerStats {
-    pdpb_PeerStats * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPeerStats;
-
-typedef struct kvproto_slice_ptrPeers {
-    pdpb_Peers * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPeers;
-
-typedef struct kvproto_slice_ptrPeersStats {
-    pdpb_PeersStats * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPeersStats;
-
-typedef struct kvproto_slice_ptrPessimisticLockKeyResult {
-    kvrpcpb_PessimisticLockKeyResult * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPessimisticLockKeyResult;
-
-typedef struct kvproto_slice_ptrPitrDBMap {
-    backup_PitrDBMap * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPitrDBMap;
-
-typedef struct kvproto_slice_ptrPitrTableMap {
-    backup_PitrTableMap * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPitrTableMap;
-
-typedef struct kvproto_slice_ptrPlacementPolicy {
-    backup_PlacementPolicy * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPlacementPolicy;
-
-typedef struct kvproto_slice_ptrPrewriteRequest_ForUpdateTSConstraint {
-    kvrpcpb_PrewriteRequest_ForUpdateTSConstraint * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrPrewriteRequest_ForUpdateTSConstraint;
-
-typedef struct kvproto_slice_ptrProperty {
-    debugpb_Property * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrProperty;
-
-typedef struct kvproto_slice_ptrRange {
-    import_sstpb_Range * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRange;
-
-typedef struct kvproto_slice_ptrRawRange {
-    backup_RawRange * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRawRange;
-
-typedef struct kvproto_slice_ptrRawResourceItem {
-    resource_manager_RawResourceItem * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRawResourceItem;
-
-typedef struct kvproto_slice_ptrRecordPair {
-    pdpb_RecordPair * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRecordPair;
-
-typedef struct kvproto_slice_ptrRegion {
-    pdpb_Region * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRegion;
-
-typedef struct kvproto_slice_ptrRegionCheckpoint {
-    logbackup_RegionCheckpoint * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRegionCheckpoint;
-
-typedef struct kvproto_slice_ptrRegionIdentity {
-    logbackup_RegionIdentity * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRegionIdentity;
-
-typedef struct kvproto_slice_ptrRegionInfo {
-    coprocessor_RegionInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRegionInfo;
-
-typedef struct kvproto_slice_ptrRegionMetaHint {
-    backup_RegionMetaHint * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRegionMetaHint;
-
-typedef struct kvproto_slice_ptrRegionSizeResponse_Entry {
-    debugpb_RegionSizeResponse_Entry * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRegionSizeResponse_Entry;
-
-typedef struct kvproto_slice_ptrRegionStat {
-    pdpb_RegionStat * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRegionStat;
-
-typedef struct kvproto_slice_ptrRemoteParentSpan {
-    tracepb_RemoteParentSpan * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRemoteParentSpan;
-
-typedef struct kvproto_slice_ptrReplaceLockByKeyItem {
-    deadlock_ReplaceLockByKeyItem * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrReplaceLockByKeyItem;
-
-typedef struct kvproto_slice_ptrRequest {
-    raft_cmdpb_Request * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRequest;
-
-typedef struct kvproto_slice_ptrRequestUnitItem {
-    resource_manager_RequestUnitItem * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRequestUnitItem;
-
-typedef struct kvproto_slice_ptrResourceGroup {
-    resource_manager_ResourceGroup * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrResourceGroup;
-
-typedef struct kvproto_slice_ptrResponse {
-    raft_cmdpb_Response * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrResponse;
-
-typedef struct kvproto_slice_ptrRewriteRule {
-    import_sstpb_RewriteRule * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRewriteRule;
-
-typedef struct kvproto_slice_ptrRewrittenTableID {
-    backup_RewrittenTableID * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrRewrittenTableID;
-
-typedef struct kvproto_slice_ptrSSTMeta {
-    import_sstpb_SSTMeta * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSSTMeta;
-
-typedef struct kvproto_slice_ptrSafePointEvent {
-    pdpb_SafePointEvent * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSafePointEvent;
-
-typedef struct kvproto_slice_ptrSchema {
-    backup_Schema * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSchema;
-
-typedef struct kvproto_slice_ptrServerInfoItem {
-    diagnosticspb_ServerInfoItem * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrServerInfoItem;
-
-typedef struct kvproto_slice_ptrServerInfoPair {
-    diagnosticspb_ServerInfoPair * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrServerInfoPair;
-
-typedef struct kvproto_slice_ptrShardInfo {
-    coprocessor_ShardInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrShardInfo;
-
-typedef struct kvproto_slice_ptrSnapshotCFFile {
-    raft_serverpb_SnapshotCFFile * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSnapshotCFFile;
-
-typedef struct kvproto_slice_ptrSnapshotStat {
-    pdpb_SnapshotStat * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSnapshotStat;
-
-typedef struct kvproto_slice_ptrSortedSubRanges {
-    backup_SortedSubRanges * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSortedSubRanges;
-
-typedef struct kvproto_slice_ptrSpan {
-    backup_Span * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSpan;
-
-typedef struct kvproto_slice_ptrSpansOfFile {
-    backup_SpansOfFile * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSpansOfFile;
-
-typedef struct kvproto_slice_ptrSplitID {
-    pdpb_SplitID * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSplitID;
-
-typedef struct kvproto_slice_ptrSplitRequest {
-    raft_cmdpb_SplitRequest * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSplitRequest;
-
-typedef struct kvproto_slice_ptrStatsBlock {
-    backup_StatsBlock * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrStatsBlock;
-
-typedef struct kvproto_slice_ptrStatsFileIndex {
-    backup_StatsFileIndex * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrStatsFileIndex;
-
-typedef struct kvproto_slice_ptrStoreBatchTask {
-    coprocessor_StoreBatchTask * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrStoreBatchTask;
-
-typedef struct kvproto_slice_ptrStoreBatchTaskResponse {
-    coprocessor_StoreBatchTaskResponse * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrStoreBatchTaskResponse;
-
-typedef struct kvproto_slice_ptrStoreLabel {
-    metapb_StoreLabel * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrStoreLabel;
-
-typedef struct kvproto_slice_ptrSwitchWitness {
-    pdpb_SwitchWitness * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSwitchWitness;
-
-typedef struct kvproto_slice_ptrSwitchWitnessRequest {
-    raft_cmdpb_SwitchWitnessRequest * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrSwitchWitnessRequest;
-
-typedef struct kvproto_slice_ptrTableMeta {
-    backup_TableMeta * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTableMeta;
-
-typedef struct kvproto_slice_ptrTableRegions {
-    coprocessor_TableRegions * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTableRegions;
-
-typedef struct kvproto_slice_ptrTableShardInfos {
-    coprocessor_TableShardInfos * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTableShardInfos;
-
-typedef struct kvproto_slice_ptrTabletSnapshotFileMeta {
-    raft_serverpb_TabletSnapshotFileMeta * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTabletSnapshotFileMeta;
-
-typedef struct kvproto_slice_ptrTokenBucketRequest {
-    resource_manager_TokenBucketRequest * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTokenBucketRequest;
-
-typedef struct kvproto_slice_ptrTokenBucketResponse {
-    resource_manager_TokenBucketResponse * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTokenBucketResponse;
-
-typedef struct kvproto_slice_ptrTxnInfo {
-    cdcpb_TxnInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTxnInfo;
-
-typedef struct kvproto_slice_ptrTxnStatus {
-    cdcpb_TxnStatus * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrTxnStatus;
-
-typedef struct kvproto_slice_ptrWaitForEntry {
-    deadlock_WaitForEntry * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrWaitForEntry;
-
-typedef struct kvproto_slice_ptrcoprocessor_RegionInfo {
-    coprocessor_RegionInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrcoprocessor_RegionInfo;
-
-typedef struct kvproto_slice_ptrcoprocessor_TableRegions {
-    coprocessor_TableRegions * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrcoprocessor_TableRegions;
-
-typedef struct kvproto_slice_ptrdeadlock_WaitForEntry {
-    deadlock_WaitForEntry * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrdeadlock_WaitForEntry;
-
-typedef struct kvproto_slice_ptrencryptionpb_MasterKey {
-    encryptionpb_MasterKey * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrencryptionpb_MasterKey;
-
-typedef struct kvproto_slice_ptreraftpb_Entry {
-    eraftpb_Entry * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptreraftpb_Entry;
-
-typedef struct kvproto_slice_ptrkvrpcpb_KeyRange {
-    kvrpcpb_KeyRange * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrkvrpcpb_KeyRange;
-
-typedef struct kvproto_slice_ptrkvrpcpb_LockInfo {
-    kvrpcpb_LockInfo * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrkvrpcpb_LockInfo;
-
-typedef struct kvproto_slice_ptrmetapb_Buckets {
-    metapb_Buckets * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrmetapb_Buckets;
-
-typedef struct kvproto_slice_ptrmetapb_Peer {
-    metapb_Peer * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrmetapb_Peer;
-
-typedef struct kvproto_slice_ptrmetapb_Region {
-    metapb_Region * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrmetapb_Region;
-
-typedef struct kvproto_slice_ptrmetapb_RegionEpoch {
-    metapb_RegionEpoch * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrmetapb_RegionEpoch;
-
-typedef struct kvproto_slice_ptrmetapb_Store {
-    metapb_Store * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrmetapb_Store;
-
-typedef struct kvproto_slice_ptrpdpb_PeerStats {
-    pdpb_PeerStats * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrpdpb_PeerStats;
-
-typedef struct kvproto_slice_ptrpdpb_SplitID {
-    pdpb_SplitID * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrpdpb_SplitID;
-
-typedef struct kvproto_slice_ptrraft_cmdpb_Request {
-    raft_cmdpb_Request * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrraft_cmdpb_Request;
-
-typedef struct kvproto_slice_ptrraft_serverpb_KeyValue {
-    raft_serverpb_KeyValue * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrraft_serverpb_KeyValue;
-
-typedef struct kvproto_slice_ptrraft_serverpb_RaftMessage {
-    raft_serverpb_RaftMessage * *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_ptrraft_serverpb_RaftMessage;
-
-typedef struct kvproto_slice_uint64_t {
-    uint64_t *data;
-    size_t len;
-    size_t cap;
-} kvproto_slice_uint64_t;
-
 typedef struct autoid_AutoIDRequest autoid_AutoIDRequest;
 typedef struct autoid_AutoIDResponse autoid_AutoIDResponse;
 typedef struct autoid_RebaseRequest autoid_RebaseRequest;
@@ -1678,10 +868,883 @@ typedef struct tsopb_ResponseHeader tsopb_ResponseHeader;
 typedef struct tsopb_SplitState tsopb_SplitState;
 typedef struct tsopb_TsoRequest tsopb_TsoRequest;
 typedef struct tsopb_TsoResponse tsopb_TsoResponse;
+typedef struct backup_CloudDynamic_AttrsEntry backup_CloudDynamic_AttrsEntry;
+typedef struct encryptionpb_EncryptedContent_MetadataEntry encryptionpb_EncryptedContent_MetadataEntry;
+typedef struct encryptionpb_FileDictionary_FilesEntry encryptionpb_FileDictionary_FilesEntry;
+typedef struct encryptionpb_KeyDictionary_KeysEntry encryptionpb_KeyDictionary_KeysEntry;
+typedef struct import_sstpb_DownloadRequest_SstsEntry import_sstpb_DownloadRequest_SstsEntry;
+typedef struct keyspacepb_KeyspaceMeta_ConfigEntry keyspacepb_KeyspaceMeta_ConfigEntry;
+typedef struct pdpb_GetMembersResponse_TsoAllocatorLeadersEntry pdpb_GetMembersResponse_TsoAllocatorLeadersEntry;
+typedef struct pdpb_QueryRegionResponse_RegionsByIdEntry pdpb_QueryRegionResponse_RegionsByIdEntry;
+typedef struct pdpb_StoreStats_NetworkSlowScoresEntry pdpb_StoreStats_NetworkSlowScoresEntry;
 typedef struct eraftpb_ConfChangeType eraftpb_ConfChangeType;
 typedef struct eraftpb_Entry eraftpb_Entry;
 typedef struct eraftpb_HardState eraftpb_HardState;
 typedef struct eraftpb_Message eraftpb_Message;
+
+typedef struct kvproto_slice_backup_CloudDynamic_AttrsEntry_ptr {
+    backup_CloudDynamic_AttrsEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_backup_CloudDynamic_AttrsEntry_ptr;
+
+typedef struct kvproto_slice_bool {
+    bool *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_bool;
+
+typedef struct kvproto_slice_encryptionpb_EncryptedContent_MetadataEntry_ptr {
+    encryptionpb_EncryptedContent_MetadataEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_encryptionpb_EncryptedContent_MetadataEntry_ptr;
+
+typedef struct kvproto_slice_encryptionpb_FileDictionary_FilesEntry_ptr {
+    encryptionpb_FileDictionary_FilesEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_encryptionpb_FileDictionary_FilesEntry_ptr;
+
+typedef struct kvproto_slice_encryptionpb_KeyDictionary_KeysEntry_ptr {
+    encryptionpb_KeyDictionary_KeysEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_encryptionpb_KeyDictionary_KeysEntry_ptr;
+
+typedef struct kvproto_slice_import_sstpb_DownloadRequest_SstsEntry_ptr {
+    import_sstpb_DownloadRequest_SstsEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_import_sstpb_DownloadRequest_SstsEntry_ptr;
+
+typedef struct kvproto_slice_int32_t {
+    int32_t *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_int32_t;
+
+typedef struct kvproto_slice_keyspacepb_KeyspaceMeta_ConfigEntry_ptr {
+    keyspacepb_KeyspaceMeta_ConfigEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_keyspacepb_KeyspaceMeta_ConfigEntry_ptr;
+
+typedef struct kvproto_slice_kvproto_bytes_view {
+    kvproto_bytes_view *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_kvproto_bytes_view;
+
+typedef struct kvproto_slice_kvproto_string_view {
+    kvproto_string_view *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_kvproto_string_view;
+
+typedef struct kvproto_slice_pdpb_GetMembersResponse_TsoAllocatorLeadersEntry_ptr {
+    pdpb_GetMembersResponse_TsoAllocatorLeadersEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_pdpb_GetMembersResponse_TsoAllocatorLeadersEntry_ptr;
+
+typedef struct kvproto_slice_pdpb_QueryRegionResponse_RegionsByIdEntry_ptr {
+    pdpb_QueryRegionResponse_RegionsByIdEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_pdpb_QueryRegionResponse_RegionsByIdEntry_ptr;
+
+typedef struct kvproto_slice_pdpb_StoreStats_NetworkSlowScoresEntry_ptr {
+    pdpb_StoreStats_NetworkSlowScoresEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_pdpb_StoreStats_NetworkSlowScoresEntry_ptr;
+
+typedef struct kvproto_slice_ptrBackupRange {
+    backup_BackupRange * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrBackupRange;
+
+typedef struct kvproto_slice_ptrBatchCommandsRequest_Request {
+    tikvpb_BatchCommandsRequest_Request * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrBatchCommandsRequest_Request;
+
+typedef struct kvproto_slice_ptrBatchCommandsResponse_Response {
+    tikvpb_BatchCommandsResponse_Response * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrBatchCommandsResponse_Response;
+
+typedef struct kvproto_slice_ptrChangePeer {
+    pdpb_ChangePeer * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrChangePeer;
+
+typedef struct kvproto_slice_ptrChangePeerRequest {
+    raft_cmdpb_ChangePeerRequest * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrChangePeerRequest;
+
+typedef struct kvproto_slice_ptrCommandRequest {
+    enginepb_CommandRequest * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrCommandRequest;
+
+typedef struct kvproto_slice_ptrCommandResponse {
+    enginepb_CommandResponse * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrCommandResponse;
+
+typedef struct kvproto_slice_ptrConfigEntry {
+    configpb_ConfigEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrConfigEntry;
+
+typedef struct kvproto_slice_ptrDataFileGroup {
+    backup_DataFileGroup * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrDataFileGroup;
+
+typedef struct kvproto_slice_ptrDataFileInfo {
+    backup_DataFileInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrDataFileInfo;
+
+typedef struct kvproto_slice_ptrDeleteSpansOfFile {
+    backup_DeleteSpansOfFile * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrDeleteSpansOfFile;
+
+typedef struct kvproto_slice_ptrDemoteFailedVoters {
+    pdpb_DemoteFailedVoters * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrDemoteFailedVoters;
+
+typedef struct kvproto_slice_ptrDfsStatItem {
+    pdpb_DfsStatItem * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrDfsStatItem;
+
+typedef struct kvproto_slice_ptrEncryptedContent {
+    encryptionpb_EncryptedContent * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrEncryptedContent;
+
+typedef struct kvproto_slice_ptrEvent {
+    cdcpb_Event * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrEvent;
+
+typedef struct kvproto_slice_ptrEvent_Row {
+    cdcpb_Event_Row * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrEvent_Row;
+
+typedef struct kvproto_slice_ptrFile {
+    backup_File * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrFile;
+
+typedef struct kvproto_slice_ptrFlushEvent {
+    logbackup_FlushEvent * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrFlushEvent;
+
+typedef struct kvproto_slice_ptrFlushResult {
+    logbackup_FlushResult * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrFlushResult;
+
+typedef struct kvproto_slice_ptrGCBarrierInfo {
+    pdpb_GCBarrierInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGCBarrierInfo;
+
+typedef struct kvproto_slice_ptrGCSafePointV2 {
+    pdpb_GCSafePointV2 * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGCSafePointV2;
+
+typedef struct kvproto_slice_ptrGCState {
+    pdpb_GCState * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGCState;
+
+typedef struct kvproto_slice_ptrGetRangePropertiesResponse_RangeProperty {
+    debugpb_GetRangePropertiesResponse_RangeProperty * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGetRangePropertiesResponse_RangeProperty;
+
+typedef struct kvproto_slice_ptrGlobalConfigItem {
+    pdpb_GlobalConfigItem * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGlobalConfigItem;
+
+typedef struct kvproto_slice_ptrGlobalGCBarrierInfo {
+    pdpb_GlobalGCBarrierInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGlobalGCBarrierInfo;
+
+typedef struct kvproto_slice_ptrGrantedRUTokenBucket {
+    resource_manager_GrantedRUTokenBucket * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGrantedRUTokenBucket;
+
+typedef struct kvproto_slice_ptrGrantedRawResourceTokenBucket {
+    resource_manager_GrantedRawResourceTokenBucket * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGrantedRawResourceTokenBucket;
+
+typedef struct kvproto_slice_ptrGroupTagRecordItem {
+    resource_usage_agent_GroupTagRecordItem * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrGroupTagRecordItem;
+
+typedef struct kvproto_slice_ptrIDMap {
+    backup_IDMap * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrIDMap;
+
+typedef struct kvproto_slice_ptrKVMeta {
+    import_sstpb_KVMeta * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKVMeta;
+
+typedef struct kvproto_slice_ptrKVPair {
+    import_kvpb_KVPair * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKVPair;
+
+typedef struct kvproto_slice_ptrKeyError {
+    kvrpcpb_KeyError * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKeyError;
+
+typedef struct kvproto_slice_ptrKeyRange {
+    coprocessor_KeyRange * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKeyRange;
+
+typedef struct kvproto_slice_ptrKeySpace {
+    gcpb_KeySpace * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKeySpace;
+
+typedef struct kvproto_slice_ptrKeyValue {
+    meta_storagepb_KeyValue * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKeyValue;
+
+typedef struct kvproto_slice_ptrKeyspaceGroupMember {
+    tsopb_KeyspaceGroupMember * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKeyspaceGroupMember;
+
+typedef struct kvproto_slice_ptrKeyspaceMeta {
+    keyspacepb_KeyspaceMeta * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKeyspaceMeta;
+
+typedef struct kvproto_slice_ptrKvPair {
+    import_sstpb_KvPair * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrKvPair;
+
+typedef struct kvproto_slice_ptrLeaderInfo {
+    kvrpcpb_LeaderInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrLeaderInfo;
+
+typedef struct kvproto_slice_ptrListFailPointsResponse_Entry {
+    debugpb_ListFailPointsResponse_Entry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrListFailPointsResponse_Entry;
+
+typedef struct kvproto_slice_ptrLocalConfig {
+    configpb_LocalConfig * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrLocalConfig;
+
+typedef struct kvproto_slice_ptrLockInfo {
+    kvrpcpb_LockInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrLockInfo;
+
+typedef struct kvproto_slice_ptrLogFileCompaction {
+    backup_LogFileCompaction * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrLogFileCompaction;
+
+typedef struct kvproto_slice_ptrLogFileSubcompaction {
+    backup_LogFileSubcompaction * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrLogFileSubcompaction;
+
+typedef struct kvproto_slice_ptrLogMessage {
+    diagnosticspb_LogMessage * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrLogMessage;
+
+typedef struct kvproto_slice_ptrMember {
+    pdpb_Member * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrMember;
+
+typedef struct kvproto_slice_ptrMergedRecord {
+    raft_serverpb_MergedRecord * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrMergedRecord;
+
+typedef struct kvproto_slice_ptrMetaEdit {
+    backup_MetaEdit * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrMetaEdit;
+
+typedef struct kvproto_slice_ptrMutation {
+    import_kvpb_Mutation * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrMutation;
+
+typedef struct kvproto_slice_ptrMvccDebugInfo {
+    kvrpcpb_MvccDebugInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrMvccDebugInfo;
+
+typedef struct kvproto_slice_ptrMvccValue {
+    kvrpcpb_MvccValue * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrMvccValue;
+
+typedef struct kvproto_slice_ptrMvccWrite {
+    kvrpcpb_MvccWrite * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrMvccWrite;
+
+typedef struct kvproto_slice_ptrPair {
+    import_sstpb_Pair * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPair;
+
+typedef struct kvproto_slice_ptrPeer {
+    metapb_Peer * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPeer;
+
+typedef struct kvproto_slice_ptrPeerReport {
+    pdpb_PeerReport * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPeerReport;
+
+typedef struct kvproto_slice_ptrPeerStat {
+    pdpb_PeerStat * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPeerStat;
+
+typedef struct kvproto_slice_ptrPeerStats {
+    pdpb_PeerStats * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPeerStats;
+
+typedef struct kvproto_slice_ptrPeers {
+    pdpb_Peers * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPeers;
+
+typedef struct kvproto_slice_ptrPeersStats {
+    pdpb_PeersStats * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPeersStats;
+
+typedef struct kvproto_slice_ptrPessimisticLockKeyResult {
+    kvrpcpb_PessimisticLockKeyResult * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPessimisticLockKeyResult;
+
+typedef struct kvproto_slice_ptrPitrDBMap {
+    backup_PitrDBMap * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPitrDBMap;
+
+typedef struct kvproto_slice_ptrPitrTableMap {
+    backup_PitrTableMap * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPitrTableMap;
+
+typedef struct kvproto_slice_ptrPlacementPolicy {
+    backup_PlacementPolicy * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPlacementPolicy;
+
+typedef struct kvproto_slice_ptrPrewriteRequest_ForUpdateTSConstraint {
+    kvrpcpb_PrewriteRequest_ForUpdateTSConstraint * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrPrewriteRequest_ForUpdateTSConstraint;
+
+typedef struct kvproto_slice_ptrProperty {
+    debugpb_Property * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrProperty;
+
+typedef struct kvproto_slice_ptrRange {
+    import_sstpb_Range * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRange;
+
+typedef struct kvproto_slice_ptrRawRange {
+    backup_RawRange * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRawRange;
+
+typedef struct kvproto_slice_ptrRawResourceItem {
+    resource_manager_RawResourceItem * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRawResourceItem;
+
+typedef struct kvproto_slice_ptrRecordPair {
+    pdpb_RecordPair * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRecordPair;
+
+typedef struct kvproto_slice_ptrRegion {
+    pdpb_Region * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRegion;
+
+typedef struct kvproto_slice_ptrRegionCheckpoint {
+    logbackup_RegionCheckpoint * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRegionCheckpoint;
+
+typedef struct kvproto_slice_ptrRegionIdentity {
+    logbackup_RegionIdentity * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRegionIdentity;
+
+typedef struct kvproto_slice_ptrRegionInfo {
+    coprocessor_RegionInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRegionInfo;
+
+typedef struct kvproto_slice_ptrRegionMetaHint {
+    backup_RegionMetaHint * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRegionMetaHint;
+
+typedef struct kvproto_slice_ptrRegionSizeResponse_Entry {
+    debugpb_RegionSizeResponse_Entry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRegionSizeResponse_Entry;
+
+typedef struct kvproto_slice_ptrRegionStat {
+    pdpb_RegionStat * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRegionStat;
+
+typedef struct kvproto_slice_ptrRemoteParentSpan {
+    tracepb_RemoteParentSpan * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRemoteParentSpan;
+
+typedef struct kvproto_slice_ptrReplaceLockByKeyItem {
+    deadlock_ReplaceLockByKeyItem * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrReplaceLockByKeyItem;
+
+typedef struct kvproto_slice_ptrRequest {
+    raft_cmdpb_Request * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRequest;
+
+typedef struct kvproto_slice_ptrRequestUnitItem {
+    resource_manager_RequestUnitItem * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRequestUnitItem;
+
+typedef struct kvproto_slice_ptrResourceGroup {
+    resource_manager_ResourceGroup * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrResourceGroup;
+
+typedef struct kvproto_slice_ptrResponse {
+    raft_cmdpb_Response * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrResponse;
+
+typedef struct kvproto_slice_ptrRewriteRule {
+    import_sstpb_RewriteRule * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRewriteRule;
+
+typedef struct kvproto_slice_ptrRewrittenTableID {
+    backup_RewrittenTableID * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrRewrittenTableID;
+
+typedef struct kvproto_slice_ptrSSTMeta {
+    import_sstpb_SSTMeta * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSSTMeta;
+
+typedef struct kvproto_slice_ptrSafePointEvent {
+    pdpb_SafePointEvent * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSafePointEvent;
+
+typedef struct kvproto_slice_ptrSchema {
+    backup_Schema * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSchema;
+
+typedef struct kvproto_slice_ptrServerInfoItem {
+    diagnosticspb_ServerInfoItem * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrServerInfoItem;
+
+typedef struct kvproto_slice_ptrServerInfoPair {
+    diagnosticspb_ServerInfoPair * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrServerInfoPair;
+
+typedef struct kvproto_slice_ptrShardInfo {
+    coprocessor_ShardInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrShardInfo;
+
+typedef struct kvproto_slice_ptrSnapshotCFFile {
+    raft_serverpb_SnapshotCFFile * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSnapshotCFFile;
+
+typedef struct kvproto_slice_ptrSnapshotStat {
+    pdpb_SnapshotStat * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSnapshotStat;
+
+typedef struct kvproto_slice_ptrSortedSubRanges {
+    backup_SortedSubRanges * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSortedSubRanges;
+
+typedef struct kvproto_slice_ptrSpan {
+    backup_Span * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSpan;
+
+typedef struct kvproto_slice_ptrSpansOfFile {
+    backup_SpansOfFile * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSpansOfFile;
+
+typedef struct kvproto_slice_ptrSplitID {
+    pdpb_SplitID * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSplitID;
+
+typedef struct kvproto_slice_ptrSplitRequest {
+    raft_cmdpb_SplitRequest * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSplitRequest;
+
+typedef struct kvproto_slice_ptrStatsBlock {
+    backup_StatsBlock * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrStatsBlock;
+
+typedef struct kvproto_slice_ptrStatsFileIndex {
+    backup_StatsFileIndex * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrStatsFileIndex;
+
+typedef struct kvproto_slice_ptrStoreBatchTask {
+    coprocessor_StoreBatchTask * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrStoreBatchTask;
+
+typedef struct kvproto_slice_ptrStoreBatchTaskResponse {
+    coprocessor_StoreBatchTaskResponse * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrStoreBatchTaskResponse;
+
+typedef struct kvproto_slice_ptrStoreLabel {
+    metapb_StoreLabel * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrStoreLabel;
+
+typedef struct kvproto_slice_ptrSwitchWitness {
+    pdpb_SwitchWitness * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSwitchWitness;
+
+typedef struct kvproto_slice_ptrSwitchWitnessRequest {
+    raft_cmdpb_SwitchWitnessRequest * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrSwitchWitnessRequest;
+
+typedef struct kvproto_slice_ptrTableMeta {
+    backup_TableMeta * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTableMeta;
+
+typedef struct kvproto_slice_ptrTableRegions {
+    coprocessor_TableRegions * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTableRegions;
+
+typedef struct kvproto_slice_ptrTableShardInfos {
+    coprocessor_TableShardInfos * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTableShardInfos;
+
+typedef struct kvproto_slice_ptrTabletSnapshotFileMeta {
+    raft_serverpb_TabletSnapshotFileMeta * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTabletSnapshotFileMeta;
+
+typedef struct kvproto_slice_ptrTokenBucketRequest {
+    resource_manager_TokenBucketRequest * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTokenBucketRequest;
+
+typedef struct kvproto_slice_ptrTokenBucketResponse {
+    resource_manager_TokenBucketResponse * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTokenBucketResponse;
+
+typedef struct kvproto_slice_ptrTxnInfo {
+    cdcpb_TxnInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTxnInfo;
+
+typedef struct kvproto_slice_ptrTxnStatus {
+    cdcpb_TxnStatus * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrTxnStatus;
+
+typedef struct kvproto_slice_ptrWaitForEntry {
+    deadlock_WaitForEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrWaitForEntry;
+
+typedef struct kvproto_slice_ptrcoprocessor_RegionInfo {
+    coprocessor_RegionInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrcoprocessor_RegionInfo;
+
+typedef struct kvproto_slice_ptrcoprocessor_TableRegions {
+    coprocessor_TableRegions * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrcoprocessor_TableRegions;
+
+typedef struct kvproto_slice_ptrdeadlock_WaitForEntry {
+    deadlock_WaitForEntry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrdeadlock_WaitForEntry;
+
+typedef struct kvproto_slice_ptrencryptionpb_MasterKey {
+    encryptionpb_MasterKey * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrencryptionpb_MasterKey;
+
+typedef struct kvproto_slice_ptreraftpb_Entry {
+    eraftpb_Entry * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptreraftpb_Entry;
+
+typedef struct kvproto_slice_ptrkvrpcpb_KeyRange {
+    kvrpcpb_KeyRange * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrkvrpcpb_KeyRange;
+
+typedef struct kvproto_slice_ptrkvrpcpb_LockInfo {
+    kvrpcpb_LockInfo * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrkvrpcpb_LockInfo;
+
+typedef struct kvproto_slice_ptrmetapb_Buckets {
+    metapb_Buckets * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrmetapb_Buckets;
+
+typedef struct kvproto_slice_ptrmetapb_Peer {
+    metapb_Peer * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrmetapb_Peer;
+
+typedef struct kvproto_slice_ptrmetapb_Region {
+    metapb_Region * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrmetapb_Region;
+
+typedef struct kvproto_slice_ptrmetapb_RegionEpoch {
+    metapb_RegionEpoch * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrmetapb_RegionEpoch;
+
+typedef struct kvproto_slice_ptrmetapb_Store {
+    metapb_Store * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrmetapb_Store;
+
+typedef struct kvproto_slice_ptrpdpb_PeerStats {
+    pdpb_PeerStats * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrpdpb_PeerStats;
+
+typedef struct kvproto_slice_ptrpdpb_SplitID {
+    pdpb_SplitID * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrpdpb_SplitID;
+
+typedef struct kvproto_slice_ptrraft_cmdpb_Request {
+    raft_cmdpb_Request * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrraft_cmdpb_Request;
+
+typedef struct kvproto_slice_ptrraft_serverpb_KeyValue {
+    raft_serverpb_KeyValue * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrraft_serverpb_KeyValue;
+
+typedef struct kvproto_slice_ptrraft_serverpb_RaftMessage {
+    raft_serverpb_RaftMessage * *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_ptrraft_serverpb_RaftMessage;
+
+typedef struct kvproto_slice_uint64_t {
+    uint64_t *data;
+    size_t len;
+    size_t cap;
+} kvproto_slice_uint64_t;
 
 struct autoid_AutoIDRequest {
     int64_t dbID;
@@ -1731,18 +1794,18 @@ struct backup_AzureCustomerKey {
 struct backup_BackupMeta {
     uint64_t cluster_id;
     kvproto_string_view cluster_version;
-    kvproto_string_view br_version;
-    int32_t version;
     kvproto_slice_ptrFile files;
-    backup_MetaFile * file_index;
     uint64_t start_version;
     uint64_t end_version;
     kvproto_slice_ptrSchema schemas;
-    backup_MetaFile * schema_index;
     bool is_raw_kv;
     kvproto_slice_ptrRawRange raw_ranges;
-    backup_MetaFile * raw_range_index;
     kvproto_bytes_view ddls;
+    kvproto_string_view br_version;
+    int32_t version;
+    backup_MetaFile * file_index;
+    backup_MetaFile * schema_index;
+    backup_MetaFile * raw_range_index;
     backup_MetaFile * ddl_indexes;
     kvproto_string_view backup_result;
     int32_t api_version;
@@ -1777,11 +1840,11 @@ struct backup_BackupRequest {
     backup_CipherInfo * cipher_info;
     int32_t dst_api_version;
     kvproto_slice_ptrkvrpcpb_KeyRange sub_ranges;
-    kvproto_slice_ptrSortedSubRanges sorted_sub_ranges_groups;
     bool replica_read;
     int32_t mode;
     kvproto_string_view unique_id;
     kvrpcpb_Context * context;
+    kvproto_slice_ptrSortedSubRanges sorted_sub_ranges_groups;
 };
 
 struct backup_BackupResponse {
@@ -1826,6 +1889,7 @@ struct backup_CleanupResponse {
 struct backup_CloudDynamic {
     backup_Bucket * bucket;
     kvproto_string_view provider_name;
+    kvproto_slice_backup_CloudDynamic_AttrsEntry_ptr attrs;
 };
 
 struct backup_ClusterIDError {
@@ -1912,10 +1976,10 @@ struct backup_File {
     uint64_t crc64xor;
     uint64_t total_kvs;
     uint64_t total_bytes;
-    kvproto_slice_ptrTableMeta table_metas;
     kvproto_string_view cf;
     uint64_t size;
     kvproto_bytes_view cipher_iv;
+    kvproto_slice_ptrTableMeta table_metas;
 };
 
 struct backup_GCS {
@@ -2004,27 +2068,27 @@ struct backup_MetaFile {
     kvproto_slice_ptrFile data_files;
     kvproto_slice_ptrSchema schemas;
     kvproto_slice_ptrRawRange raw_ranges;
-    kvproto_slice_ptrBackupRange backup_ranges;
     kvproto_slice_kvproto_bytes_view ddls;
+    kvproto_slice_ptrBackupRange backup_ranges;
 };
 
 struct backup_Metadata {
     kvproto_slice_ptrDataFileInfo files;
-    kvproto_slice_ptrDataFileGroup file_groups;
     int64_t store_id;
     uint64_t resolved_ts;
     uint64_t max_ts;
     uint64_t min_ts;
+    kvproto_slice_ptrDataFileGroup file_groups;
     int32_t meta_version;
 };
 
 struct backup_Migration {
-    kvproto_string_view creator;
-    int32_t version;
     kvproto_slice_ptrMetaEdit edit_meta;
     uint64_t truncated_to;
     kvproto_slice_ptrLogFileCompaction compactions;
     kvproto_slice_kvproto_string_view destruct_prefix;
+    kvproto_string_view creator;
+    int32_t version;
     kvproto_slice_kvproto_string_view ingested_sst_paths;
 };
 
@@ -2212,11 +2276,11 @@ struct cdcpb_ChangeDataRequest {
     int32_t extra_op;
     /* oneof discriminator storing the active field number */
     int32_t request_case;
-    cdcpb_ChangeDataRequest_Register * register;
+    cdcpb_ChangeDataRequest_Register * register_field;
     cdcpb_ChangeDataRequest_NotifyTxnStatus * notify_txn_status;
-    cdcpb_ChangeDataRequest_Deregister * deregister;
     int32_t kv_api;
     bool filter_loop;
+    cdcpb_ChangeDataRequest_Deregister * deregister;
 };
 
 struct cdcpb_ChangeDataRequest_Deregister {
@@ -2260,13 +2324,13 @@ struct cdcpb_Error {
 struct cdcpb_Event {
     uint64_t region_id;
     uint64_t index;
-    uint64_t request_id;
     /* oneof discriminator storing the active field number */
     int32_t event_case;
     cdcpb_Event_Entries * entries;
     cdcpb_Event_Admin * admin;
     cdcpb_Error * error;
     uint64_t resolved_ts;
+    uint64_t request_id;
     cdcpb_Event_LongTxn * long_txn;
 };
 
@@ -2287,13 +2351,13 @@ struct cdcpb_Event_Row {
     uint64_t start_ts;
     uint64_t commit_ts;
     int32_t type;
-    uint64_t generation;
     int32_t op_type;
     kvproto_bytes_view key;
     kvproto_bytes_view value;
     kvproto_bytes_view old_value;
     uint64_t expire_ts_unix_secs;
     uint64_t txn_source;
+    uint64_t generation;
 };
 
 struct cdcpb_Header {
@@ -2479,10 +2543,10 @@ struct coprocessor_Request {
     kvrpcpb_Context * context;
     int64_t tp;
     kvproto_bytes_view data;
-    uint64_t start_ts;
     kvproto_slice_ptrKeyRange ranges;
     bool is_cache_enabled;
     uint64_t cache_if_match_version;
+    uint64_t start_ts;
     int64_t schema_ver;
     bool is_trace_enabled;
     uint64_t paging_size;
@@ -2499,10 +2563,10 @@ struct coprocessor_Response {
     kvproto_string_view other_error;
     coprocessor_KeyRange * range;
     kvrpcpb_ExecDetails * exec_details;
-    kvrpcpb_ExecDetailsV2 * exec_details_v2;
     bool is_cache_hit;
     uint64_t cache_last_version;
     bool can_be_cached;
+    kvrpcpb_ExecDetailsV2 * exec_details_v2;
     uint64_t latest_buckets_version;
     kvproto_slice_ptrStoreBatchTaskResponse batch_responses;
 };
@@ -2671,16 +2735,16 @@ struct debugpb_GetRegionReadProgressResponse {
     uint64_t duration_to_last_update_safe_ts_ms;
     uint64_t duration_to_last_consume_leader_ms;
     bool region_read_progress_exist;
-    uint64_t read_state_ts;
-    uint64_t read_state_apply_index;
-    bool discard;
     uint64_t resolved_ts;
     uint64_t resolver_tracked_index;
     bool resolver_exist;
     bool resolver_stopped;
+    kvproto_string_view error;
     uint64_t num_locks;
     uint64_t num_transactions;
-    kvproto_string_view error;
+    uint64_t read_state_ts;
+    uint64_t read_state_apply_index;
+    bool discard;
 };
 
 struct debugpb_GetRequest {
@@ -2861,7 +2925,6 @@ struct disaggregated_DisaggS3Config {
 
 struct disaggregated_DisaggTaskMeta {
     uint64_t start_ts;
-    int64_t gather_id;
     uint64_t query_ts;
     uint64_t server_id;
     uint64_t local_query_id;
@@ -2869,6 +2932,7 @@ struct disaggregated_DisaggTaskMeta {
     kvproto_string_view executor_id;
     uint32_t keyspace_id;
     int32_t api_version;
+    int64_t gather_id;
     uint64_t connection_id;
     kvproto_string_view connection_alias;
 };
@@ -2991,6 +3055,7 @@ struct encryptionpb_DataKey {
 };
 
 struct encryptionpb_EncryptedContent {
+    kvproto_slice_encryptionpb_EncryptedContent_MetadataEntry_ptr metadata;
     kvproto_bytes_view content;
     encryptionpb_MasterKey * master_key;
     kvproto_bytes_view iv;
@@ -3003,6 +3068,7 @@ struct encryptionpb_EncryptionMeta {
 };
 
 struct encryptionpb_FileDictionary {
+    kvproto_slice_encryptionpb_FileDictionary_FilesEntry_ptr files;
 };
 
 struct encryptionpb_FileEncryptionInfo {
@@ -3026,6 +3092,7 @@ struct encryptionpb_GcpKms {
 };
 
 struct encryptionpb_KeyDictionary {
+    kvproto_slice_encryptionpb_KeyDictionary_KeysEntry_ptr keys;
     uint64_t current_key_id;
 };
 
@@ -3428,13 +3495,13 @@ struct import_sstpb_AddPartitionRangeResponse {
 
 struct import_sstpb_ApplyRequest {
     import_sstpb_KVMeta * meta;
-    kvproto_slice_ptrKVMeta metas;
     import_sstpb_RewriteRule * rewrite_rule;
-    kvproto_slice_ptrRewriteRule rewrite_rules;
-    kvproto_string_view storage_cache_id;
     backup_StorageBackend * storage_backend;
     kvrpcpb_Context * context;
+    kvproto_string_view storage_cache_id;
     backup_CipherInfo * cipher_info;
+    kvproto_slice_ptrKVMeta metas;
+    kvproto_slice_ptrRewriteRule rewrite_rules;
     kvproto_slice_ptrencryptionpb_MasterKey master_keys;
 };
 
@@ -3461,17 +3528,18 @@ struct import_sstpb_CompactResponse {
 };
 
 struct import_sstpb_DownloadRequest {
-    uint64_t resolved_ts;
+    kvproto_slice_import_sstpb_DownloadRequest_SstsEntry_ptr ssts;
     import_sstpb_SSTMeta * sst;
+    uint64_t resolved_ts;
     kvproto_string_view name;
     import_sstpb_RewriteRule * rewrite_rule;
-    kvproto_slice_ptrRewriteRule sorted_rewrite_rules;
     backup_StorageBackend * storage_backend;
-    kvproto_string_view storage_cache_id;
     bool is_raw_kv;
     backup_CipherInfo * cipher_info;
+    kvproto_string_view storage_cache_id;
     int32_t request_type;
     kvrpcpb_Context * context;
+    kvproto_slice_ptrRewriteRule sorted_rewrite_rules;
 };
 
 struct import_sstpb_DownloadResponse {
@@ -3520,17 +3588,17 @@ struct import_sstpb_IngestResponse {
 
 struct import_sstpb_KVMeta {
     kvproto_string_view name;
-    uint64_t range_offset;
     uint64_t length;
-    uint64_t range_length;
     kvproto_string_view cf;
     bool is_delete;
-    uint64_t start_ts;
     uint64_t restore_ts;
     kvproto_bytes_view start_key;
     kvproto_bytes_view end_key;
     kvproto_bytes_view sha256;
     uint64_t start_snapshot_ts;
+    uint64_t start_ts;
+    uint64_t range_offset;
+    uint64_t range_length;
     int32_t compression_type;
     encryptionpb_FileEncryptionInfo * file_encryption_info;
 };
@@ -3676,6 +3744,7 @@ struct keyspacepb_KeyspaceMeta {
     int32_t state;
     int64_t created_at;
     int64_t state_changed_at;
+    kvproto_slice_keyspacepb_KeyspaceMeta_ConfigEntry_ptr config;
 };
 
 struct keyspacepb_LoadKeyspaceRequest {
@@ -4547,13 +4616,13 @@ struct kvrpcpb_ScanDetail {
 
 struct kvrpcpb_ScanDetailV2 {
     uint64_t processed_versions;
-    uint64_t processed_versions_size;
     uint64_t total_versions;
     uint64_t rocksdb_delete_skipped_count;
     uint64_t rocksdb_key_skipped_count;
     uint64_t rocksdb_block_cache_hit_count;
     uint64_t rocksdb_block_read_count;
     uint64_t rocksdb_block_read_byte;
+    uint64_t processed_versions_size;
     uint64_t rocksdb_block_read_nanos;
     uint64_t get_snapshot_nanos;
     uint64_t read_index_propose_wait_nanos;
@@ -5287,6 +5356,7 @@ struct pdpb_GetMembersResponse {
     kvproto_slice_ptrMember members;
     pdpb_Member * leader;
     pdpb_Member * etcd_leader;
+    kvproto_slice_pdpb_GetMembersResponse_TsoAllocatorLeadersEntry_ptr tso_allocator_leaders;
 };
 
 struct pdpb_GetMinTSRequest {
@@ -5471,6 +5541,7 @@ struct pdpb_QueryRegionResponse {
     pdpb_ResponseHeader * header;
     kvproto_slice_uint64_t key_id_map;
     kvproto_slice_uint64_t prev_key_id_map;
+    kvproto_slice_pdpb_QueryRegionResponse_RegionsByIdEntry_ptr regions_by_id;
 };
 
 struct pdpb_QueryStats {
@@ -5793,6 +5864,7 @@ struct pdpb_StoreStats {
     bool is_grpc_paused;
     uint64_t total_memory;
     uint64_t used_memory;
+    kvproto_slice_pdpb_StoreStats_NetworkSlowScoresEntry_ptr network_slow_scores;
     kvproto_slice_ptrDfsStatItem dfs;
     bool is_stopping;
 };
@@ -6306,20 +6378,20 @@ struct raft_serverpb_MergedRecord {
     uint64_t source_region_id;
     metapb_RegionEpoch * source_epoch;
     kvproto_slice_ptrmetapb_Peer source_peers;
-    kvproto_slice_ptrmetapb_Peer source_removed_records;
     uint64_t target_region_id;
     metapb_RegionEpoch * target_epoch;
     kvproto_slice_ptrmetapb_Peer target_peers;
     uint64_t index;
     uint64_t source_index;
+    kvproto_slice_ptrmetapb_Peer source_removed_records;
 };
 
 struct raft_serverpb_RaftApplyState {
     uint64_t applied_index;
+    raft_serverpb_RaftTruncatedState * truncated_state;
     uint64_t last_commit_index;
     uint64_t commit_index;
     uint64_t commit_term;
-    raft_serverpb_RaftTruncatedState * truncated_state;
 };
 
 struct raft_serverpb_RaftLocalState {
@@ -7086,6 +7158,51 @@ struct tsopb_TsoResponse {
     tsopb_ResponseHeader * header;
     uint32_t count;
     pdpb_Timestamp * timestamp;
+};
+
+struct backup_CloudDynamic_AttrsEntry {
+    kvproto_string_view key;
+    kvproto_string_view value;
+};
+
+struct encryptionpb_EncryptedContent_MetadataEntry {
+    kvproto_string_view key;
+    kvproto_bytes_view value;
+};
+
+struct encryptionpb_FileDictionary_FilesEntry {
+    kvproto_string_view key;
+    encryptionpb_FileInfo * value;
+};
+
+struct encryptionpb_KeyDictionary_KeysEntry {
+    uint64_t key;
+    encryptionpb_DataKey * value;
+};
+
+struct import_sstpb_DownloadRequest_SstsEntry {
+    kvproto_string_view key;
+    import_sstpb_SSTMeta * value;
+};
+
+struct keyspacepb_KeyspaceMeta_ConfigEntry {
+    kvproto_string_view key;
+    kvproto_string_view value;
+};
+
+struct pdpb_GetMembersResponse_TsoAllocatorLeadersEntry {
+    kvproto_string_view key;
+    pdpb_Member * value;
+};
+
+struct pdpb_QueryRegionResponse_RegionsByIdEntry {
+    uint64_t key;
+    pdpb_RegionResponse * value;
+};
+
+struct pdpb_StoreStats_NetworkSlowScoresEntry {
+    uint64_t key;
+    uint64_t value;
 };
 
 

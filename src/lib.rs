@@ -14,6 +14,8 @@ mod protos {
 
 pub use protos::*;
 
+pub mod ffi_runtime;
+
 #[cfg(feature = "prost-codec")]
 pub mod prost_adapt {
     use crate::backup::{error, ClusterIdError, Error};

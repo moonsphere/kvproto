@@ -10,11 +10,13 @@ import "C"
 
 type StringView = C.kvproto_string_view
 
+type SliceKeyspacepbKeyspaceMetaConfigEntryPtr = C.kvproto_slice_keyspacepb_KeyspaceMeta_ConfigEntry_ptr
 type SlicePtrKeyspaceMeta = C.kvproto_slice_ptrKeyspaceMeta
 
 type GetAllKeyspacesRequest = C.keyspacepb_GetAllKeyspacesRequest
 type GetAllKeyspacesResponse = C.keyspacepb_GetAllKeyspacesResponse
 type KeyspaceMeta = C.keyspacepb_KeyspaceMeta
+type KeyspaceMeta_ConfigEntry = C.keyspacepb_KeyspaceMeta_ConfigEntry
 type LoadKeyspaceRequest = C.keyspacepb_LoadKeyspaceRequest
 type LoadKeyspaceResponse = C.keyspacepb_LoadKeyspaceResponse
 type UpdateKeyspaceStateRequest = C.keyspacepb_UpdateKeyspaceStateRequest

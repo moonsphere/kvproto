@@ -11,6 +11,7 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
+type SliceBackupCloudDynamicAttrsEntryPtr = C.kvproto_slice_backup_CloudDynamic_AttrsEntry_ptr
 type SliceKvprotoBytesView = C.kvproto_slice_kvproto_bytes_view
 type SliceKvprotoStringView = C.kvproto_slice_kvproto_string_view
 type SlicePtrBackupRange = C.kvproto_slice_ptrBackupRange
@@ -53,6 +54,7 @@ type CipherInfo = C.backup_CipherInfo
 type CleanupRequest = C.backup_CleanupRequest
 type CleanupResponse = C.backup_CleanupResponse
 type CloudDynamic = C.backup_CloudDynamic
+type CloudDynamic_AttrsEntry = C.backup_CloudDynamic_AttrsEntry
 type ClusterIDError = C.backup_ClusterIDError
 type DataFileGroup = C.backup_DataFileGroup
 type DataFileInfo = C.backup_DataFileInfo

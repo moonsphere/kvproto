@@ -45,6 +45,18 @@ type messageDef struct {
 	Name     string       `json:"name"`
 	Fields   []fieldDef   `json:"fields"`
 	Messages []messageDef `json:"messages"`
+	Maps     []mapDef     `json:"maps"`
+}
+
+type mapDef struct {
+	KeyType string      `json:"key_type"`
+	Field   mapFieldDef `json:"field"`
+}
+
+type mapFieldDef struct {
+	ID   int    `json:"id"`
+	Name string `json:"name"`
+	Type string `json:"type"`
 }
 
 type fieldDef struct {
@@ -70,7 +82,18 @@ type protoMessage struct {
 	ProtoPath string
 	PathParts []string
 	Fields    []protoField
+	Maps      []protoMap
 	File      *protoFile
+}
+
+type protoMap struct {
+	Field   protoField
+	KeyType string
+}
+
+type fieldInput struct {
+	field   protoField
+	mapInfo *protoMap
 }
 
 type sliceSpec struct {
@@ -123,9 +146,10 @@ type messageSpec struct {
 type specBuilder struct {
 	messages map[string]*protoMessage
 	enums    map[string]struct{}
-    files    map[string]*protoFile
+	files    map[string]*protoFile
 
-	slices map[string]*sliceSpec
+	slices     map[string]*sliceSpec
+	mapEntries map[string]*messageSpec
 
 	requiresStringView bool
 	requiresBytesView  bool
@@ -171,6 +195,7 @@ func main() {
 		enums:            enums,
 		files:            files,
 		slices:           make(map[string]*sliceSpec),
+		mapEntries:       make(map[string]*messageSpec),
 		externalMessages: make(map[string]struct{}),
 	}
 
@@ -191,20 +216,20 @@ func main() {
 }
 
 func collectSchema(lock protoLock) (map[string]*protoMessage, map[string]struct{}, map[string]*protoFile) {
-    messages := make(map[string]*protoMessage)
-    enumRecords := make([]enumRecord, 0)
-    files := make(map[string]*protoFile)
+	messages := make(map[string]*protoMessage)
+	enumRecords := make([]enumRecord, 0)
+	files := make(map[string]*protoFile)
 
 	for _, def := range lock.Definitions {
-        pkg := def.Def.Package.Name
-        goPkg := goPackageName(pkg, def.ProtoPath)
-        file := &protoFile{
-            ProtoPath:    def.ProtoPath,
-            Package:      pkg,
-            GoPackage:    goPkg,
-            GoImportPath: goImportPath(def.ProtoPath),
-        }
-        files[def.ProtoPath] = file
+		pkg := def.Def.Package.Name
+		goPkg := goPackageName(pkg, def.ProtoPath)
+		file := &protoFile{
+			ProtoPath:    def.ProtoPath,
+			Package:      pkg,
+			GoPackage:    goPkg,
+			GoImportPath: goImportPath(def.ProtoPath),
+		}
+		files[def.ProtoPath] = file
 		for _, enum := range def.Def.Enums {
 			enumRecords = append(enumRecords, enumRecord{Package: pkg, RawName: enum.Name})
 		}
@@ -224,16 +249,28 @@ func collectSchema(lock protoLock) (map[string]*protoMessage, map[string]struct{
 						Oneof:    f.OneofParent,
 					})
 				}
+				maps := make([]protoMap, 0, len(msg.Maps))
+				for _, mp := range msg.Maps {
+					maps = append(maps, protoMap{
+						Field: protoField{
+							Number:   mp.Field.ID,
+							Name:     mp.Field.Name,
+							TypeName: mp.Field.Type,
+						},
+						KeyType: mp.KeyType,
+					})
+				}
 
-                messages[fullName] = &protoMessage{
-                    FullName:  fullName,
-                    Package:   pkg,
-                    GoPackage: goPkg,
-                    ProtoPath: def.ProtoPath,
-                    PathParts: append([]string(nil), currentStack...),
-                    Fields:    fields,
-                    File:      file,
-                }
+				messages[fullName] = &protoMessage{
+					FullName:  fullName,
+					Package:   pkg,
+					GoPackage: goPkg,
+					ProtoPath: def.ProtoPath,
+					PathParts: append([]string(nil), currentStack...),
+					Fields:    fields,
+					Maps:      maps,
+					File:      file,
+				}
 
 				if len(msg.Messages) > 0 {
 					walk(currentStack, msg.Messages)
@@ -250,7 +287,7 @@ func collectSchema(lock protoLock) (map[string]*protoMessage, map[string]struct{
 		enums[full] = struct{}{}
 	}
 
-    return messages, enums, files
+	return messages, enums, files
 }
 
 type enumRecord struct {
@@ -371,6 +408,16 @@ func (b *specBuilder) buildMessageSpecs() []*messageSpec {
 			Proto:     msg,
 		})
 	}
+	if len(b.mapEntries) > 0 {
+		entryNames := make([]string, 0, len(b.mapEntries))
+		for name := range b.mapEntries {
+			entryNames = append(entryNames, name)
+		}
+		sort.Strings(entryNames)
+		for _, name := range entryNames {
+			result = append(result, b.mapEntries[name])
+		}
+	}
 	return result
 }
 
@@ -388,11 +435,28 @@ func (b *specBuilder) sortedSlices() []*sliceSpec {
 }
 
 func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
-	fields := make([]fieldSpec, 0, len(msg.Fields))
+	inputs := make([]fieldInput, 0, len(msg.Fields)+len(msg.Maps))
+	for _, field := range msg.Fields {
+		inputs = append(inputs, fieldInput{field: field})
+	}
+	for i := range msg.Maps {
+		inputs = append(inputs, fieldInput{field: msg.Maps[i].Field, mapInfo: &msg.Maps[i]})
+	}
+	sort.Slice(inputs, func(i, j int) bool {
+		return inputs[i].field.Number < inputs[j].field.Number
+	})
+
+	fields := make([]fieldSpec, 0, len(inputs))
 	seenOneof := make(map[string]struct{})
 
-	for _, field := range msg.Fields {
+	for _, input := range inputs {
+		field := input.field
 		fieldName := sanitizeFieldName(field.Name)
+		if input.mapInfo != nil {
+			fields = append(fields, b.buildMapField(msg, input.mapInfo, fieldName))
+			continue
+		}
+
 		if field.Oneof != "" {
 			if _, ok := seenOneof[field.Oneof]; !ok {
 				caseName := sanitizeFieldName(field.Oneof + "_case")
@@ -520,6 +584,50 @@ func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
 	return fields
 }
 
+func (b *specBuilder) buildMapField(msg *protoMessage, m *protoMap, fieldName string) fieldSpec {
+	entryName := toPascalCase(m.Field.Name) + "Entry"
+	entryPath := append(append([]string{}, msg.PathParts...), entryName)
+	entryFullName := messageFullName(entryPath, msg.Package)
+
+	if _, ok := b.mapEntries[entryFullName]; !ok {
+		entryMsg := &protoMessage{
+			FullName:  entryFullName,
+			Package:   msg.Package,
+			GoPackage: msg.GoPackage,
+			ProtoPath: msg.ProtoPath,
+			PathParts: entryPath,
+			Fields: []protoField{
+				{Number: 1, Name: "key", TypeName: m.KeyType},
+				{Number: 2, Name: "value", TypeName: m.Field.TypeName},
+			},
+			File: msg.File,
+		}
+		entryFields := b.buildFields(entryMsg)
+		entrySpec := &messageSpec{
+			FullName:  entryFullName,
+			Package:   msg.Package,
+			GoPackage: msg.GoPackage,
+			GoImport:  msg.File.GoImportPath,
+			ProtoPath: msg.ProtoPath,
+			CName:     toCTypeName(entryFullName),
+			RustName:  toRustTypeName(entryFullName),
+			GoName:    joinMessageAlias(entryPath),
+			GoAlias:   joinMessageAlias(entryPath),
+			Fields:    entryFields,
+			File:      msg.File,
+			Proto:     entryMsg,
+		}
+		b.mapEntries[entryFullName] = entrySpec
+	}
+
+	entry := b.mapEntries[entryFullName]
+	pointerC := entry.CName + " *"
+	pointerRust := "*mut " + entry.RustName
+	pointerGo := "*" + entry.GoName
+	slice := b.ensureSlice(makeSliceIdentifier(pointerC), pointerC, pointerRust, pointerGo)
+	return makeSliceField(fieldName, slice)
+}
+
 type scalarTypes struct {
 	c      string
 	rust   string
@@ -622,6 +730,21 @@ func containsEnum(set map[string]struct{}, key string) bool {
 	return ok
 }
 
+var rustKeywords = map[string]struct{}{
+	"as": {}, "break": {}, "const": {}, "continue": {}, "crate": {}, "else": {}, "enum": {}, "extern": {},
+	"false": {}, "fn": {}, "for": {}, "if": {}, "impl": {}, "in": {}, "let": {}, "loop": {}, "match": {},
+	"mod": {}, "move": {}, "mut": {}, "pub": {}, "ref": {}, "return": {}, "self": {}, "Self": {}, "static": {},
+	"struct": {}, "super": {}, "trait": {}, "true": {}, "type": {}, "unsafe": {}, "use": {}, "where": {},
+	"while": {}, "async": {}, "await": {}, "try": {},
+}
+
+func rustFieldName(name string) string {
+	if _, ok := rustKeywords[name]; ok {
+		return "r#" + name
+	}
+	return name
+}
+
 func joinWithPkg(pkg string, parts ...string) string {
 	all := make([]string, 0, len(parts)+1)
 	if pkg != "" {
@@ -649,11 +772,55 @@ func sanitizeFieldName(name string) string {
 			buf.WriteRune('_')
 		}
 	}
-	return buf.String()
+	clean := buf.String()
+	if clean == "" {
+		clean = "_"
+	}
+	if reservedCKeywords[clean] {
+		clean = clean + "_field"
+	}
+	return clean
 }
 
 func isAlphaNum(r rune) bool {
 	return r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9'
+}
+
+var reservedCKeywords = map[string]bool{
+	"auto":     true,
+	"break":    true,
+	"case":     true,
+	"char":     true,
+	"const":    true,
+	"continue": true,
+	"default":  true,
+	"do":       true,
+	"double":   true,
+	"else":     true,
+	"enum":     true,
+	"extern":   true,
+	"float":    true,
+	"for":      true,
+	"goto":     true,
+	"if":       true,
+	"inline":   true,
+	"int":      true,
+	"long":     true,
+	"register": true,
+	"restrict": true,
+	"return":   true,
+	"short":    true,
+	"signed":   true,
+	"sizeof":   true,
+	"static":   true,
+	"struct":   true,
+	"switch":   true,
+	"typedef":  true,
+	"union":    true,
+	"unsigned": true,
+	"void":     true,
+	"volatile": true,
+	"while":    true,
 }
 
 func makeSliceIdentifier(typeRepr string) string {
@@ -763,30 +930,30 @@ func sanitizeGoPackageName(name string) string {
 }
 
 func goPackageName(pkg, protoPath string) string {
- if pkg != "" {
-     return sanitizeGoPackageName(pkg)
- }
- base := filepath.Base(protoPath)
- ext := filepath.Ext(base)
- if ext != "" {
-     base = strings.TrimSuffix(base, ext)
- }
- if base == "" {
-     return "kvprotoabi"
- }
- return sanitizeGoPackageName(base)
+	if pkg != "" {
+		return sanitizeGoPackageName(pkg)
+	}
+	base := filepath.Base(protoPath)
+	ext := filepath.Ext(base)
+	if ext != "" {
+		base = strings.TrimSuffix(base, ext)
+	}
+	if base == "" {
+		return "kvprotoabi"
+	}
+	return sanitizeGoPackageName(base)
 }
 
 func goImportPath(protoPath string) string {
- base := filepath.Base(protoPath)
- ext := filepath.Ext(base)
- if ext != "" {
-     base = strings.TrimSuffix(base, ext)
- }
- if base == "" {
-     base = "kvprotoabi"
- }
- return "github.com/pingcap/kvproto/pkg/" + base
+	base := filepath.Base(protoPath)
+	ext := filepath.Ext(base)
+	if ext != "" {
+		base = strings.TrimSuffix(base, ext)
+	}
+	if base == "" {
+		base = "kvprotoabi"
+	}
+	return "github.com/pingcap/kvproto/pkg/" + base
 }
 
 type externalType struct {
@@ -860,15 +1027,15 @@ func buildGoFileSpecs(messages []*messageSpec, external []externalType) []*goFil
 
 	for _, msg := range messages {
 		builder := builders[msg.ProtoPath]
-        if builder == nil {
-            builder = &goFileBuilder{
-                spec: &goFileSpec{
-                    ProtoPath:    msg.ProtoPath,
-                    GoPackage:    msg.GoPackage,
-                    PBImportPath: msg.GoImport,
-                },
-                sliceSet: make(map[string]*sliceSpec),
-            }
+		if builder == nil {
+			builder = &goFileBuilder{
+				spec: &goFileSpec{
+					ProtoPath:    msg.ProtoPath,
+					GoPackage:    msg.GoPackage,
+					PBImportPath: msg.GoImport,
+				},
+				sliceSet: make(map[string]*sliceSpec),
+			}
 			builders[msg.ProtoPath] = builder
 		}
 		builder.spec.Messages = append(builder.spec.Messages, msg)
@@ -1037,17 +1204,19 @@ func emitC(messages []*messageSpec, slices []*sliceSpec, needStringView, needByt
 		buf.WriteString("typedef struct kvproto_bytes_view {\n    uint8_t *data;\n    size_t len;\n} kvproto_bytes_view;\n\n")
 	}
 
-	for _, slice := range slices {
-		fmt.Fprintf(&buf, "typedef struct %s {\n    %s *data;\n    size_t len;\n    size_t cap;\n} %s;\n\n", slice.CName, slice.ElementCType, slice.CName)
-	}
-
 	for _, msg := range messages {
 		fmt.Fprintf(&buf, "typedef struct %s %s;\n", msg.CName, msg.CName)
 	}
 	for _, ext := range external {
 		fmt.Fprintf(&buf, "typedef struct %s %s;\n", ext.CName, ext.CName)
 	}
-	buf.WriteString("\n")
+	if len(messages) > 0 || len(external) > 0 {
+		buf.WriteByte('\n')
+	}
+
+	for _, slice := range slices {
+		fmt.Fprintf(&buf, "typedef struct %s {\n    %s *data;\n    size_t len;\n    size_t cap;\n} %s;\n\n", slice.CName, slice.ElementCType, slice.CName)
+	}
 
 	for _, msg := range messages {
 		fmt.Fprintf(&buf, "struct %s {\n", msg.CName)
@@ -1084,7 +1253,7 @@ func emitRust(messages []*messageSpec, slices []*sliceSpec, needStringView, need
 			if field.Comment != "" {
 				fmt.Fprintf(&buf, "    // %s\n", field.Comment)
 			}
-			fmt.Fprintf(&buf, "    pub %s: %s,\n", field.Name, field.RustType)
+			fmt.Fprintf(&buf, "    pub %s: %s,\n", rustFieldName(field.Name), field.RustType)
 		}
 		buf.WriteString("}\n\n")
 	}

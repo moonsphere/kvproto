@@ -11,6 +11,7 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
+type SliceImportSstpbDownloadRequestSstsEntryPtr = C.kvproto_slice_import_sstpb_DownloadRequest_SstsEntry_ptr
 type SlicePtrKVMeta = C.kvproto_slice_ptrKVMeta
 type SlicePtrKvPair = C.kvproto_slice_ptrKvPair
 type SlicePtrPair = C.kvproto_slice_ptrPair
@@ -28,6 +29,7 @@ type ClearResponse = C.import_sstpb_ClearResponse
 type CompactRequest = C.import_sstpb_CompactRequest
 type CompactResponse = C.import_sstpb_CompactResponse
 type DownloadRequest = C.import_sstpb_DownloadRequest
+type DownloadRequest_SstsEntry = C.import_sstpb_DownloadRequest_SstsEntry
 type DownloadResponse = C.import_sstpb_DownloadResponse
 type DuplicateDetectRequest = C.import_sstpb_DuplicateDetectRequest
 type DuplicateDetectResponse = C.import_sstpb_DuplicateDetectResponse
