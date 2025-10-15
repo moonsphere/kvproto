@@ -4,10 +4,15 @@ use std::ptr;
 
 use protobuf::ProtobufEnum;
 
+#[cfg(feature = "kvffi_gen")]
+mod pdpb_conv_gen;
+#[cfg(feature = "kvffi_gen")]
+pub use pdpb_conv_gen::*;
+
 use super::abi::{
     KvprotoSliceKvprotoStringView, KvprotoSlicePdpbGetMembersResponseTsoAllocatorLeadersEntryPtr,
-    KvprotoSlicePtrMember, KvprotoStringView, PdpbError, PdpbGetmembersresponse,
-    PdpbGetmembersresponseTsoallocatorleadersentry, PdpbMember, PdpbResponseheader,
+    KvprotoSlicePtrMember, KvprotoStringView, PdpbError, PdpbGetMembersResponse,
+    PdpbGetMembersResponseTsoAllocatorLeadersEntry, PdpbMember, PdpbResponseheader,
 };
 use super::arena::{self, Arena};
 use crate::pdpb;
@@ -15,7 +20,7 @@ use crate::pdpb;
 pub fn get_members_response_to_repr<'a>(
     arena: &'a mut Arena,
     src: &pdpb::GetMembersResponse,
-) -> &'a mut PdpbGetmembersresponse {
+) -> &'a mut PdpbGetMembersResponse {
     let header_ptr = if src.has_header() {
         response_header_to_repr(arena, src.get_header())
     } else {
@@ -74,7 +79,7 @@ pub fn get_members_response_to_repr<'a>(
                 }
             };
             let value_ptr = member_to_repr(arena, value);
-            let entry_ptr = arena.alloc_struct(PdpbGetmembersresponseTsoallocatorleadersentry {
+            let entry_ptr = arena.alloc_struct(PdpbGetMembersResponseTsoAllocatorLeadersEntry {
                 key: key_view,
                 value: value_ptr,
             }) as *mut _;
@@ -88,7 +93,7 @@ pub fn get_members_response_to_repr<'a>(
         }
     };
 
-    arena.alloc_struct(PdpbGetmembersresponse {
+    arena.alloc_struct(PdpbGetMembersResponse {
         header: header_ptr,
         members,
         leader: leader_ptr,
@@ -98,7 +103,7 @@ pub fn get_members_response_to_repr<'a>(
 }
 
 pub fn get_members_response_from_repr(
-    repr: *const PdpbGetmembersresponse,
+    repr: *const PdpbGetMembersResponse,
 ) -> Option<pdpb::GetMembersResponse> {
     if repr.is_null() {
         return None;
@@ -376,6 +381,82 @@ fn string_slice_to_view(arena: &mut Arena, values: &[String]) -> KvprotoSliceKvp
 mod tests {
     use super::*;
     use crate::pdpb;
+
+    #[cfg(feature = "kvffi_gen")]
+    #[test]
+    fn generated_member_round_trip() {
+        let mut member = pdpb::Member::new();
+        member.set_name("m1".to_string());
+        member.set_member_id(42);
+        member.mut_peer_urls().push("http://peer-1".to_string());
+        member.mut_client_urls().push("http://client-1".to_string());
+        member.set_leader_priority(7);
+        member.set_deploy_path("/path".to_string());
+        member.set_binary_version("v1".to_string());
+        member.set_git_hash("cafebabe".to_string());
+        member.set_dc_location("dc1".to_string());
+
+        let mut arena = Arena::new();
+        let ptr = super::pdpb_conv_gen::member_to_repr_generated(&mut arena, &member);
+        let decoded = super::pdpb_conv_gen::member_from_repr_generated(ptr).expect("member");
+        assert_eq!(member, decoded);
+    }
+
+    #[cfg(feature = "kvffi_gen")]
+    #[test]
+    fn generated_get_members_response_round_trip() {
+        let mut resp = pdpb::GetMembersResponse::new();
+        let mut header = pdpb::ResponseHeader::new();
+        header.set_cluster_id(123);
+        let mut err = pdpb::Error::new();
+        err.set_type(pdpb::ErrorType::RegionNotFound);
+        err.set_message("oops".to_owned());
+        header.set_error(err);
+        resp.set_header(header);
+
+        let mut member1 = pdpb::Member::new();
+        member1.set_name("m1".to_string());
+        member1.set_member_id(1);
+        member1.mut_peer_urls().push("http://peer-1".to_string());
+        member1
+            .mut_client_urls()
+            .push("http://client-1".to_string());
+        member1.set_leader_priority(5);
+        member1.set_deploy_path("/path".to_string());
+        member1.set_binary_version("v1".to_string());
+        member1.set_git_hash("deadbeef".to_string());
+        member1.set_dc_location("dc1".to_string());
+
+        let mut member2 = pdpb::Member::new();
+        member2.set_name("m2".to_string());
+        member2.set_member_id(2);
+        member2.mut_peer_urls().push("http://peer-2".to_string());
+        member2
+            .mut_client_urls()
+            .push("http://client-2".to_string());
+        member2.set_leader_priority(-1);
+        member2.set_deploy_path("/path2".to_string());
+        member2.set_binary_version("v2".to_string());
+        member2.set_git_hash("cafebabe".to_string());
+        member2.set_dc_location("dc2".to_string());
+
+        resp.mut_members().push(member1.clone());
+        resp.mut_members().push(member2.clone());
+        resp.set_leader(member1.clone());
+        resp.set_etcd_leader(member2.clone());
+        {
+            let map = resp.mut_tso_allocator_leaders();
+            map.insert("dc1".to_string(), member1);
+            map.insert("dc2".to_string(), member2);
+        }
+
+        let mut arena = Arena::new();
+        let repr = super::pdpb_conv_gen::get_members_response_to_repr_generated(&mut arena, &resp);
+        let decoded =
+            super::pdpb_conv_gen::get_members_response_from_repr_generated(repr as *const _)
+                .expect("response");
+        assert_eq!(resp, decoded);
+    }
 
     #[test]
     fn round_trip_get_members_response() {

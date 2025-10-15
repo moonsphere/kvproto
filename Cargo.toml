@@ -13,6 +13,7 @@ path = "src/lib.rs"
 default = ["protobuf-codec"]
 protobuf-codec = ["protobuf-build/grpcio-protobuf-codec", "raft-proto/protobuf-codec", "grpcio/protobuf-codec"]
 prost-codec = ["prost", "prost-derive", "lazy_static", "protobuf-build/grpcio-prost-codec", "raft-proto/prost-codec", "grpcio/prost-codec"]
+kvffi_gen = []
 
 [dependencies]
 protobuf = "=2.8.0"
