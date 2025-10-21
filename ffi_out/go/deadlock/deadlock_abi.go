@@ -10,8 +10,8 @@ import "C"
 
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrReplaceLockByKeyItem = C.kvproto_slice_ptrReplaceLockByKeyItem
-type SlicePtrWaitForEntry = C.kvproto_slice_ptrWaitForEntry
+type SliceDeadlockReplaceLockByKeyItemPtr = C.kvproto_slice_deadlock_ReplaceLockByKeyItem_ptr
+type SliceDeadlockWaitForEntryPtr = C.kvproto_slice_deadlock_WaitForEntry_ptr
 
 type DeadlockRequest = C.deadlock_DeadlockRequest
 type DeadlockResponse = C.deadlock_DeadlockResponse

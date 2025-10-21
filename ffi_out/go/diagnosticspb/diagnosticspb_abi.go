@@ -10,11 +10,11 @@ import "C"
 
 type StringView = C.kvproto_string_view
 
+type SliceDiagnosticspbLogMessagePtr = C.kvproto_slice_diagnosticspb_LogMessage_ptr
+type SliceDiagnosticspbServerInfoItemPtr = C.kvproto_slice_diagnosticspb_ServerInfoItem_ptr
+type SliceDiagnosticspbServerInfoPairPtr = C.kvproto_slice_diagnosticspb_ServerInfoPair_ptr
 type SliceInt32T = C.kvproto_slice_int32_t
 type SliceKvprotoStringView = C.kvproto_slice_kvproto_string_view
-type SlicePtrLogMessage = C.kvproto_slice_ptrLogMessage
-type SlicePtrServerInfoItem = C.kvproto_slice_ptrServerInfoItem
-type SlicePtrServerInfoPair = C.kvproto_slice_ptrServerInfoPair
 
 type LogMessage = C.diagnosticspb_LogMessage
 type SearchLogRequest = C.diagnosticspb_SearchLogRequest

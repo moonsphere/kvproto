@@ -10,8 +10,8 @@ import "C"
 
 type StringView = C.kvproto_string_view
 
-type SlicePtrConfigEntry = C.kvproto_slice_ptrConfigEntry
-type SlicePtrLocalConfig = C.kvproto_slice_ptrLocalConfig
+type SliceConfigpbConfigEntryPtr = C.kvproto_slice_configpb_ConfigEntry_ptr
+type SliceConfigpbLocalConfigPtr = C.kvproto_slice_configpb_LocalConfig_ptr
 
 type ConfigEntry = C.configpb_ConfigEntry
 type ConfigKind = C.configpb_ConfigKind

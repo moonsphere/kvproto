@@ -50,8 +50,8 @@ func TestGetMembersResponseRoundTrip(t *testing.T) {
 	arena := runtime.NewArena()
 	defer arena.Free()
 
-	repr := pdpbffi.NewReprGetMembersResponse(arena, resp)
-	round := pdpbffi.FromReprGetMembersResponse(repr)
+	repr := pdpbffi.NewReprGetMembersResponseGenerated(arena, resp)
+	round := pdpbffi.FromReprGetMembersResponseGenerated(repr)
 
 	if !reflect.DeepEqual(resp, round) {
 		t.Fatalf("round trip mismatch: expected %#v, got %#v", resp, round)

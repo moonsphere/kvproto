@@ -11,8 +11,8 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrKVPair = C.kvproto_slice_ptrKVPair
-type SlicePtrMutation = C.kvproto_slice_ptrMutation
+type SliceImportKvpbKVPairPtr = C.kvproto_slice_import_kvpb_KVPair_ptr
+type SliceImportKvpbMutationPtr = C.kvproto_slice_import_kvpb_Mutation_ptr
 
 type CleanupEngineRequest = C.import_kvpb_CleanupEngineRequest
 type kvpb_CleanupEngineRequest = C.import_kvpb_CleanupEngineRequest
@@ -28,7 +28,7 @@ type CompactClusterResponse = C.import_kvpb_CompactClusterResponse
 type kvpb_CompactClusterResponse = C.import_kvpb_CompactClusterResponse
 type Error = C.import_kvpb_Error
 type kvpb_Error = C.import_kvpb_Error
-type ErrorEngineNotFound = C.import_kvpb_Error_EngineNotFound
+type Error_EngineNotFound = C.import_kvpb_Error_EngineNotFound
 type kvpb_Error_EngineNotFound = C.import_kvpb_Error_EngineNotFound
 type GetMetricsRequest = C.import_kvpb_GetMetricsRequest
 type kvpb_GetMetricsRequest = C.import_kvpb_GetMetricsRequest

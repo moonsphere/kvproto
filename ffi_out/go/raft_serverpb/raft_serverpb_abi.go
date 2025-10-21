@@ -13,11 +13,11 @@ type BytesView = C.kvproto_bytes_view
 
 type SliceKvprotoBytesView = C.kvproto_slice_kvproto_bytes_view
 type SliceKvprotoStringView = C.kvproto_slice_kvproto_string_view
-type SlicePtrKeyValue = C.kvproto_slice_ptrKeyValue
-type SlicePtrMergedRecord = C.kvproto_slice_ptrMergedRecord
-type SlicePtrSnapshotCFFile = C.kvproto_slice_ptrSnapshotCFFile
-type SlicePtrTabletSnapshotFileMeta = C.kvproto_slice_ptrTabletSnapshotFileMeta
-type SlicePtrmetapbPeer = C.kvproto_slice_ptrmetapb_Peer
+type SliceMetapbPeerPtr = C.kvproto_slice_metapb_Peer_ptr
+type SliceRaftServerpbKeyValuePtr = C.kvproto_slice_raft_serverpb_KeyValue_ptr
+type SliceRaftServerpbMergedRecordPtr = C.kvproto_slice_raft_serverpb_MergedRecord_ptr
+type SliceRaftServerpbSnapshotCFFilePtr = C.kvproto_slice_raft_serverpb_SnapshotCFFile_ptr
+type SliceRaftServerpbTabletSnapshotFileMetaPtr = C.kvproto_slice_raft_serverpb_TabletSnapshotFileMeta_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type AcceptedSnapshotFiles = C.raft_serverpb_AcceptedSnapshotFiles

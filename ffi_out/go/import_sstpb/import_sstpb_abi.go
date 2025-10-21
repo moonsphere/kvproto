@@ -11,14 +11,14 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
+type SliceEncryptionpbMasterKeyPtr = C.kvproto_slice_encryptionpb_MasterKey_ptr
 type SliceImportSstpbDownloadRequestSstsEntryPtr = C.kvproto_slice_import_sstpb_DownloadRequest_SstsEntry_ptr
-type SlicePtrKVMeta = C.kvproto_slice_ptrKVMeta
-type SlicePtrKvPair = C.kvproto_slice_ptrKvPair
-type SlicePtrPair = C.kvproto_slice_ptrPair
-type SlicePtrRange = C.kvproto_slice_ptrRange
-type SlicePtrRewriteRule = C.kvproto_slice_ptrRewriteRule
-type SlicePtrSSTMeta = C.kvproto_slice_ptrSSTMeta
-type SlicePtrencryptionpbMasterKey = C.kvproto_slice_ptrencryptionpb_MasterKey
+type SliceImportSstpbKVMetaPtr = C.kvproto_slice_import_sstpb_KVMeta_ptr
+type SliceImportSstpbKvPairPtr = C.kvproto_slice_import_sstpb_KvPair_ptr
+type SliceImportSstpbPairPtr = C.kvproto_slice_import_sstpb_Pair_ptr
+type SliceImportSstpbRangePtr = C.kvproto_slice_import_sstpb_Range_ptr
+type SliceImportSstpbRewriteRulePtr = C.kvproto_slice_import_sstpb_RewriteRule_ptr
+type SliceImportSstpbSSTMetaPtr = C.kvproto_slice_import_sstpb_SSTMeta_ptr
 
 type AddPartitionRangeRequest = C.import_sstpb_AddPartitionRangeRequest
 type sstpb_AddPartitionRangeRequest = C.import_sstpb_AddPartitionRangeRequest
@@ -38,7 +38,7 @@ type CompactResponse = C.import_sstpb_CompactResponse
 type sstpb_CompactResponse = C.import_sstpb_CompactResponse
 type DownloadRequest = C.import_sstpb_DownloadRequest
 type sstpb_DownloadRequest = C.import_sstpb_DownloadRequest
-type DownloadRequestSstsEntry = C.import_sstpb_DownloadRequest_SstsEntry
+type DownloadRequest_SstsEntry = C.import_sstpb_DownloadRequest_SstsEntry
 type sstpb_DownloadRequest_SstsEntry = C.import_sstpb_DownloadRequest_SstsEntry
 type DownloadResponse = C.import_sstpb_DownloadResponse
 type sstpb_DownloadResponse = C.import_sstpb_DownloadResponse

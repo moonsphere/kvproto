@@ -18,6 +18,167 @@ pub struct KvprotoBytesView {
 }
 
 #[repr(C)]
+pub struct KvprotoSliceBackupBackupRangePtr {
+    pub data: *mut *mut BackupBackupRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupCloudDynamicAttrsEntryPtr {
+    pub data: *mut *mut BackupCloudDynamicAttrsEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupDataFileGroupPtr {
+    pub data: *mut *mut BackupDataFileGroup,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupDataFileInfoPtr {
+    pub data: *mut *mut BackupDataFileInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupDeleteSpansOfFilePtr {
+    pub data: *mut *mut BackupDeleteSpansOfFile,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupFilePtr {
+    pub data: *mut *mut BackupFile,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupIDMapPtr {
+    pub data: *mut *mut BackupIDMap,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupLogFileCompactionPtr {
+    pub data: *mut *mut BackupLogFileCompaction,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupLogFileSubcompactionPtr {
+    pub data: *mut *mut BackupLogFileSubcompaction,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupMetaEditPtr {
+    pub data: *mut *mut BackupMetaEdit,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupPitrDBMapPtr {
+    pub data: *mut *mut BackupPitrDBMap,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupPitrTableMapPtr {
+    pub data: *mut *mut BackupPitrTableMap,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupPlacementPolicyPtr {
+    pub data: *mut *mut BackupPlacementPolicy,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupRawRangePtr {
+    pub data: *mut *mut BackupRawRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupRegionMetaHintPtr {
+    pub data: *mut *mut BackupRegionMetaHint,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupRewrittenTableIDPtr {
+    pub data: *mut *mut BackupRewrittenTableID,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupSchemaPtr {
+    pub data: *mut *mut BackupSchema,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupSortedSubRangesPtr {
+    pub data: *mut *mut BackupSortedSubRanges,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupSpanPtr {
+    pub data: *mut *mut BackupSpan,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupSpansOfFilePtr {
+    pub data: *mut *mut BackupSpansOfFile,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupStatsBlockPtr {
+    pub data: *mut *mut BackupStatsBlock,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupStatsFileIndexPtr {
+    pub data: *mut *mut BackupStatsFileIndex,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceBackupTableMetaPtr {
+    pub data: *mut *mut BackupTableMeta,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
 pub struct KvprotoSliceBool {
     pub data: *mut bool,
     pub len: usize,
@@ -25,8 +186,169 @@ pub struct KvprotoSliceBool {
 }
 
 #[repr(C)]
+pub struct KvprotoSliceCdcpbEventRowPtr {
+    pub data: *mut *mut CdcpbEventRow,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCdcpbEventPtr {
+    pub data: *mut *mut CdcpbEvent,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCdcpbTxnInfoPtr {
+    pub data: *mut *mut CdcpbTxnInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCdcpbTxnStatusPtr {
+    pub data: *mut *mut CdcpbTxnStatus,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceConfigpbConfigEntryPtr {
+    pub data: *mut *mut ConfigpbConfigEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceConfigpbLocalConfigPtr {
+    pub data: *mut *mut ConfigpbLocalConfig,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCoprocessorKeyRangePtr {
+    pub data: *mut *mut CoprocessorKeyRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCoprocessorRegionInfoPtr {
+    pub data: *mut *mut CoprocessorRegionInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCoprocessorShardInfoPtr {
+    pub data: *mut *mut CoprocessorShardInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCoprocessorStoreBatchTaskResponsePtr {
+    pub data: *mut *mut CoprocessorStoreBatchTaskResponse,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCoprocessorStoreBatchTaskPtr {
+    pub data: *mut *mut CoprocessorStoreBatchTask,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCoprocessorTableRegionsPtr {
+    pub data: *mut *mut CoprocessorTableRegions,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceCoprocessorTableShardInfosPtr {
+    pub data: *mut *mut CoprocessorTableShardInfos,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDeadlockReplaceLockByKeyItemPtr {
+    pub data: *mut *mut DeadlockReplaceLockByKeyItem,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDeadlockWaitForEntryPtr {
+    pub data: *mut *mut DeadlockWaitForEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDebugpbGetRangePropertiesResponseRangePropertyPtr {
+    pub data: *mut *mut DebugpbGetRangePropertiesResponseRangeProperty,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDebugpbListFailPointsResponseEntryPtr {
+    pub data: *mut *mut DebugpbListFailPointsResponseEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDebugpbPropertyPtr {
+    pub data: *mut *mut DebugpbProperty,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDebugpbRegionSizeResponseEntryPtr {
+    pub data: *mut *mut DebugpbRegionSizeResponseEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDiagnosticspbLogMessagePtr {
+    pub data: *mut *mut DiagnosticspbLogMessage,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDiagnosticspbServerInfoItemPtr {
+    pub data: *mut *mut DiagnosticspbServerInfoItem,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceDiagnosticspbServerInfoPairPtr {
+    pub data: *mut *mut DiagnosticspbServerInfoPair,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
 pub struct KvprotoSliceEncryptionpbEncryptedContentMetadataEntryPtr {
     pub data: *mut *mut EncryptionpbEncryptedContentMetadataEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceEncryptionpbEncryptedContentPtr {
+    pub data: *mut *mut EncryptionpbEncryptedContent,
     pub len: usize,
     pub cap: usize,
 }
@@ -46,8 +368,239 @@ pub struct KvprotoSliceEncryptionpbKeyDictionaryKeysEntryPtr {
 }
 
 #[repr(C)]
+pub struct KvprotoSliceEncryptionpbMasterKeyPtr {
+    pub data: *mut *mut EncryptionpbMasterKey,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceEnginepbCommandRequestPtr {
+    pub data: *mut *mut EnginepbCommandRequest,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceEnginepbCommandResponsePtr {
+    pub data: *mut *mut EnginepbCommandResponse,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceEraftpbConfChangeSinglePtr {
+    pub data: *mut *mut EraftpbConfChangeSingle,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceEraftpbEntryPtr {
+    pub data: *mut *mut EraftpbEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGcpbKeySpacePtr {
+    pub data: *mut *mut GcpbKeySpace,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleApiHttpRulePtr {
+    pub data: *mut *mut GoogleApiHttpRule,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufDescriptorProtoExtensionRangePtr {
+    pub data: *mut *mut GoogleProtobufDescriptorProtoExtensionRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufDescriptorProtoReservedRangePtr {
+    pub data: *mut *mut GoogleProtobufDescriptorProtoReservedRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufEnumDescriptorProtoEnumReservedRangePtr {
+    pub data: *mut *mut GoogleProtobufEnumDescriptorProtoEnumReservedRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufEnumDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufEnumDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufEnumValueDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufEnumValueDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufFieldDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufFieldDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufFileDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufFileDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufGeneratedCodeInfoAnnotationPtr {
+    pub data: *mut *mut GoogleProtobufGeneratedCodeInfoAnnotation,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufMethodDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufMethodDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufOneofDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufOneofDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufServiceDescriptorProtoPtr {
+    pub data: *mut *mut GoogleProtobufServiceDescriptorProto,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufSourceCodeInfoLocationPtr {
+    pub data: *mut *mut GoogleProtobufSourceCodeInfoLocation,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufUninterpretedOptionNamePartPtr {
+    pub data: *mut *mut GoogleProtobufUninterpretedOptionNamePart,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceGoogleProtobufUninterpretedOptionPtr {
+    pub data: *mut *mut GoogleProtobufUninterpretedOption,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportKvpbKVPairPtr {
+    pub data: *mut *mut ImportKvpbKVPair,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportKvpbMutationPtr {
+    pub data: *mut *mut ImportKvpbMutation,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportSstpbDownloadRequestSstsEntryPtr {
+    pub data: *mut *mut ImportSstpbDownloadRequestSstsEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportSstpbKVMetaPtr {
+    pub data: *mut *mut ImportSstpbKVMeta,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportSstpbKvPairPtr {
+    pub data: *mut *mut ImportSstpbKvPair,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportSstpbPairPtr {
+    pub data: *mut *mut ImportSstpbPair,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportSstpbRangePtr {
+    pub data: *mut *mut ImportSstpbRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportSstpbRewriteRulePtr {
+    pub data: *mut *mut ImportSstpbRewriteRule,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceImportSstpbSSTMetaPtr {
+    pub data: *mut *mut ImportSstpbSSTMeta,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
 pub struct KvprotoSliceInt32T {
     pub data: *mut i32,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKeyspacepbKeyspaceMetaConfigEntryPtr {
+    pub data: *mut *mut KeyspacepbKeyspaceMetaConfigEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKeyspacepbKeyspaceMetaPtr {
+    pub data: *mut *mut KeyspacepbKeyspaceMeta,
     pub len: usize,
     pub cap: usize,
 }
@@ -67,8 +620,288 @@ pub struct KvprotoSliceKvprotoStringView {
 }
 
 #[repr(C)]
+pub struct KvprotoSliceKvrpcpbKeyErrorPtr {
+    pub data: *mut *mut KvrpcpbKeyError,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbKeyRangePtr {
+    pub data: *mut *mut KvrpcpbKeyRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbKvPairPtr {
+    pub data: *mut *mut KvrpcpbKvPair,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbLeaderInfoPtr {
+    pub data: *mut *mut KvrpcpbLeaderInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbLockInfoPtr {
+    pub data: *mut *mut KvrpcpbLockInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbMutationPtr {
+    pub data: *mut *mut KvrpcpbMutation,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbMvccDebugInfoPtr {
+    pub data: *mut *mut KvrpcpbMvccDebugInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbMvccValuePtr {
+    pub data: *mut *mut KvrpcpbMvccValue,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbMvccWritePtr {
+    pub data: *mut *mut KvrpcpbMvccWrite,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbPessimisticLockKeyResultPtr {
+    pub data: *mut *mut KvrpcpbPessimisticLockKeyResult,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbPrewriteRequestForUpdateTSConstraintPtr {
+    pub data: *mut *mut KvrpcpbPrewriteRequestForUpdateTSConstraint,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbTxnInfoPtr {
+    pub data: *mut *mut KvrpcpbTxnInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceKvrpcpbTxnStatusPtr {
+    pub data: *mut *mut KvrpcpbTxnStatus,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceLogbackupFlushEventPtr {
+    pub data: *mut *mut LogbackupFlushEvent,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceLogbackupFlushResultPtr {
+    pub data: *mut *mut LogbackupFlushResult,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceLogbackupRegionCheckpointPtr {
+    pub data: *mut *mut LogbackupRegionCheckpoint,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceLogbackupRegionIdentityPtr {
+    pub data: *mut *mut LogbackupRegionIdentity,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetaStoragepbEventPtr {
+    pub data: *mut *mut MetaStoragepbEvent,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetaStoragepbKeyValuePtr {
+    pub data: *mut *mut MetaStoragepbKeyValue,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetapbBucketsPtr {
+    pub data: *mut *mut MetapbBuckets,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetapbPeerPtr {
+    pub data: *mut *mut MetapbPeer,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetapbRegionEpochPtr {
+    pub data: *mut *mut MetapbRegionEpoch,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetapbRegionPtr {
+    pub data: *mut *mut MetapbRegion,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetapbStoreLabelPtr {
+    pub data: *mut *mut MetapbStoreLabel,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceMetapbStorePtr {
+    pub data: *mut *mut MetapbStore,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbChangePeerPtr {
+    pub data: *mut *mut PdpbChangePeer,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbDemoteFailedVotersPtr {
+    pub data: *mut *mut PdpbDemoteFailedVoters,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbDfsStatItemPtr {
+    pub data: *mut *mut PdpbDfsStatItem,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbGCBarrierInfoPtr {
+    pub data: *mut *mut PdpbGCBarrierInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbGCSafePointV2Ptr {
+    pub data: *mut *mut PdpbGCSafePointV2,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbGCStatePtr {
+    pub data: *mut *mut PdpbGCState,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
 pub struct KvprotoSlicePdpbGetMembersResponseTsoAllocatorLeadersEntryPtr {
     pub data: *mut *mut PdpbGetMembersResponseTsoAllocatorLeadersEntry,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbGlobalConfigItemPtr {
+    pub data: *mut *mut PdpbGlobalConfigItem,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbGlobalGCBarrierInfoPtr {
+    pub data: *mut *mut PdpbGlobalGCBarrierInfo,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbKeyRangePtr {
+    pub data: *mut *mut PdpbKeyRange,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbMemberPtr {
+    pub data: *mut *mut PdpbMember,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbPeerReportPtr {
+    pub data: *mut *mut PdpbPeerReport,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbPeerStatPtr {
+    pub data: *mut *mut PdpbPeerStat,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbPeerStatsPtr {
+    pub data: *mut *mut PdpbPeerStats,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbPeersStatsPtr {
+    pub data: *mut *mut PdpbPeersStats,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbPeersPtr {
+    pub data: *mut *mut PdpbPeers,
     pub len: usize,
     pub cap: usize,
 }
@@ -81,6 +914,48 @@ pub struct KvprotoSlicePdpbQueryRegionResponseRegionsByIdEntryPtr {
 }
 
 #[repr(C)]
+pub struct KvprotoSlicePdpbRecordPairPtr {
+    pub data: *mut *mut PdpbRecordPair,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbRegionStatPtr {
+    pub data: *mut *mut PdpbRegionStat,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbRegionPtr {
+    pub data: *mut *mut PdpbRegion,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbSafePointEventPtr {
+    pub data: *mut *mut PdpbSafePointEvent,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbSnapshotStatPtr {
+    pub data: *mut *mut PdpbSnapshotStat,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSlicePdpbSplitIDPtr {
+    pub data: *mut *mut PdpbSplitID,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
 pub struct KvprotoSlicePdpbStoreStatsNetworkSlowScoresEntryPtr {
     pub data: *mut *mut PdpbStoreStatsNetworkSlowScoresEntry,
     pub len: usize,
@@ -88,526 +963,176 @@ pub struct KvprotoSlicePdpbStoreStatsNetworkSlowScoresEntryPtr {
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrChangePeer {
-    pub data: *mut *mut PdpbChangePeer,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrConfChangeSingle {
-    pub data: *mut *mut EraftpbConfChangeSingle,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrDemoteFailedVoters {
-    pub data: *mut *mut PdpbDemoteFailedVoters,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrDescriptorProto {
-    pub data: *mut *mut GoogleProtobufDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrDescriptorProtoExtensionRange {
-    pub data: *mut *mut GoogleProtobufDescriptorProtoExtensionRange,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrDescriptorProtoReservedRange {
-    pub data: *mut *mut GoogleProtobufDescriptorProtoReservedRange,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrDfsStatItem {
-    pub data: *mut *mut PdpbDfsStatItem,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrEncryptedContent {
-    pub data: *mut *mut EncryptionpbEncryptedContent,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrEntry {
-    pub data: *mut *mut EraftpbEntry,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrEnumDescriptorProto {
-    pub data: *mut *mut GoogleProtobufEnumDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrEnumDescriptorProtoEnumReservedRange {
-    pub data: *mut *mut GoogleProtobufEnumDescriptorProtoEnumReservedRange,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrEnumValueDescriptorProto {
-    pub data: *mut *mut GoogleProtobufEnumValueDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrFieldDescriptorProto {
-    pub data: *mut *mut GoogleProtobufFieldDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrFileDescriptorProto {
-    pub data: *mut *mut GoogleProtobufFileDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGCBarrierInfo {
-    pub data: *mut *mut PdpbGCBarrierInfo,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGCSafePointV2 {
-    pub data: *mut *mut PdpbGCSafePointV2,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGCState {
-    pub data: *mut *mut PdpbGCState,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGeneratedCodeInfoAnnotation {
-    pub data: *mut *mut GoogleProtobufGeneratedCodeInfoAnnotation,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGlobalConfigItem {
-    pub data: *mut *mut PdpbGlobalConfigItem,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGlobalGCBarrierInfo {
-    pub data: *mut *mut PdpbGlobalGCBarrierInfo,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGrantedRUTokenBucket {
-    pub data: *mut *mut ResourceManagerGrantedRUTokenBucket,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrGrantedRawResourceTokenBucket {
-    pub data: *mut *mut ResourceManagerGrantedRawResourceTokenBucket,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrKeyError {
-    pub data: *mut *mut KvrpcpbKeyError,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrKeyRange {
-    pub data: *mut *mut KvrpcpbKeyRange,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrKeyValue {
-    pub data: *mut *mut RaftServerpbKeyValue,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrKvPair {
-    pub data: *mut *mut KvrpcpbKvPair,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrLeaderInfo {
-    pub data: *mut *mut KvrpcpbLeaderInfo,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrLockInfo {
-    pub data: *mut *mut KvrpcpbLockInfo,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrMember {
-    pub data: *mut *mut PdpbMember,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrMergedRecord {
-    pub data: *mut *mut RaftServerpbMergedRecord,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrMethodDescriptorProto {
-    pub data: *mut *mut GoogleProtobufMethodDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrMutation {
-    pub data: *mut *mut KvrpcpbMutation,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrMvccDebugInfo {
-    pub data: *mut *mut KvrpcpbMvccDebugInfo,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrMvccValue {
-    pub data: *mut *mut KvrpcpbMvccValue,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrMvccWrite {
-    pub data: *mut *mut KvrpcpbMvccWrite,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrOneofDescriptorProto {
-    pub data: *mut *mut GoogleProtobufOneofDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPeer {
-    pub data: *mut *mut MetapbPeer,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPeerReport {
-    pub data: *mut *mut PdpbPeerReport,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPeerStat {
-    pub data: *mut *mut PdpbPeerStat,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPeerStats {
-    pub data: *mut *mut PdpbPeerStats,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPeers {
-    pub data: *mut *mut PdpbPeers,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPeersStats {
-    pub data: *mut *mut PdpbPeersStats,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPessimisticLockKeyResult {
-    pub data: *mut *mut KvrpcpbPessimisticLockKeyResult,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrPrewriteRequestForUpdateTSConstraint {
-    pub data: *mut *mut KvrpcpbPrewriteRequestForUpdateTSConstraint,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrProperty {
-    pub data: *mut *mut TracepbProperty,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrRawResourceItem {
-    pub data: *mut *mut ResourceManagerRawResourceItem,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrRecordPair {
-    pub data: *mut *mut PdpbRecordPair,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrRegion {
-    pub data: *mut *mut PdpbRegion,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrRegionStat {
-    pub data: *mut *mut PdpbRegionStat,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrRemoteParentSpan {
-    pub data: *mut *mut TracepbRemoteParentSpan,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrReplaceLockByKeyItem {
-    pub data: *mut *mut DeadlockReplaceLockByKeyItem,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrRequestUnitItem {
-    pub data: *mut *mut ResourceManagerRequestUnitItem,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrResourceGroup {
-    pub data: *mut *mut ResourceManagerResourceGroup,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrSafePointEvent {
-    pub data: *mut *mut PdpbSafePointEvent,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrServiceDescriptorProto {
-    pub data: *mut *mut GoogleProtobufServiceDescriptorProto,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrSnapshotCFFile {
-    pub data: *mut *mut RaftServerpbSnapshotCFFile,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrSnapshotStat {
-    pub data: *mut *mut PdpbSnapshotStat,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrSourceCodeInfoLocation {
-    pub data: *mut *mut GoogleProtobufSourceCodeInfoLocation,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrSpan {
-    pub data: *mut *mut TracepbSpan,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrSplitID {
-    pub data: *mut *mut PdpbSplitID,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrStoreLabel {
-    pub data: *mut *mut MetapbStoreLabel,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrSwitchWitness {
+pub struct KvprotoSlicePdpbSwitchWitnessPtr {
     pub data: *mut *mut PdpbSwitchWitness,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrTabletSnapshotFileMeta {
+pub struct KvprotoSliceRaftCmdpbChangePeerRequestPtr {
+    pub data: *mut *mut RaftCmdpbChangePeerRequest,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftCmdpbRequestPtr {
+    pub data: *mut *mut RaftCmdpbRequest,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftCmdpbResponsePtr {
+    pub data: *mut *mut RaftCmdpbResponse,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftCmdpbSplitRequestPtr {
+    pub data: *mut *mut RaftCmdpbSplitRequest,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftCmdpbSwitchWitnessRequestPtr {
+    pub data: *mut *mut RaftCmdpbSwitchWitnessRequest,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftServerpbKeyValuePtr {
+    pub data: *mut *mut RaftServerpbKeyValue,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftServerpbMergedRecordPtr {
+    pub data: *mut *mut RaftServerpbMergedRecord,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftServerpbRaftMessagePtr {
+    pub data: *mut *mut RaftServerpbRaftMessage,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftServerpbSnapshotCFFilePtr {
+    pub data: *mut *mut RaftServerpbSnapshotCFFile,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceRaftServerpbTabletSnapshotFileMetaPtr {
     pub data: *mut *mut RaftServerpbTabletSnapshotFileMeta,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrTokenBucketRequest {
+pub struct KvprotoSliceResourceManagerGrantedRUTokenBucketPtr {
+    pub data: *mut *mut ResourceManagerGrantedRUTokenBucket,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceResourceManagerGrantedRawResourceTokenBucketPtr {
+    pub data: *mut *mut ResourceManagerGrantedRawResourceTokenBucket,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceResourceManagerRawResourceItemPtr {
+    pub data: *mut *mut ResourceManagerRawResourceItem,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceResourceManagerRequestUnitItemPtr {
+    pub data: *mut *mut ResourceManagerRequestUnitItem,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceResourceManagerResourceGroupPtr {
+    pub data: *mut *mut ResourceManagerResourceGroup,
+    pub len: usize,
+    pub cap: usize,
+}
+
+#[repr(C)]
+pub struct KvprotoSliceResourceManagerTokenBucketRequestPtr {
     pub data: *mut *mut ResourceManagerTokenBucketRequest,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrTokenBucketResponse {
+pub struct KvprotoSliceResourceManagerTokenBucketResponsePtr {
     pub data: *mut *mut ResourceManagerTokenBucketResponse,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrTxnInfo {
-    pub data: *mut *mut KvrpcpbTxnInfo,
+pub struct KvprotoSliceResourceUsageAgentGroupTagRecordItemPtr {
+    pub data: *mut *mut ResourceUsageAgentGroupTagRecordItem,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrTxnStatus {
-    pub data: *mut *mut KvrpcpbTxnStatus,
+pub struct KvprotoSliceTikvpbBatchCommandsRequestRequestPtr {
+    pub data: *mut *mut TikvpbBatchCommandsRequestRequest,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrUninterpretedOption {
-    pub data: *mut *mut GoogleProtobufUninterpretedOption,
+pub struct KvprotoSliceTikvpbBatchCommandsResponseResponsePtr {
+    pub data: *mut *mut TikvpbBatchCommandsResponseResponse,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrUninterpretedOptionNamePart {
-    pub data: *mut *mut GoogleProtobufUninterpretedOptionNamePart,
+pub struct KvprotoSliceTracepbPropertyPtr {
+    pub data: *mut *mut TracepbProperty,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrWaitForEntry {
-    pub data: *mut *mut DeadlockWaitForEntry,
+pub struct KvprotoSliceTracepbRemoteParentSpanPtr {
+    pub data: *mut *mut TracepbRemoteParentSpan,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrdeadlockWaitForEntry {
-    pub data: *mut *mut DeadlockWaitForEntry,
+pub struct KvprotoSliceTracepbSpanPtr {
+    pub data: *mut *mut TracepbSpan,
     pub len: usize,
     pub cap: usize,
 }
 
 #[repr(C)]
-pub struct KvprotoSlicePtrmetapbBuckets {
-    pub data: *mut *mut MetapbBuckets,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrmetapbPeer {
-    pub data: *mut *mut MetapbPeer,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrmetapbRegion {
-    pub data: *mut *mut MetapbRegion,
-    pub len: usize,
-    pub cap: usize,
-}
-
-#[repr(C)]
-pub struct KvprotoSlicePtrmetapbStore {
-    pub data: *mut *mut MetapbStore,
+pub struct KvprotoSliceTsopbKeyspaceGroupMemberPtr {
+    pub data: *mut *mut TsopbKeyspaceGroupMember,
     pub len: usize,
     pub cap: usize,
 }
@@ -618,6 +1143,1165 @@ pub struct KvprotoSliceUint64T {
     pub len: usize,
     pub cap: usize,
 }
+
+#[repr(C)]
+pub struct AutoidAutoIDRequest {
+    pub dbID: i64,
+    pub tblID: i64,
+    pub isUnsigned: bool,
+    pub n: u64,
+    pub increment: i64,
+    pub offset: i64,
+    pub keyspaceID: u32,
+}
+
+pub type AutoidAutoidrequest = AutoidAutoIDRequest;
+
+#[repr(C)]
+pub struct AutoidAutoIDResponse {
+    pub min: i64,
+    pub max: i64,
+    pub errmsg: KvprotoBytesView,
+}
+
+pub type AutoidAutoidresponse = AutoidAutoIDResponse;
+
+#[repr(C)]
+pub struct AutoidRebaseRequest {
+    pub dbID: i64,
+    pub tblID: i64,
+    pub isUnsigned: bool,
+    pub base: i64,
+    pub force: bool,
+}
+
+pub type AutoidRebaserequest = AutoidRebaseRequest;
+
+#[repr(C)]
+pub struct AutoidRebaseResponse {
+    pub errmsg: KvprotoBytesView,
+}
+
+pub type AutoidRebaseresponse = AutoidRebaseResponse;
+
+#[repr(C)]
+pub struct BackupAzureBlobStorage {
+    pub endpoint: KvprotoStringView,
+    pub bucket: KvprotoStringView,
+    pub prefix: KvprotoStringView,
+    pub storage_class: KvprotoStringView,
+    pub account_name: KvprotoStringView,
+    pub shared_key: KvprotoStringView,
+    pub access_sig: KvprotoStringView,
+    pub encryption_scope: KvprotoStringView,
+    pub encryption_key: *mut BackupAzureCustomerKey,
+}
+
+pub type BackupAzureblobstorage = BackupAzureBlobStorage;
+
+#[repr(C)]
+pub struct BackupAzureCustomerKey {
+    pub encryption_key: KvprotoStringView,
+    pub encryption_key_sha256: KvprotoStringView,
+}
+
+pub type BackupAzurecustomerkey = BackupAzureCustomerKey;
+
+#[repr(C)]
+pub struct BackupBackupMeta {
+    pub cluster_id: u64,
+    pub cluster_version: KvprotoStringView,
+    pub files: KvprotoSliceBackupFilePtr,
+    pub start_version: u64,
+    pub end_version: u64,
+    pub schemas: KvprotoSliceBackupSchemaPtr,
+    pub is_raw_kv: bool,
+    pub raw_ranges: KvprotoSliceBackupRawRangePtr,
+    pub ddls: KvprotoBytesView,
+    pub br_version: KvprotoStringView,
+    pub version: i32,
+    pub file_index: *mut BackupMetaFile,
+    pub schema_index: *mut BackupMetaFile,
+    pub raw_range_index: *mut BackupMetaFile,
+    pub ddl_indexes: *mut BackupMetaFile,
+    pub backup_result: KvprotoStringView,
+    pub api_version: i32,
+    pub policies: KvprotoSliceBackupPlacementPolicyPtr,
+    pub new_collations_enabled: KvprotoStringView,
+    pub is_txn_kv: bool,
+    pub db_maps: KvprotoSliceBackupPitrDBMapPtr,
+    pub mode: i32,
+    pub ranges: KvprotoSliceBackupBackupRangePtr,
+    pub backup_size: u64,
+}
+
+pub type BackupBackupmeta = BackupBackupMeta;
+
+#[repr(C)]
+pub struct BackupBackupRange {
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub files: KvprotoSliceBackupFilePtr,
+}
+
+pub type BackupBackuprange = BackupBackupRange;
+
+#[repr(C)]
+pub struct BackupBackupRequest {
+    pub cluster_id: u64,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub start_version: u64,
+    pub end_version: u64,
+    pub rate_limit: u64,
+    pub concurrency: u32,
+    pub storage_backend: *mut BackupStorageBackend,
+    pub is_raw_kv: bool,
+    pub cf: KvprotoStringView,
+    pub compression_type: i32,
+    pub compression_level: i32,
+    pub cipher_info: *mut BackupCipherInfo,
+    pub dst_api_version: i32,
+    pub sub_ranges: KvprotoSliceKvrpcpbKeyRangePtr,
+    pub replica_read: bool,
+    pub mode: i32,
+    pub unique_id: KvprotoStringView,
+    pub context: *mut KvrpcpbContext,
+    pub sorted_sub_ranges_groups: KvprotoSliceBackupSortedSubRangesPtr,
+}
+
+pub type BackupBackuprequest = BackupBackupRequest;
+
+#[repr(C)]
+pub struct BackupBackupResponse {
+    pub error: *mut BackupError,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub files: KvprotoSliceBackupFilePtr,
+    pub api_version: i32,
+}
+
+pub type BackupBackupresponse = BackupBackupResponse;
+
+#[repr(C)]
+pub struct BackupBucket {
+    pub endpoint: KvprotoStringView,
+    pub region: KvprotoStringView,
+    pub bucket: KvprotoStringView,
+    pub prefix: KvprotoStringView,
+    pub storage_class: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct BackupCheckAdminRequest {
+}
+
+pub type BackupCheckadminrequest = BackupCheckAdminRequest;
+
+#[repr(C)]
+pub struct BackupCheckAdminResponse {
+    pub error: *mut BackupError,
+    pub region: *mut MetapbRegion,
+    pub has_pending_admin: bool,
+}
+
+pub type BackupCheckadminresponse = BackupCheckAdminResponse;
+
+#[repr(C)]
+pub struct BackupCipherInfo {
+    pub cipher_type: i32,
+    pub cipher_key: KvprotoBytesView,
+}
+
+pub type BackupCipherinfo = BackupCipherInfo;
+
+#[repr(C)]
+pub struct BackupCleanupRequest {
+    pub unique_id: KvprotoStringView,
+}
+
+pub type BackupCleanuprequest = BackupCleanupRequest;
+
+#[repr(C)]
+pub struct BackupCleanupResponse {
+    pub error: *mut BackupError,
+    pub success: bool,
+}
+
+pub type BackupCleanupresponse = BackupCleanupResponse;
+
+#[repr(C)]
+pub struct BackupCloudDynamic {
+    pub bucket: *mut BackupBucket,
+    pub provider_name: KvprotoStringView,
+    pub attrs: KvprotoSliceBackupCloudDynamicAttrsEntryPtr,
+}
+
+pub type BackupClouddynamic = BackupCloudDynamic;
+
+#[repr(C)]
+pub struct BackupClusterIDError {
+    pub current: u64,
+    pub request: u64,
+}
+
+pub type BackupClusteriderror = BackupClusterIDError;
+
+#[repr(C)]
+pub struct BackupDataFileGroup {
+    pub path: KvprotoStringView,
+    pub data_files_info: KvprotoSliceBackupDataFileInfoPtr,
+    pub min_ts: u64,
+    pub max_ts: u64,
+    pub min_resolved_ts: u64,
+    pub length: u64,
+}
+
+pub type BackupDatafilegroup = BackupDataFileGroup;
+
+#[repr(C)]
+pub struct BackupDataFileInfo {
+    pub sha256: KvprotoBytesView,
+    pub path: KvprotoStringView,
+    pub number_of_entries: i64,
+    pub min_ts: u64,
+    pub max_ts: u64,
+    pub resolved_ts: u64,
+    pub region_id: i64,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub cf: KvprotoStringView,
+    pub type_field: i32,
+    pub is_meta: bool,
+    pub table_id: i64,
+    pub length: u64,
+    pub min_begin_ts_in_default_cf: u64,
+    pub range_offset: u64,
+    pub range_length: u64,
+    pub compression_type: i32,
+    pub crc64xor: u64,
+    pub region_start_key: KvprotoBytesView,
+    pub region_end_key: KvprotoBytesView,
+    pub region_epoch: KvprotoSliceMetapbRegionEpochPtr,
+    pub file_encryption_info: *mut EncryptionpbFileEncryptionInfo,
+}
+
+pub type BackupDatafileinfo = BackupDataFileInfo;
+
+#[repr(C)]
+pub struct BackupDeleteSpansOfFile {
+    pub path: KvprotoStringView,
+    pub spans: KvprotoSliceBackupSpanPtr,
+    pub whole_file_length: u64,
+}
+
+pub type BackupDeletespansoffile = BackupDeleteSpansOfFile;
+
+#[repr(C)]
+pub struct BackupError {
+    pub msg: KvprotoStringView,
+    // oneof discriminator storing the active field number
+    pub detail_case: i32,
+    pub cluster_id_error: *mut BackupClusterIDError,
+    pub kv_error: *mut KvrpcpbKeyError,
+    pub region_error: *mut ErrorpbError,
+}
+
+#[repr(C)]
+pub struct BackupExternalStorageRestoreRequest {
+    pub storage_backend: *mut BackupStorageBackend,
+    pub object_name: KvprotoStringView,
+    pub restore_name: KvprotoStringView,
+    pub content_length: u64,
+}
+
+pub type BackupExternalstoragerestorerequest = BackupExternalStorageRestoreRequest;
+
+#[repr(C)]
+pub struct BackupExternalStorageRestoreResponse {
+}
+
+pub type BackupExternalstoragerestoreresponse = BackupExternalStorageRestoreResponse;
+
+#[repr(C)]
+pub struct BackupExternalStorageSaveRequest {
+    pub storage_backend: *mut BackupStorageBackend,
+    pub object_name: KvprotoStringView,
+    pub content_length: u64,
+}
+
+pub type BackupExternalstoragesaverequest = BackupExternalStorageSaveRequest;
+
+#[repr(C)]
+pub struct BackupExternalStorageSaveResponse {
+}
+
+pub type BackupExternalstoragesaveresponse = BackupExternalStorageSaveResponse;
+
+#[repr(C)]
+pub struct BackupFile {
+    pub name: KvprotoStringView,
+    pub sha256: KvprotoBytesView,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub start_version: u64,
+    pub end_version: u64,
+    pub crc64xor: u64,
+    pub total_kvs: u64,
+    pub total_bytes: u64,
+    pub cf: KvprotoStringView,
+    pub size: u64,
+    pub cipher_iv: KvprotoBytesView,
+    pub table_metas: KvprotoSliceBackupTableMetaPtr,
+}
+
+#[repr(C)]
+pub struct BackupGCS {
+    pub endpoint: KvprotoStringView,
+    pub bucket: KvprotoStringView,
+    pub prefix: KvprotoStringView,
+    pub storage_class: KvprotoStringView,
+    pub predefined_acl: KvprotoStringView,
+    pub credentials_blob: KvprotoStringView,
+}
+
+pub type BackupGcs = BackupGCS;
+
+#[repr(C)]
+pub struct BackupHDFS {
+    pub remote: KvprotoStringView,
+}
+
+pub type BackupHdfs = BackupHDFS;
+
+#[repr(C)]
+pub struct BackupIDMap {
+    pub upstream_id: i64,
+    pub downstream_id: i64,
+}
+
+pub type BackupIdmap = BackupIDMap;
+
+#[repr(C)]
+pub struct BackupIngestedSSTs {
+    pub rewritten_tables: KvprotoSliceBackupRewrittenTableIDPtr,
+    pub files: KvprotoSliceBackupFilePtr,
+    pub as_if_ts: u64,
+    pub files_prefix_hint: KvprotoStringView,
+    pub finished: bool,
+    pub backup_uuid: KvprotoBytesView,
+}
+
+pub type BackupIngestedssts = BackupIngestedSSTs;
+
+#[repr(C)]
+pub struct BackupLocal {
+    pub path: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct BackupLogFileCompaction {
+    pub compaction_from_ts: u64,
+    pub compaction_until_ts: u64,
+    pub name: KvprotoStringView,
+    pub comments: KvprotoStringView,
+    pub artifacts: KvprotoStringView,
+    pub artifacts_hash: u64,
+    pub generated_files: KvprotoStringView,
+    pub input_min_ts: u64,
+    pub input_max_ts: u64,
+}
+
+pub type BackupLogfilecompaction = BackupLogFileCompaction;
+
+#[repr(C)]
+pub struct BackupLogFileSubcompaction {
+    pub meta: *mut BackupLogFileSubcompactionMeta,
+    pub sst_outputs: KvprotoSliceBackupFilePtr,
+    pub region_meta_hints: KvprotoSliceBackupRegionMetaHintPtr,
+}
+
+pub type BackupLogfilesubcompaction = BackupLogFileSubcompaction;
+
+#[repr(C)]
+pub struct BackupLogFileSubcompactionMeta {
+    pub size: u64,
+    pub region_id: u64,
+    pub cf: KvprotoStringView,
+    pub input_max_ts: u64,
+    pub input_min_ts: u64,
+    pub compact_from_ts: u64,
+    pub compact_until_ts: u64,
+    pub min_key: KvprotoBytesView,
+    pub max_key: KvprotoBytesView,
+    pub ty: i32,
+    pub table_id: i64,
+    pub sources: KvprotoSliceBackupSpansOfFilePtr,
+}
+
+pub type BackupLogfilesubcompactionmeta = BackupLogFileSubcompactionMeta;
+
+#[repr(C)]
+pub struct BackupLogFileSubcompactions {
+    pub subcompactions: KvprotoSliceBackupLogFileSubcompactionPtr,
+}
+
+pub type BackupLogfilesubcompactions = BackupLogFileSubcompactions;
+
+#[repr(C)]
+pub struct BackupMasterKeyConfig {
+    pub encryption_type: i32,
+    pub master_keys: KvprotoSliceEncryptionpbMasterKeyPtr,
+}
+
+pub type BackupMasterkeyconfig = BackupMasterKeyConfig;
+
+#[repr(C)]
+pub struct BackupMetaEdit {
+    pub path: KvprotoStringView,
+    pub delete_physical_files: KvprotoSliceKvprotoStringView,
+    pub delete_logical_files: KvprotoSliceBackupDeleteSpansOfFilePtr,
+    pub destruct_self: bool,
+    pub all_data_files_compacted: bool,
+}
+
+pub type BackupMetaedit = BackupMetaEdit;
+
+#[repr(C)]
+pub struct BackupMetaFile {
+    pub meta_files: KvprotoSliceBackupFilePtr,
+    pub data_files: KvprotoSliceBackupFilePtr,
+    pub schemas: KvprotoSliceBackupSchemaPtr,
+    pub raw_ranges: KvprotoSliceBackupRawRangePtr,
+    pub ddls: KvprotoSliceKvprotoBytesView,
+    pub backup_ranges: KvprotoSliceBackupBackupRangePtr,
+}
+
+pub type BackupMetafile = BackupMetaFile;
+
+#[repr(C)]
+pub struct BackupMetadata {
+    pub files: KvprotoSliceBackupDataFileInfoPtr,
+    pub store_id: i64,
+    pub resolved_ts: u64,
+    pub max_ts: u64,
+    pub min_ts: u64,
+    pub file_groups: KvprotoSliceBackupDataFileGroupPtr,
+    pub meta_version: i32,
+}
+
+#[repr(C)]
+pub struct BackupMigration {
+    pub edit_meta: KvprotoSliceBackupMetaEditPtr,
+    pub truncated_to: u64,
+    pub compactions: KvprotoSliceBackupLogFileCompactionPtr,
+    pub destruct_prefix: KvprotoSliceKvprotoStringView,
+    pub creator: KvprotoStringView,
+    pub version: i32,
+    pub ingested_sst_paths: KvprotoSliceKvprotoStringView,
+}
+
+#[repr(C)]
+pub struct BackupNoop {
+}
+
+#[repr(C)]
+pub struct BackupPitrDBMap {
+    pub name: KvprotoStringView,
+    pub id_map: *mut BackupIDMap,
+    pub tables: KvprotoSliceBackupPitrTableMapPtr,
+    pub filtered_out: bool,
+}
+
+pub type BackupPitrdbmap = BackupPitrDBMap;
+
+#[repr(C)]
+pub struct BackupPitrTableMap {
+    pub name: KvprotoStringView,
+    pub id_map: *mut BackupIDMap,
+    pub partitions: KvprotoSliceBackupIDMapPtr,
+    pub filtered_out: bool,
+}
+
+pub type BackupPitrtablemap = BackupPitrTableMap;
+
+#[repr(C)]
+pub struct BackupPlacementPolicy {
+    pub info: KvprotoBytesView,
+}
+
+pub type BackupPlacementpolicy = BackupPlacementPolicy;
+
+#[repr(C)]
+pub struct BackupPrepareRequest {
+    pub save_to_storage: bool,
+}
+
+pub type BackupPreparerequest = BackupPrepareRequest;
+
+#[repr(C)]
+pub struct BackupPrepareResponse {
+    pub error: *mut BackupError,
+    pub unique_id: KvprotoStringView,
+    pub collect_file_count: u64,
+    pub collect_file_size: u64,
+}
+
+pub type BackupPrepareresponse = BackupPrepareResponse;
+
+#[repr(C)]
+pub struct BackupPrepareSnapshotBackupRequest {
+    pub ty: i32,
+    pub regions: KvprotoSliceMetapbRegionPtr,
+    pub lease_in_seconds: u64,
+}
+
+pub type BackupPreparesnapshotbackuprequest = BackupPrepareSnapshotBackupRequest;
+
+#[repr(C)]
+pub struct BackupPrepareSnapshotBackupResponse {
+    pub ty: i32,
+    pub region: *mut MetapbRegion,
+    pub error: *mut ErrorpbError,
+    pub last_lease_is_valid: bool,
+}
+
+pub type BackupPreparesnapshotbackupresponse = BackupPrepareSnapshotBackupResponse;
+
+#[repr(C)]
+pub struct BackupRawRange {
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub cf: KvprotoStringView,
+}
+
+pub type BackupRawrange = BackupRawRange;
+
+#[repr(C)]
+pub struct BackupRegionMetaHint {
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub region_epoch: *mut MetapbRegionEpoch,
+}
+
+pub type BackupRegionmetahint = BackupRegionMetaHint;
+
+#[repr(C)]
+pub struct BackupRewrittenTableID {
+    pub ancestor_upstream: i64,
+    pub upstream: i64,
+}
+
+pub type BackupRewrittentableid = BackupRewrittenTableID;
+
+#[repr(C)]
+pub struct BackupS3 {
+    pub endpoint: KvprotoStringView,
+    pub region: KvprotoStringView,
+    pub bucket: KvprotoStringView,
+    pub prefix: KvprotoStringView,
+    pub storage_class: KvprotoStringView,
+    pub sse: KvprotoStringView,
+    pub acl: KvprotoStringView,
+    pub access_key: KvprotoStringView,
+    pub secret_access_key: KvprotoStringView,
+    pub force_path_style: bool,
+    pub sse_kms_key_id: KvprotoStringView,
+    pub role_arn: KvprotoStringView,
+    pub external_id: KvprotoStringView,
+    pub object_lock_enabled: bool,
+    pub session_token: KvprotoStringView,
+    pub provider: KvprotoStringView,
+    pub profile: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct BackupSchema {
+    pub db: KvprotoBytesView,
+    pub table: KvprotoBytesView,
+    pub crc64xor: u64,
+    pub total_kvs: u64,
+    pub total_bytes: u64,
+    pub tiflash_replicas: u32,
+    pub stats: KvprotoBytesView,
+    pub stats_index: KvprotoSliceBackupStatsFileIndexPtr,
+}
+
+#[repr(C)]
+pub struct BackupSortedSubRanges {
+    pub sub_ranges: KvprotoSliceKvrpcpbKeyRangePtr,
+}
+
+pub type BackupSortedsubranges = BackupSortedSubRanges;
+
+#[repr(C)]
+pub struct BackupSpan {
+    pub offset: u64,
+    pub length: u64,
+}
+
+#[repr(C)]
+pub struct BackupSpansOfFile {
+    pub path: KvprotoStringView,
+    pub spans: KvprotoSliceBackupSpanPtr,
+}
+
+pub type BackupSpansoffile = BackupSpansOfFile;
+
+#[repr(C)]
+pub struct BackupStatsBlock {
+    pub physical_id: i64,
+    pub json_table: KvprotoBytesView,
+}
+
+pub type BackupStatsblock = BackupStatsBlock;
+
+#[repr(C)]
+pub struct BackupStatsFile {
+    pub blocks: KvprotoSliceBackupStatsBlockPtr,
+}
+
+pub type BackupStatsfile = BackupStatsFile;
+
+#[repr(C)]
+pub struct BackupStatsFileIndex {
+    pub name: KvprotoStringView,
+    pub sha256: KvprotoBytesView,
+    pub size_enc: u64,
+    pub size_ori: u64,
+    pub cipher_iv: KvprotoBytesView,
+    pub inline_data: KvprotoBytesView,
+}
+
+pub type BackupStatsfileindex = BackupStatsFileIndex;
+
+#[repr(C)]
+pub struct BackupStorageBackend {
+    // oneof discriminator storing the active field number
+    pub backend_case: i32,
+    pub noop: *mut BackupNoop,
+    pub local: *mut BackupLocal,
+    pub s3: *mut BackupS3,
+    pub gcs: *mut BackupGCS,
+    pub cloud_dynamic: *mut BackupCloudDynamic,
+    pub hdfs: *mut BackupHDFS,
+    pub azure_blob_storage: *mut BackupAzureBlobStorage,
+}
+
+pub type BackupStoragebackend = BackupStorageBackend;
+
+#[repr(C)]
+pub struct BackupStreamBackupError {
+    pub happen_at: u64,
+    pub error_code: KvprotoStringView,
+    pub error_message: KvprotoStringView,
+    pub store_id: u64,
+}
+
+pub type BackupStreambackuperror = BackupStreamBackupError;
+
+#[repr(C)]
+pub struct BackupStreamBackupTaskInfo {
+    pub storage: *mut BackupStorageBackend,
+    pub start_ts: u64,
+    pub end_ts: u64,
+    pub name: KvprotoStringView,
+    pub table_filter: KvprotoSliceKvprotoStringView,
+    pub compression_type: i32,
+    pub security_config: *mut BackupStreamBackupTaskSecurityConfig,
+}
+
+pub type BackupStreambackuptaskinfo = BackupStreamBackupTaskInfo;
+
+#[repr(C)]
+pub struct BackupStreamBackupTaskSecurityConfig {
+    // oneof discriminator storing the active field number
+    pub encryption_case: i32,
+    pub plaintext_data_key: *mut BackupCipherInfo,
+    pub master_key_config: *mut BackupMasterKeyConfig,
+}
+
+pub type BackupStreambackuptasksecurityconfig = BackupStreamBackupTaskSecurityConfig;
+
+#[repr(C)]
+pub struct BackupTableMeta {
+    pub physical_id: i64,
+    pub crc64xor: u64,
+    pub total_kvs: u64,
+    pub total_bytes: u64,
+}
+
+pub type BackupTablemeta = BackupTableMeta;
+
+#[repr(C)]
+pub struct CdcpbChangeDataEvent {
+    pub events: KvprotoSliceCdcpbEventPtr,
+    pub resolved_ts: *mut CdcpbResolvedTs,
+}
+
+pub type CdcpbChangedataevent = CdcpbChangeDataEvent;
+
+#[repr(C)]
+pub struct CdcpbChangeDataRequest {
+    pub header: *mut CdcpbHeader,
+    pub region_id: u64,
+    pub region_epoch: *mut MetapbRegionEpoch,
+    pub checkpoint_ts: u64,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub request_id: u64,
+    pub extra_op: i32,
+    // oneof discriminator storing the active field number
+    pub request_case: i32,
+    pub register_field: *mut CdcpbChangeDataRequestRegister,
+    pub notify_txn_status: *mut CdcpbChangeDataRequestNotifyTxnStatus,
+    pub kv_api: i32,
+    pub filter_loop: bool,
+    pub deregister: *mut CdcpbChangeDataRequestDeregister,
+}
+
+pub type CdcpbChangedatarequest = CdcpbChangeDataRequest;
+
+#[repr(C)]
+pub struct CdcpbChangeDataRequestDeregister {
+}
+
+pub type CdcpbChangedatarequestderegister = CdcpbChangeDataRequestDeregister;
+
+#[repr(C)]
+pub struct CdcpbChangeDataRequestNotifyTxnStatus {
+    pub txn_status: KvprotoSliceCdcpbTxnStatusPtr,
+}
+
+pub type CdcpbChangedatarequestnotifytxnstatus = CdcpbChangeDataRequestNotifyTxnStatus;
+
+#[repr(C)]
+pub struct CdcpbChangeDataRequestRegister {
+}
+
+pub type CdcpbChangedatarequestregister = CdcpbChangeDataRequestRegister;
+
+#[repr(C)]
+pub struct CdcpbClusterIDMismatch {
+    pub current: u64,
+    pub request: u64,
+}
+
+pub type CdcpbClusteridmismatch = CdcpbClusterIDMismatch;
+
+#[repr(C)]
+pub struct CdcpbCompatibility {
+    pub required_version: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct CdcpbCongested {
+    pub region_id: u64,
+}
+
+#[repr(C)]
+pub struct CdcpbDuplicateRequest {
+    pub region_id: u64,
+}
+
+pub type CdcpbDuplicaterequest = CdcpbDuplicateRequest;
+
+#[repr(C)]
+pub struct CdcpbError {
+    pub not_leader: *mut ErrorpbNotLeader,
+    pub region_not_found: *mut ErrorpbRegionNotFound,
+    pub epoch_not_match: *mut ErrorpbEpochNotMatch,
+    pub duplicate_request: *mut CdcpbDuplicateRequest,
+    pub compatibility: *mut CdcpbCompatibility,
+    pub cluster_id_mismatch: *mut CdcpbClusterIDMismatch,
+    pub server_is_busy: *mut ErrorpbServerIsBusy,
+    pub congested: *mut CdcpbCongested,
+}
+
+#[repr(C)]
+pub struct CdcpbEvent {
+    pub region_id: u64,
+    pub index: u64,
+    // oneof discriminator storing the active field number
+    pub event_case: i32,
+    pub entries: *mut CdcpbEventEntries,
+    pub admin: *mut CdcpbEventAdmin,
+    pub error: *mut CdcpbError,
+    pub resolved_ts: u64,
+    pub request_id: u64,
+    pub long_txn: *mut CdcpbEventLongTxn,
+}
+
+#[repr(C)]
+pub struct CdcpbEventAdmin {
+    pub admin_request: *mut RaftCmdpbAdminRequest,
+    pub admin_response: *mut RaftCmdpbAdminResponse,
+}
+
+pub type CdcpbEventadmin = CdcpbEventAdmin;
+
+#[repr(C)]
+pub struct CdcpbEventEntries {
+    pub entries: KvprotoSliceCdcpbEventRowPtr,
+}
+
+pub type CdcpbEvententries = CdcpbEventEntries;
+
+#[repr(C)]
+pub struct CdcpbEventLongTxn {
+    pub txn_info: KvprotoSliceCdcpbTxnInfoPtr,
+}
+
+pub type CdcpbEventlongtxn = CdcpbEventLongTxn;
+
+#[repr(C)]
+pub struct CdcpbEventRow {
+    pub start_ts: u64,
+    pub commit_ts: u64,
+    pub type_field: i32,
+    pub op_type: i32,
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+    pub old_value: KvprotoBytesView,
+    pub expire_ts_unix_secs: u64,
+    pub txn_source: u64,
+    pub generation: u64,
+}
+
+pub type CdcpbEventrow = CdcpbEventRow;
+
+#[repr(C)]
+pub struct CdcpbHeader {
+    pub cluster_id: u64,
+    pub ticdc_version: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct CdcpbResolvedTs {
+    pub regions: KvprotoSliceUint64T,
+    pub ts: u64,
+    pub request_id: u64,
+}
+
+pub type CdcpbResolvedts = CdcpbResolvedTs;
+
+#[repr(C)]
+pub struct CdcpbTxnInfo {
+    pub start_ts: u64,
+    pub primary: KvprotoBytesView,
+}
+
+pub type CdcpbTxninfo = CdcpbTxnInfo;
+
+#[repr(C)]
+pub struct CdcpbTxnStatus {
+    pub start_ts: u64,
+    pub min_commit_ts: u64,
+    pub commit_ts: u64,
+    pub is_rolled_back: bool,
+}
+
+pub type CdcpbTxnstatus = CdcpbTxnStatus;
+
+#[repr(C)]
+pub struct ConfigpbConfigEntry {
+    pub name: KvprotoStringView,
+    pub value: KvprotoStringView,
+}
+
+pub type ConfigpbConfigentry = ConfigpbConfigEntry;
+
+#[repr(C)]
+pub struct ConfigpbConfigKind {
+    // oneof discriminator storing the active field number
+    pub kind_case: i32,
+    pub local: *mut ConfigpbLocal,
+    pub global: *mut ConfigpbGlobal,
+}
+
+pub type ConfigpbConfigkind = ConfigpbConfigKind;
+
+#[repr(C)]
+pub struct ConfigpbCreateRequest {
+    pub header: *mut ConfigpbHeader,
+    pub version: *mut ConfigpbVersion,
+    pub component: KvprotoStringView,
+    pub component_id: KvprotoStringView,
+    pub config: KvprotoStringView,
+}
+
+pub type ConfigpbCreaterequest = ConfigpbCreateRequest;
+
+#[repr(C)]
+pub struct ConfigpbCreateResponse {
+    pub header: *mut ConfigpbHeader,
+    pub status: *mut ConfigpbStatus,
+    pub version: *mut ConfigpbVersion,
+    pub config: KvprotoStringView,
+}
+
+pub type ConfigpbCreateresponse = ConfigpbCreateResponse;
+
+#[repr(C)]
+pub struct ConfigpbDeleteRequest {
+    pub header: *mut ConfigpbHeader,
+    pub version: *mut ConfigpbVersion,
+    pub kind: *mut ConfigpbConfigKind,
+}
+
+pub type ConfigpbDeleterequest = ConfigpbDeleteRequest;
+
+#[repr(C)]
+pub struct ConfigpbDeleteResponse {
+    pub header: *mut ConfigpbHeader,
+    pub status: *mut ConfigpbStatus,
+    pub version: *mut ConfigpbVersion,
+}
+
+pub type ConfigpbDeleteresponse = ConfigpbDeleteResponse;
+
+#[repr(C)]
+pub struct ConfigpbGetAllRequest {
+    pub header: *mut ConfigpbHeader,
+}
+
+pub type ConfigpbGetallrequest = ConfigpbGetAllRequest;
+
+#[repr(C)]
+pub struct ConfigpbGetAllResponse {
+    pub header: *mut ConfigpbHeader,
+    pub status: *mut ConfigpbStatus,
+    pub local_configs: KvprotoSliceConfigpbLocalConfigPtr,
+}
+
+pub type ConfigpbGetallresponse = ConfigpbGetAllResponse;
+
+#[repr(C)]
+pub struct ConfigpbGetRequest {
+    pub header: *mut ConfigpbHeader,
+    pub version: *mut ConfigpbVersion,
+    pub component: KvprotoStringView,
+    pub component_id: KvprotoStringView,
+}
+
+pub type ConfigpbGetrequest = ConfigpbGetRequest;
+
+#[repr(C)]
+pub struct ConfigpbGetResponse {
+    pub header: *mut ConfigpbHeader,
+    pub status: *mut ConfigpbStatus,
+    pub version: *mut ConfigpbVersion,
+    pub config: KvprotoStringView,
+}
+
+pub type ConfigpbGetresponse = ConfigpbGetResponse;
+
+#[repr(C)]
+pub struct ConfigpbGlobal {
+    pub component: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct ConfigpbHeader {
+    pub cluster_id: u64,
+}
+
+#[repr(C)]
+pub struct ConfigpbLocal {
+    pub component_id: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct ConfigpbLocalConfig {
+    pub version: *mut ConfigpbVersion,
+    pub component: KvprotoStringView,
+    pub component_id: KvprotoStringView,
+    pub config: KvprotoStringView,
+}
+
+pub type ConfigpbLocalconfig = ConfigpbLocalConfig;
+
+#[repr(C)]
+pub struct ConfigpbStatus {
+    pub code: i32,
+    pub message: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct ConfigpbUpdateRequest {
+    pub header: *mut ConfigpbHeader,
+    pub version: *mut ConfigpbVersion,
+    pub kind: *mut ConfigpbConfigKind,
+    pub entries: KvprotoSliceConfigpbConfigEntryPtr,
+}
+
+pub type ConfigpbUpdaterequest = ConfigpbUpdateRequest;
+
+#[repr(C)]
+pub struct ConfigpbUpdateResponse {
+    pub header: *mut ConfigpbHeader,
+    pub status: *mut ConfigpbStatus,
+    pub version: *mut ConfigpbVersion,
+    pub config: KvprotoStringView,
+}
+
+pub type ConfigpbUpdateresponse = ConfigpbUpdateResponse;
+
+#[repr(C)]
+pub struct ConfigpbVersion {
+    pub local: u64,
+    pub global: u64,
+}
+
+#[repr(C)]
+pub struct CoprocessorBatchRequest {
+    pub context: *mut KvrpcpbContext,
+    pub tp: i64,
+    pub data: KvprotoBytesView,
+    pub regions: KvprotoSliceCoprocessorRegionInfoPtr,
+    pub start_ts: u64,
+    pub schema_ver: i64,
+    pub table_regions: KvprotoSliceCoprocessorTableRegionsPtr,
+    pub log_id: KvprotoStringView,
+    pub connection_id: u64,
+    pub connection_alias: KvprotoStringView,
+    pub table_shard_infos: KvprotoSliceCoprocessorTableShardInfosPtr,
+}
+
+pub type CoprocessorBatchrequest = CoprocessorBatchRequest;
+
+#[repr(C)]
+pub struct CoprocessorBatchResponse {
+    pub data: KvprotoBytesView,
+    pub other_error: KvprotoStringView,
+    pub exec_details: *mut KvrpcpbExecDetails,
+    pub retry_regions: KvprotoSliceMetapbRegionPtr,
+    pub retry_shards: KvprotoSliceCoprocessorShardInfoPtr,
+}
+
+pub type CoprocessorBatchresponse = CoprocessorBatchResponse;
+
+#[repr(C)]
+pub struct CoprocessorDelegateRequest {
+    pub context: *mut KvrpcpbContext,
+    pub start_ts: u64,
+    pub ranges: KvprotoSliceCoprocessorKeyRangePtr,
+    pub mem_table_sequence: u64,
+    pub snapshot_sequence: u64,
+}
+
+pub type CoprocessorDelegaterequest = CoprocessorDelegateRequest;
+
+#[repr(C)]
+pub struct CoprocessorDelegateResponse {
+    pub mem_table_data: KvprotoBytesView,
+    pub snapshot: KvprotoBytesView,
+    pub region_error: *mut ErrorpbError,
+    pub locked: *mut KvrpcpbLockInfo,
+    pub other_error: KvprotoStringView,
+    pub mem_table_sequence: u64,
+}
+
+pub type CoprocessorDelegateresponse = CoprocessorDelegateResponse;
+
+#[repr(C)]
+pub struct CoprocessorKeyRange {
+    pub start: KvprotoBytesView,
+    pub end: KvprotoBytesView,
+}
+
+pub type CoprocessorKeyrange = CoprocessorKeyRange;
+
+#[repr(C)]
+pub struct CoprocessorRegionInfo {
+    pub region_id: u64,
+    pub region_epoch: *mut MetapbRegionEpoch,
+    pub ranges: KvprotoSliceCoprocessorKeyRangePtr,
+}
+
+pub type CoprocessorRegioninfo = CoprocessorRegionInfo;
+
+#[repr(C)]
+pub struct CoprocessorRequest {
+    pub context: *mut KvrpcpbContext,
+    pub tp: i64,
+    pub data: KvprotoBytesView,
+    pub ranges: KvprotoSliceCoprocessorKeyRangePtr,
+    pub is_cache_enabled: bool,
+    pub cache_if_match_version: u64,
+    pub start_ts: u64,
+    pub schema_ver: i64,
+    pub is_trace_enabled: bool,
+    pub paging_size: u64,
+    pub tasks: KvprotoSliceCoprocessorStoreBatchTaskPtr,
+    pub connection_id: u64,
+    pub connection_alias: KvprotoStringView,
+    pub table_shard_infos: KvprotoSliceCoprocessorTableShardInfosPtr,
+}
+
+#[repr(C)]
+pub struct CoprocessorResponse {
+    pub data: KvprotoBytesView,
+    pub region_error: *mut ErrorpbError,
+    pub locked: *mut KvrpcpbLockInfo,
+    pub other_error: KvprotoStringView,
+    pub range_field: *mut CoprocessorKeyRange,
+    pub exec_details: *mut KvrpcpbExecDetails,
+    pub is_cache_hit: bool,
+    pub cache_last_version: u64,
+    pub can_be_cached: bool,
+    pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
+    pub latest_buckets_version: u64,
+    pub batch_responses: KvprotoSliceCoprocessorStoreBatchTaskResponsePtr,
+}
+
+#[repr(C)]
+pub struct CoprocessorShardInfo {
+    pub shard_id: u64,
+    pub shard_epoch: u64,
+    pub ranges: KvprotoSliceCoprocessorKeyRangePtr,
+}
+
+pub type CoprocessorShardinfo = CoprocessorShardInfo;
+
+#[repr(C)]
+pub struct CoprocessorStoreBatchTask {
+    pub region_id: u64,
+    pub region_epoch: *mut MetapbRegionEpoch,
+    pub peer: *mut MetapbPeer,
+    pub ranges: KvprotoSliceCoprocessorKeyRangePtr,
+    pub task_id: u64,
+}
+
+pub type CoprocessorStorebatchtask = CoprocessorStoreBatchTask;
+
+#[repr(C)]
+pub struct CoprocessorStoreBatchTaskResponse {
+    pub data: KvprotoBytesView,
+    pub region_error: *mut ErrorpbError,
+    pub locked: *mut KvrpcpbLockInfo,
+    pub other_error: KvprotoStringView,
+    pub task_id: u64,
+    pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
+}
+
+pub type CoprocessorStorebatchtaskresponse = CoprocessorStoreBatchTaskResponse;
+
+#[repr(C)]
+pub struct CoprocessorTableRegions {
+    pub physical_table_id: i64,
+    pub regions: KvprotoSliceCoprocessorRegionInfoPtr,
+}
+
+pub type CoprocessorTableregions = CoprocessorTableRegions;
+
+#[repr(C)]
+pub struct CoprocessorTableShardInfos {
+    pub executor_id: KvprotoStringView,
+    pub shard_infos: KvprotoSliceCoprocessorShardInfoPtr,
+}
+
+pub type CoprocessorTableshardinfos = CoprocessorTableShardInfos;
 
 #[repr(C)]
 pub struct DeadlockDeadlockRequest {
@@ -632,7 +2316,7 @@ pub type DeadlockDeadlockrequest = DeadlockDeadlockRequest;
 pub struct DeadlockDeadlockResponse {
     pub entry: *mut DeadlockWaitForEntry,
     pub deadlock_key_hash: u64,
-    pub wait_chain: KvprotoSlicePtrWaitForEntry,
+    pub wait_chain: KvprotoSliceDeadlockWaitForEntryPtr,
     pub deadlock_key: KvprotoBytesView,
 }
 
@@ -650,7 +2334,7 @@ pub type DeadlockReplacelockbykeyitem = DeadlockReplaceLockByKeyItem;
 
 #[repr(C)]
 pub struct DeadlockReplaceLocksByKeysRequest {
-    pub items: KvprotoSlicePtrReplaceLockByKeyItem,
+    pub items: KvprotoSliceDeadlockReplaceLockByKeyItemPtr,
 }
 
 pub type DeadlockReplacelocksbykeysrequest = DeadlockReplaceLocksByKeysRequest;
@@ -663,7 +2347,7 @@ pub type DeadlockWaitforentriesrequest = DeadlockWaitForEntriesRequest;
 
 #[repr(C)]
 pub struct DeadlockWaitForEntriesResponse {
-    pub entries: KvprotoSlicePtrWaitForEntry,
+    pub entries: KvprotoSliceDeadlockWaitForEntryPtr,
 }
 
 pub type DeadlockWaitforentriesresponse = DeadlockWaitForEntriesResponse;
@@ -679,6 +2363,608 @@ pub struct DeadlockWaitForEntry {
 }
 
 pub type DeadlockWaitforentry = DeadlockWaitForEntry;
+
+#[repr(C)]
+pub struct DebugpbCompactRequest {
+    pub db: i32,
+    pub cf: KvprotoStringView,
+    pub from_key: KvprotoBytesView,
+    pub to_key: KvprotoBytesView,
+    pub threads: u32,
+    pub bottommost_level_compaction: i32,
+}
+
+pub type DebugpbCompactrequest = DebugpbCompactRequest;
+
+#[repr(C)]
+pub struct DebugpbCompactResponse {
+}
+
+pub type DebugpbCompactresponse = DebugpbCompactResponse;
+
+#[repr(C)]
+pub struct DebugpbFlashbackToVersionRequest {
+    pub context: *mut KvrpcpbContext,
+    pub version: u64,
+    pub region_id: u64,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub start_ts: u64,
+    pub commit_ts: u64,
+}
+
+pub type DebugpbFlashbacktoversionrequest = DebugpbFlashbackToVersionRequest;
+
+#[repr(C)]
+pub struct DebugpbFlashbackToVersionResponse {
+    pub error: KvprotoStringView,
+}
+
+pub type DebugpbFlashbacktoversionresponse = DebugpbFlashbackToVersionResponse;
+
+#[repr(C)]
+pub struct DebugpbGetAllRegionsInStoreRequest {
+}
+
+pub type DebugpbGetallregionsinstorerequest = DebugpbGetAllRegionsInStoreRequest;
+
+#[repr(C)]
+pub struct DebugpbGetAllRegionsInStoreResponse {
+    pub regions: KvprotoSliceUint64T,
+}
+
+pub type DebugpbGetallregionsinstoreresponse = DebugpbGetAllRegionsInStoreResponse;
+
+#[repr(C)]
+pub struct DebugpbGetClusterInfoRequest {
+}
+
+pub type DebugpbGetclusterinforequest = DebugpbGetClusterInfoRequest;
+
+#[repr(C)]
+pub struct DebugpbGetClusterInfoResponse {
+    pub cluster_id: u64,
+}
+
+pub type DebugpbGetclusterinforesponse = DebugpbGetClusterInfoResponse;
+
+#[repr(C)]
+pub struct DebugpbGetMetricsRequest {
+    pub all: bool,
+}
+
+pub type DebugpbGetmetricsrequest = DebugpbGetMetricsRequest;
+
+#[repr(C)]
+pub struct DebugpbGetMetricsResponse {
+    pub prometheus: KvprotoStringView,
+    pub rocksdb_kv: KvprotoStringView,
+    pub rocksdb_raft: KvprotoStringView,
+    pub jemalloc: KvprotoStringView,
+    pub store_id: u64,
+}
+
+pub type DebugpbGetmetricsresponse = DebugpbGetMetricsResponse;
+
+#[repr(C)]
+pub struct DebugpbGetRangePropertiesRequest {
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+}
+
+pub type DebugpbGetrangepropertiesrequest = DebugpbGetRangePropertiesRequest;
+
+#[repr(C)]
+pub struct DebugpbGetRangePropertiesResponse {
+    pub properties: KvprotoSliceDebugpbGetRangePropertiesResponseRangePropertyPtr,
+}
+
+pub type DebugpbGetrangepropertiesresponse = DebugpbGetRangePropertiesResponse;
+
+#[repr(C)]
+pub struct DebugpbGetRangePropertiesResponseRangeProperty {
+    pub key: KvprotoStringView,
+    pub value: KvprotoStringView,
+}
+
+pub type DebugpbGetrangepropertiesresponserangeproperty = DebugpbGetRangePropertiesResponseRangeProperty;
+
+#[repr(C)]
+pub struct DebugpbGetRegionPropertiesRequest {
+    pub region_id: u64,
+}
+
+pub type DebugpbGetregionpropertiesrequest = DebugpbGetRegionPropertiesRequest;
+
+#[repr(C)]
+pub struct DebugpbGetRegionPropertiesResponse {
+    pub props: KvprotoSliceDebugpbPropertyPtr,
+}
+
+pub type DebugpbGetregionpropertiesresponse = DebugpbGetRegionPropertiesResponse;
+
+#[repr(C)]
+pub struct DebugpbGetRegionReadProgressRequest {
+    pub region_id: u64,
+    pub log_locks: bool,
+    pub min_start_ts: u64,
+}
+
+pub type DebugpbGetregionreadprogressrequest = DebugpbGetRegionReadProgressRequest;
+
+#[repr(C)]
+pub struct DebugpbGetRegionReadProgressResponse {
+    pub safe_ts: u64,
+    pub applied_index: u64,
+    pub pending_front_applied_index: u64,
+    pub pending_front_ts: u64,
+    pub pending_back_applied_index: u64,
+    pub pending_back_ts: u64,
+    pub region_read_progress_paused: bool,
+    pub duration_to_last_update_safe_ts_ms: u64,
+    pub duration_to_last_consume_leader_ms: u64,
+    pub region_read_progress_exist: bool,
+    pub resolved_ts: u64,
+    pub resolver_tracked_index: u64,
+    pub resolver_exist: bool,
+    pub resolver_stopped: bool,
+    pub error: KvprotoStringView,
+    pub num_locks: u64,
+    pub num_transactions: u64,
+    pub read_state_ts: u64,
+    pub read_state_apply_index: u64,
+    pub discard: bool,
+}
+
+pub type DebugpbGetregionreadprogressresponse = DebugpbGetRegionReadProgressResponse;
+
+#[repr(C)]
+pub struct DebugpbGetRequest {
+    pub db: i32,
+    pub cf: KvprotoStringView,
+    pub key: KvprotoBytesView,
+}
+
+pub type DebugpbGetrequest = DebugpbGetRequest;
+
+#[repr(C)]
+pub struct DebugpbGetResponse {
+    pub value: KvprotoBytesView,
+}
+
+pub type DebugpbGetresponse = DebugpbGetResponse;
+
+#[repr(C)]
+pub struct DebugpbGetStoreInfoRequest {
+}
+
+pub type DebugpbGetstoreinforequest = DebugpbGetStoreInfoRequest;
+
+#[repr(C)]
+pub struct DebugpbGetStoreInfoResponse {
+    pub store_id: u64,
+    pub api_version: i32,
+}
+
+pub type DebugpbGetstoreinforesponse = DebugpbGetStoreInfoResponse;
+
+#[repr(C)]
+pub struct DebugpbInjectFailPointRequest {
+    pub name: KvprotoStringView,
+    pub actions: KvprotoStringView,
+}
+
+pub type DebugpbInjectfailpointrequest = DebugpbInjectFailPointRequest;
+
+#[repr(C)]
+pub struct DebugpbInjectFailPointResponse {
+}
+
+pub type DebugpbInjectfailpointresponse = DebugpbInjectFailPointResponse;
+
+#[repr(C)]
+pub struct DebugpbListFailPointsRequest {
+}
+
+pub type DebugpbListfailpointsrequest = DebugpbListFailPointsRequest;
+
+#[repr(C)]
+pub struct DebugpbListFailPointsResponse {
+    pub entries: KvprotoSliceDebugpbListFailPointsResponseEntryPtr,
+}
+
+pub type DebugpbListfailpointsresponse = DebugpbListFailPointsResponse;
+
+#[repr(C)]
+pub struct DebugpbListFailPointsResponseEntry {
+    pub name: KvprotoStringView,
+    pub actions: KvprotoStringView,
+}
+
+pub type DebugpbListfailpointsresponseentry = DebugpbListFailPointsResponseEntry;
+
+#[repr(C)]
+pub struct DebugpbModifyTikvConfigRequest {
+    pub module: i32,
+    pub config_name: KvprotoStringView,
+    pub config_value: KvprotoStringView,
+}
+
+pub type DebugpbModifytikvconfigrequest = DebugpbModifyTikvConfigRequest;
+
+#[repr(C)]
+pub struct DebugpbModifyTikvConfigResponse {
+}
+
+pub type DebugpbModifytikvconfigresponse = DebugpbModifyTikvConfigResponse;
+
+#[repr(C)]
+pub struct DebugpbProperty {
+    pub name: KvprotoStringView,
+    pub value: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct DebugpbRaftLogRequest {
+    pub region_id: u64,
+    pub log_index: u64,
+}
+
+pub type DebugpbRaftlogrequest = DebugpbRaftLogRequest;
+
+#[repr(C)]
+pub struct DebugpbRaftLogResponse {
+    pub entry: *mut EraftpbEntry,
+}
+
+pub type DebugpbRaftlogresponse = DebugpbRaftLogResponse;
+
+#[repr(C)]
+pub struct DebugpbRecoverFailPointRequest {
+    pub name: KvprotoStringView,
+}
+
+pub type DebugpbRecoverfailpointrequest = DebugpbRecoverFailPointRequest;
+
+#[repr(C)]
+pub struct DebugpbRecoverFailPointResponse {
+}
+
+pub type DebugpbRecoverfailpointresponse = DebugpbRecoverFailPointResponse;
+
+#[repr(C)]
+pub struct DebugpbRegionConsistencyCheckRequest {
+    pub region_id: u64,
+}
+
+pub type DebugpbRegionconsistencycheckrequest = DebugpbRegionConsistencyCheckRequest;
+
+#[repr(C)]
+pub struct DebugpbRegionConsistencyCheckResponse {
+}
+
+pub type DebugpbRegionconsistencycheckresponse = DebugpbRegionConsistencyCheckResponse;
+
+#[repr(C)]
+pub struct DebugpbRegionInfoRequest {
+    pub region_id: u64,
+}
+
+pub type DebugpbRegioninforequest = DebugpbRegionInfoRequest;
+
+#[repr(C)]
+pub struct DebugpbRegionInfoResponse {
+    pub raft_local_state: *mut RaftServerpbRaftLocalState,
+    pub raft_apply_state: *mut RaftServerpbRaftApplyState,
+    pub region_local_state: *mut RaftServerpbRegionLocalState,
+}
+
+pub type DebugpbRegioninforesponse = DebugpbRegionInfoResponse;
+
+#[repr(C)]
+pub struct DebugpbRegionSizeRequest {
+    pub region_id: u64,
+    pub cfs: KvprotoSliceKvprotoStringView,
+}
+
+pub type DebugpbRegionsizerequest = DebugpbRegionSizeRequest;
+
+#[repr(C)]
+pub struct DebugpbRegionSizeResponse {
+    pub entries: KvprotoSliceDebugpbRegionSizeResponseEntryPtr,
+}
+
+pub type DebugpbRegionsizeresponse = DebugpbRegionSizeResponse;
+
+#[repr(C)]
+pub struct DebugpbRegionSizeResponseEntry {
+    pub cf: KvprotoStringView,
+    pub size: u64,
+}
+
+pub type DebugpbRegionsizeresponseentry = DebugpbRegionSizeResponseEntry;
+
+#[repr(C)]
+pub struct DebugpbResetToVersionRequest {
+    pub ts: u64,
+}
+
+pub type DebugpbResettoversionrequest = DebugpbResetToVersionRequest;
+
+#[repr(C)]
+pub struct DebugpbResetToVersionResponse {
+}
+
+pub type DebugpbResettoversionresponse = DebugpbResetToVersionResponse;
+
+#[repr(C)]
+pub struct DebugpbScanMvccRequest {
+    pub from_key: KvprotoBytesView,
+    pub to_key: KvprotoBytesView,
+    pub limit: u64,
+}
+
+pub type DebugpbScanmvccrequest = DebugpbScanMvccRequest;
+
+#[repr(C)]
+pub struct DebugpbScanMvccResponse {
+    pub key: KvprotoBytesView,
+    pub info: *mut KvrpcpbMvccInfo,
+}
+
+pub type DebugpbScanmvccresponse = DebugpbScanMvccResponse;
+
+#[repr(C)]
+pub struct DiagnosticspbLogMessage {
+    pub time: i64,
+    pub level: i32,
+    pub message: KvprotoStringView,
+}
+
+pub type DiagnosticspbLogmessage = DiagnosticspbLogMessage;
+
+#[repr(C)]
+pub struct DiagnosticspbSearchLogRequest {
+    pub start_time: i64,
+    pub end_time: i64,
+    pub levels: KvprotoSliceInt32T,
+    pub patterns: KvprotoSliceKvprotoStringView,
+    pub target: i32,
+}
+
+pub type DiagnosticspbSearchlogrequest = DiagnosticspbSearchLogRequest;
+
+#[repr(C)]
+pub struct DiagnosticspbSearchLogResponse {
+    pub messages: KvprotoSliceDiagnosticspbLogMessagePtr,
+}
+
+pub type DiagnosticspbSearchlogresponse = DiagnosticspbSearchLogResponse;
+
+#[repr(C)]
+pub struct DiagnosticspbServerInfoItem {
+    pub tp: KvprotoStringView,
+    pub name: KvprotoStringView,
+    pub pairs: KvprotoSliceDiagnosticspbServerInfoPairPtr,
+}
+
+pub type DiagnosticspbServerinfoitem = DiagnosticspbServerInfoItem;
+
+#[repr(C)]
+pub struct DiagnosticspbServerInfoPair {
+    pub key: KvprotoStringView,
+    pub value: KvprotoStringView,
+}
+
+pub type DiagnosticspbServerinfopair = DiagnosticspbServerInfoPair;
+
+#[repr(C)]
+pub struct DiagnosticspbServerInfoRequest {
+    pub tp: i32,
+}
+
+pub type DiagnosticspbServerinforequest = DiagnosticspbServerInfoRequest;
+
+#[repr(C)]
+pub struct DiagnosticspbServerInfoResponse {
+    pub items: KvprotoSliceDiagnosticspbServerInfoItemPtr,
+}
+
+pub type DiagnosticspbServerinforesponse = DiagnosticspbServerInfoResponse;
+
+#[repr(C)]
+pub struct DisaggregatedCancelDisaggTaskRequest {
+    pub meta: *mut DisaggregatedDisaggTaskMeta,
+}
+
+pub type DisaggregatedCanceldisaggtaskrequest = DisaggregatedCancelDisaggTaskRequest;
+
+#[repr(C)]
+pub struct DisaggregatedCancelDisaggTaskResponse {
+}
+
+pub type DisaggregatedCanceldisaggtaskresponse = DisaggregatedCancelDisaggTaskResponse;
+
+#[repr(C)]
+pub struct DisaggregatedConflict {
+    pub reason: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct DisaggregatedDisaggReadError {
+    pub code: i32,
+    pub msg: KvprotoStringView,
+}
+
+pub type DisaggregatedDisaggreaderror = DisaggregatedDisaggReadError;
+
+#[repr(C)]
+pub struct DisaggregatedDisaggS3Config {
+    pub bucket: KvprotoStringView,
+    pub root: KvprotoStringView,
+    pub endpoint: KvprotoStringView,
+}
+
+pub type DisaggregatedDisaggs3config = DisaggregatedDisaggS3Config;
+
+#[repr(C)]
+pub struct DisaggregatedDisaggTaskMeta {
+    pub start_ts: u64,
+    pub query_ts: u64,
+    pub server_id: u64,
+    pub local_query_id: u64,
+    pub task_id: i64,
+    pub executor_id: KvprotoStringView,
+    pub keyspace_id: u32,
+    pub api_version: i32,
+    pub gather_id: i64,
+    pub connection_id: u64,
+    pub connection_alias: KvprotoStringView,
+}
+
+pub type DisaggregatedDisaggtaskmeta = DisaggregatedDisaggTaskMeta;
+
+#[repr(C)]
+pub struct DisaggregatedErrorLocked {
+    pub msg: KvprotoStringView,
+    pub locked: KvprotoSliceKvrpcpbLockInfoPtr,
+}
+
+pub type DisaggregatedErrorlocked = DisaggregatedErrorLocked;
+
+#[repr(C)]
+pub struct DisaggregatedErrorOther {
+    pub code: i32,
+    pub msg: KvprotoStringView,
+}
+
+pub type DisaggregatedErrorother = DisaggregatedErrorOther;
+
+#[repr(C)]
+pub struct DisaggregatedErrorRegion {
+    pub msg: KvprotoStringView,
+    pub region_ids: KvprotoSliceUint64T,
+}
+
+pub type DisaggregatedErrorregion = DisaggregatedErrorRegion;
+
+#[repr(C)]
+pub struct DisaggregatedEstablishDisaggTaskError {
+    // oneof discriminator storing the active field number
+    pub errors_case: i32,
+    pub error_region: *mut DisaggregatedErrorRegion,
+    pub error_locked: *mut DisaggregatedErrorLocked,
+    pub error_other: *mut DisaggregatedErrorOther,
+}
+
+pub type DisaggregatedEstablishdisaggtaskerror = DisaggregatedEstablishDisaggTaskError;
+
+#[repr(C)]
+pub struct DisaggregatedEstablishDisaggTaskRequest {
+    pub meta: *mut DisaggregatedDisaggTaskMeta,
+    pub address: KvprotoStringView,
+    pub timeout_s: i64,
+    pub regions: KvprotoSliceCoprocessorRegionInfoPtr,
+    pub schema_ver: i64,
+    pub table_regions: KvprotoSliceCoprocessorTableRegionsPtr,
+    pub encoded_plan: KvprotoBytesView,
+}
+
+pub type DisaggregatedEstablishdisaggtaskrequest = DisaggregatedEstablishDisaggTaskRequest;
+
+#[repr(C)]
+pub struct DisaggregatedEstablishDisaggTaskResponse {
+    pub error: *mut DisaggregatedEstablishDisaggTaskError,
+    pub store_id: u64,
+    pub snapshot_id: *mut DisaggregatedDisaggTaskMeta,
+    pub tables: KvprotoSliceKvprotoBytesView,
+}
+
+pub type DisaggregatedEstablishdisaggtaskresponse = DisaggregatedEstablishDisaggTaskResponse;
+
+#[repr(C)]
+pub struct DisaggregatedFetchDisaggPagesRequest {
+    pub snapshot_id: *mut DisaggregatedDisaggTaskMeta,
+    pub table_id: i64,
+    pub segment_id: u64,
+    pub page_ids: KvprotoSliceUint64T,
+}
+
+pub type DisaggregatedFetchdisaggpagesrequest = DisaggregatedFetchDisaggPagesRequest;
+
+#[repr(C)]
+pub struct DisaggregatedGetDisaggConfigRequest {
+}
+
+pub type DisaggregatedGetdisaggconfigrequest = DisaggregatedGetDisaggConfigRequest;
+
+#[repr(C)]
+pub struct DisaggregatedGetDisaggConfigResponse {
+    pub s3_config: *mut DisaggregatedDisaggS3Config,
+}
+
+pub type DisaggregatedGetdisaggconfigresponse = DisaggregatedGetDisaggConfigResponse;
+
+#[repr(C)]
+pub struct DisaggregatedNotOwner {
+}
+
+pub type DisaggregatedNotowner = DisaggregatedNotOwner;
+
+#[repr(C)]
+pub struct DisaggregatedPagesPacket {
+    pub error: *mut DisaggregatedDisaggReadError,
+    pub pages: KvprotoSliceKvprotoBytesView,
+    pub chunks: KvprotoSliceKvprotoBytesView,
+    pub summaries: KvprotoSliceKvprotoBytesView,
+}
+
+pub type DisaggregatedPagespacket = DisaggregatedPagesPacket;
+
+#[repr(C)]
+pub struct DisaggregatedS3LockResult {
+    // oneof discriminator storing the active field number
+    pub error_case: i32,
+    pub success: *mut DisaggregatedSuccess,
+    pub not_owner: *mut DisaggregatedNotOwner,
+    pub conflict: *mut DisaggregatedConflict,
+}
+
+pub type DisaggregatedS3lockresult = DisaggregatedS3LockResult;
+
+#[repr(C)]
+pub struct DisaggregatedSuccess {
+}
+
+#[repr(C)]
+pub struct DisaggregatedTryAddLockRequest {
+    pub data_file_key: KvprotoBytesView,
+    pub lock_store_id: u64,
+    pub lock_seq: u64,
+}
+
+pub type DisaggregatedTryaddlockrequest = DisaggregatedTryAddLockRequest;
+
+#[repr(C)]
+pub struct DisaggregatedTryAddLockResponse {
+    pub result: *mut DisaggregatedS3LockResult,
+}
+
+pub type DisaggregatedTryaddlockresponse = DisaggregatedTryAddLockResponse;
+
+#[repr(C)]
+pub struct DisaggregatedTryMarkDeleteRequest {
+    pub data_file_key: KvprotoBytesView,
+}
+
+pub type DisaggregatedTrymarkdeleterequest = DisaggregatedTryMarkDeleteRequest;
+
+#[repr(C)]
+pub struct DisaggregatedTryMarkDeleteResponse {
+    pub result: *mut DisaggregatedS3LockResult,
+}
+
+pub type DisaggregatedTrymarkdeleteresponse = DisaggregatedTryMarkDeleteResponse;
 
 #[repr(C)]
 pub struct EncryptionpbAwsKms {
@@ -789,7 +3075,7 @@ pub type EncryptionpbMasterkey = EncryptionpbMasterKey;
 
 #[repr(C)]
 pub struct EncryptionpbMasterKeyBased {
-    pub data_key_encrypted_content: KvprotoSlicePtrEncryptedContent,
+    pub data_key_encrypted_content: KvprotoSliceEncryptionpbEncryptedContentPtr,
 }
 
 pub type EncryptionpbMasterkeybased = EncryptionpbMasterKeyBased;
@@ -827,6 +3113,93 @@ pub struct EncryptionpbPlainTextDataKey {
 pub type EncryptionpbPlaintextdatakey = EncryptionpbPlainTextDataKey;
 
 #[repr(C)]
+pub struct EnginepbCommandRequest {
+    pub header: *mut EnginepbCommandRequestHeader,
+    pub requests: KvprotoSliceRaftCmdpbRequestPtr,
+    pub admin_request: *mut RaftCmdpbAdminRequest,
+    pub admin_response: *mut RaftCmdpbAdminResponse,
+}
+
+pub type EnginepbCommandrequest = EnginepbCommandRequest;
+
+#[repr(C)]
+pub struct EnginepbCommandRequestBatch {
+    pub requests: KvprotoSliceEnginepbCommandRequestPtr,
+}
+
+pub type EnginepbCommandrequestbatch = EnginepbCommandRequestBatch;
+
+#[repr(C)]
+pub struct EnginepbCommandRequestHeader {
+    pub region_id: u64,
+    pub index: u64,
+    pub term: u64,
+    pub sync_log: bool,
+    pub destroy: bool,
+    pub context: KvprotoBytesView,
+}
+
+pub type EnginepbCommandrequestheader = EnginepbCommandRequestHeader;
+
+#[repr(C)]
+pub struct EnginepbCommandResponse {
+    pub header: *mut EnginepbCommandResponseHeader,
+    pub apply_state: *mut RaftServerpbRaftApplyState,
+    pub applied_term: u64,
+}
+
+pub type EnginepbCommandresponse = EnginepbCommandResponse;
+
+#[repr(C)]
+pub struct EnginepbCommandResponseBatch {
+    pub responses: KvprotoSliceEnginepbCommandResponsePtr,
+}
+
+pub type EnginepbCommandresponsebatch = EnginepbCommandResponseBatch;
+
+#[repr(C)]
+pub struct EnginepbCommandResponseHeader {
+    pub region_id: u64,
+    pub destroyed: bool,
+}
+
+pub type EnginepbCommandresponseheader = EnginepbCommandResponseHeader;
+
+#[repr(C)]
+pub struct EnginepbSnapshotData {
+    pub cf: KvprotoStringView,
+    pub checksum: u32,
+    pub data: KvprotoSliceRaftServerpbKeyValuePtr,
+}
+
+pub type EnginepbSnapshotdata = EnginepbSnapshotData;
+
+#[repr(C)]
+pub struct EnginepbSnapshotDone {
+}
+
+pub type EnginepbSnapshotdone = EnginepbSnapshotDone;
+
+#[repr(C)]
+pub struct EnginepbSnapshotRequest {
+    // oneof discriminator storing the active field number
+    pub chunk_case: i32,
+    pub state: *mut EnginepbSnapshotState,
+    pub data: *mut EnginepbSnapshotData,
+}
+
+pub type EnginepbSnapshotrequest = EnginepbSnapshotRequest;
+
+#[repr(C)]
+pub struct EnginepbSnapshotState {
+    pub region: *mut MetapbRegion,
+    pub peer: *mut MetapbPeer,
+    pub apply_state: *mut RaftServerpbRaftApplyState,
+}
+
+pub type EnginepbSnapshotstate = EnginepbSnapshotState;
+
+#[repr(C)]
 pub struct EraftpbConfChange {
     pub id: u64,
     pub change_type: i32,
@@ -847,7 +3220,7 @@ pub type EraftpbConfchangesingle = EraftpbConfChangeSingle;
 #[repr(C)]
 pub struct EraftpbConfChangeV2 {
     pub transition: i32,
-    pub changes: KvprotoSlicePtrConfChangeSingle,
+    pub changes: KvprotoSliceEraftpbConfChangeSinglePtr,
     pub context: KvprotoBytesView,
 }
 
@@ -891,7 +3264,7 @@ pub struct EraftpbMessage {
     pub term: u64,
     pub log_term: u64,
     pub index: u64,
-    pub entries: KvprotoSlicePtrEntry,
+    pub entries: KvprotoSliceEraftpbEntryPtr,
     pub commit: u64,
     pub snapshot: *mut EraftpbSnapshot,
     pub reject: bool,
@@ -944,7 +3317,7 @@ pub type ErrorpbDiskfull = ErrorpbDiskFull;
 
 #[repr(C)]
 pub struct ErrorpbEpochNotMatch {
-    pub current_regions: KvprotoSlicePtrmetapbRegion,
+    pub current_regions: KvprotoSliceMetapbRegionPtr,
 }
 
 pub type ErrorpbEpochnotmatch = ErrorpbEpochNotMatch;
@@ -1105,16 +3478,155 @@ pub struct ErrorpbUndeterminedResult {
 pub type ErrorpbUndeterminedresult = ErrorpbUndeterminedResult;
 
 #[repr(C)]
+pub struct GcpbError {
+    pub type_field: i32,
+    pub message: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct GcpbGetMinServiceSafePointRequest {
+    pub header: *mut GcpbRequestHeader,
+    pub space_id: KvprotoBytesView,
+}
+
+pub type GcpbGetminservicesafepointrequest = GcpbGetMinServiceSafePointRequest;
+
+#[repr(C)]
+pub struct GcpbGetMinServiceSafePointResponse {
+    pub header: *mut GcpbResponseHeader,
+    pub safe_point: u64,
+    pub revision: i64,
+}
+
+pub type GcpbGetminservicesafepointresponse = GcpbGetMinServiceSafePointResponse;
+
+#[repr(C)]
+pub struct GcpbKeySpace {
+    pub space_id: KvprotoBytesView,
+    pub gc_safe_point: u64,
+}
+
+pub type GcpbKeyspace = GcpbKeySpace;
+
+#[repr(C)]
+pub struct GcpbListKeySpacesRequest {
+    pub header: *mut GcpbRequestHeader,
+    pub with_gc_safe_point: bool,
+}
+
+pub type GcpbListkeyspacesrequest = GcpbListKeySpacesRequest;
+
+#[repr(C)]
+pub struct GcpbListKeySpacesResponse {
+    pub header: *mut GcpbResponseHeader,
+    pub key_spaces: KvprotoSliceGcpbKeySpacePtr,
+}
+
+pub type GcpbListkeyspacesresponse = GcpbListKeySpacesResponse;
+
+#[repr(C)]
+pub struct GcpbRequestHeader {
+    pub cluster_id: u64,
+    pub sender_id: u64,
+}
+
+pub type GcpbRequestheader = GcpbRequestHeader;
+
+#[repr(C)]
+pub struct GcpbResponseHeader {
+    pub cluster_id: u64,
+    pub error: *mut GcpbError,
+}
+
+pub type GcpbResponseheader = GcpbResponseHeader;
+
+#[repr(C)]
+pub struct GcpbUpdateGCSafePointRequest {
+    pub header: *mut GcpbRequestHeader,
+    pub space_id: KvprotoBytesView,
+    pub safe_point: u64,
+    pub revision: i64,
+}
+
+pub type GcpbUpdategcsafepointrequest = GcpbUpdateGCSafePointRequest;
+
+#[repr(C)]
+pub struct GcpbUpdateGCSafePointResponse {
+    pub header: *mut GcpbResponseHeader,
+    pub succeeded: bool,
+    pub new_safe_point: u64,
+}
+
+pub type GcpbUpdategcsafepointresponse = GcpbUpdateGCSafePointResponse;
+
+#[repr(C)]
+pub struct GcpbUpdateServiceSafePointRequest {
+    pub header: *mut GcpbRequestHeader,
+    pub space_id: KvprotoBytesView,
+    pub service_id: KvprotoBytesView,
+    pub TTL: i64,
+    pub safe_point: u64,
+}
+
+pub type GcpbUpdateservicesafepointrequest = GcpbUpdateServiceSafePointRequest;
+
+#[repr(C)]
+pub struct GcpbUpdateServiceSafePointResponse {
+    pub header: *mut GcpbResponseHeader,
+    pub succeeded: bool,
+    pub gc_safe_point: u64,
+    pub old_safe_point: u64,
+    pub new_safe_point: u64,
+}
+
+pub type GcpbUpdateservicesafepointresponse = GcpbUpdateServiceSafePointResponse;
+
+#[repr(C)]
+pub struct GoogleApiCustomHttpPattern {
+    pub kind: KvprotoStringView,
+    pub path: KvprotoStringView,
+}
+
+pub type GoogleApicustomhttppattern = GoogleApiCustomHttpPattern;
+
+#[repr(C)]
+pub struct GoogleApiHttp {
+    pub rules: KvprotoSliceGoogleApiHttpRulePtr,
+    pub fully_decode_reserved_expansion: bool,
+}
+
+pub type GoogleApihttp = GoogleApiHttp;
+
+#[repr(C)]
+pub struct GoogleApiHttpRule {
+    pub selector: KvprotoStringView,
+    // oneof discriminator storing the active field number
+    pub pattern_case: i32,
+    pub get: KvprotoStringView,
+    pub put: KvprotoStringView,
+    pub post: KvprotoStringView,
+    pub delete: KvprotoStringView,
+    pub patch: KvprotoStringView,
+    pub body: KvprotoStringView,
+    pub custom: *mut GoogleApiCustomHttpPattern,
+    pub additional_bindings: KvprotoSliceGoogleApiHttpRulePtr,
+    pub response_body: KvprotoStringView,
+}
+
+pub type GoogleApihttprule = GoogleApiHttpRule;
+
+#[repr(C)]
 pub struct GoogleProtobufDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
-    pub field: KvprotoSlicePtrFieldDescriptorProto,
-    pub nested_type: KvprotoSlicePtrDescriptorProto,
-    pub enum_type: KvprotoSlicePtrEnumDescriptorProto,
-    pub extension_range: KvprotoSlicePtrDescriptorProtoExtensionRange,
-    pub extension: KvprotoSlicePtrFieldDescriptorProto,
+    pub field: KvprotoSliceGoogleProtobufFieldDescriptorProtoPtr,
+    pub nested_type: KvprotoSliceGoogleProtobufDescriptorProtoPtr,
+    pub enum_type: KvprotoSliceGoogleProtobufEnumDescriptorProtoPtr,
+    pub extension_range: KvprotoSliceGoogleProtobufDescriptorProtoExtensionRangePtr,
+    pub extension: KvprotoSliceGoogleProtobufFieldDescriptorProtoPtr,
     pub options: *mut GoogleProtobufMessageOptions,
-    pub oneof_decl: KvprotoSlicePtrOneofDescriptorProto,
-    pub reserved_range: KvprotoSlicePtrDescriptorProtoReservedRange,
+    pub oneof_decl: KvprotoSliceGoogleProtobufOneofDescriptorProtoPtr,
+    pub reserved_range: KvprotoSliceGoogleProtobufDescriptorProtoReservedRangePtr,
     pub reserved_name: KvprotoSliceKvprotoStringView,
 }
 
@@ -1122,7 +3634,9 @@ pub type GoogleProtobufdescriptorproto = GoogleProtobufDescriptorProto;
 
 #[repr(C)]
 pub struct GoogleProtobufDescriptorProtoExtensionRange {
+    pub has_start: bool,
     pub start: i32,
+    pub has_end: bool,
     pub end: i32,
     pub options: *mut GoogleProtobufExtensionRangeOptions,
 }
@@ -1131,7 +3645,9 @@ pub type GoogleProtobufdescriptorprotoextensionrange = GoogleProtobufDescriptorP
 
 #[repr(C)]
 pub struct GoogleProtobufDescriptorProtoReservedRange {
+    pub has_start: bool,
     pub start: i32,
+    pub has_end: bool,
     pub end: i32,
 }
 
@@ -1139,10 +3655,11 @@ pub type GoogleProtobufdescriptorprotoreservedrange = GoogleProtobufDescriptorPr
 
 #[repr(C)]
 pub struct GoogleProtobufEnumDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
-    pub value: KvprotoSlicePtrEnumValueDescriptorProto,
+    pub value: KvprotoSliceGoogleProtobufEnumValueDescriptorProtoPtr,
     pub options: *mut GoogleProtobufEnumOptions,
-    pub reserved_range: KvprotoSlicePtrEnumDescriptorProtoEnumReservedRange,
+    pub reserved_range: KvprotoSliceGoogleProtobufEnumDescriptorProtoEnumReservedRangePtr,
     pub reserved_name: KvprotoSliceKvprotoStringView,
 }
 
@@ -1150,7 +3667,9 @@ pub type GoogleProtobufenumdescriptorproto = GoogleProtobufEnumDescriptorProto;
 
 #[repr(C)]
 pub struct GoogleProtobufEnumDescriptorProtoEnumReservedRange {
+    pub has_start: bool,
     pub start: i32,
+    pub has_end: bool,
     pub end: i32,
 }
 
@@ -1158,16 +3677,20 @@ pub type GoogleProtobufenumdescriptorprotoenumreservedrange = GoogleProtobufEnum
 
 #[repr(C)]
 pub struct GoogleProtobufEnumOptions {
+    pub has_allow_alias: bool,
     pub allow_alias: bool,
+    pub has_deprecated: bool,
     pub deprecated: bool,
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobufenumoptions = GoogleProtobufEnumOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufEnumValueDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
+    pub has_number: bool,
     pub number: i32,
     pub options: *mut GoogleProtobufEnumValueOptions,
 }
@@ -1176,30 +3699,40 @@ pub type GoogleProtobufenumvaluedescriptorproto = GoogleProtobufEnumValueDescrip
 
 #[repr(C)]
 pub struct GoogleProtobufEnumValueOptions {
+    pub has_deprecated: bool,
     pub deprecated: bool,
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobufenumvalueoptions = GoogleProtobufEnumValueOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufExtensionRangeOptions {
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobufextensionrangeoptions = GoogleProtobufExtensionRangeOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufFieldDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
+    pub has_extendee: bool,
     pub extendee: KvprotoStringView,
+    pub has_number: bool,
     pub number: i32,
+    pub has_label: bool,
     pub label: i32,
-    pub r#type: i32,
+    pub has_type_field: bool,
+    pub type_field: i32,
+    pub has_type_name: bool,
     pub type_name: KvprotoStringView,
+    pub has_default_value: bool,
     pub default_value: KvprotoStringView,
     pub options: *mut GoogleProtobufFieldOptions,
+    pub has_oneof_index: bool,
     pub oneof_index: i32,
+    pub has_json_name: bool,
     pub json_name: KvprotoStringView,
 }
 
@@ -1207,30 +3740,39 @@ pub type GoogleProtobuffielddescriptorproto = GoogleProtobufFieldDescriptorProto
 
 #[repr(C)]
 pub struct GoogleProtobufFieldOptions {
+    pub has_ctype: bool,
     pub ctype: i32,
+    pub has_packed: bool,
     pub packed: bool,
+    pub has_deprecated: bool,
     pub deprecated: bool,
+    pub has_lazy: bool,
     pub lazy: bool,
+    pub has_jstype: bool,
     pub jstype: i32,
+    pub has_weak: bool,
     pub weak: bool,
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobuffieldoptions = GoogleProtobufFieldOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufFileDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
-    pub package: KvprotoStringView,
+    pub has_package_field: bool,
+    pub package_field: KvprotoStringView,
     pub dependency: KvprotoSliceKvprotoStringView,
-    pub message_type: KvprotoSlicePtrDescriptorProto,
-    pub enum_type: KvprotoSlicePtrEnumDescriptorProto,
-    pub service: KvprotoSlicePtrServiceDescriptorProto,
-    pub extension: KvprotoSlicePtrFieldDescriptorProto,
+    pub message_type: KvprotoSliceGoogleProtobufDescriptorProtoPtr,
+    pub enum_type: KvprotoSliceGoogleProtobufEnumDescriptorProtoPtr,
+    pub service: KvprotoSliceGoogleProtobufServiceDescriptorProtoPtr,
+    pub extension: KvprotoSliceGoogleProtobufFieldDescriptorProtoPtr,
     pub options: *mut GoogleProtobufFileOptions,
     pub source_code_info: *mut GoogleProtobufSourceCodeInfo,
     pub public_dependency: KvprotoSliceInt32T,
     pub weak_dependency: KvprotoSliceInt32T,
+    pub has_syntax: bool,
     pub syntax: KvprotoStringView,
 }
 
@@ -1238,39 +3780,57 @@ pub type GoogleProtobuffiledescriptorproto = GoogleProtobufFileDescriptorProto;
 
 #[repr(C)]
 pub struct GoogleProtobufFileDescriptorSet {
-    pub file: KvprotoSlicePtrFileDescriptorProto,
+    pub file: KvprotoSliceGoogleProtobufFileDescriptorProtoPtr,
 }
 
 pub type GoogleProtobuffiledescriptorset = GoogleProtobufFileDescriptorSet;
 
 #[repr(C)]
 pub struct GoogleProtobufFileOptions {
+    pub has_java_package: bool,
     pub java_package: KvprotoStringView,
+    pub has_java_outer_classname: bool,
     pub java_outer_classname: KvprotoStringView,
+    pub has_optimize_for: bool,
     pub optimize_for: i32,
+    pub has_java_multiple_files: bool,
     pub java_multiple_files: bool,
+    pub has_go_package: bool,
     pub go_package: KvprotoStringView,
+    pub has_cc_generic_services: bool,
     pub cc_generic_services: bool,
+    pub has_java_generic_services: bool,
     pub java_generic_services: bool,
+    pub has_py_generic_services: bool,
     pub py_generic_services: bool,
+    pub has_java_generate_equals_and_hash: bool,
     pub java_generate_equals_and_hash: bool,
+    pub has_deprecated: bool,
     pub deprecated: bool,
+    pub has_java_string_check_utf8: bool,
     pub java_string_check_utf8: bool,
+    pub has_cc_enable_arenas: bool,
     pub cc_enable_arenas: bool,
+    pub has_objc_class_prefix: bool,
     pub objc_class_prefix: KvprotoStringView,
+    pub has_csharp_namespace: bool,
     pub csharp_namespace: KvprotoStringView,
+    pub has_swift_prefix: bool,
     pub swift_prefix: KvprotoStringView,
+    pub has_php_class_prefix: bool,
     pub php_class_prefix: KvprotoStringView,
+    pub has_php_namespace: bool,
     pub php_namespace: KvprotoStringView,
+    pub has_php_generic_services: bool,
     pub php_generic_services: bool,
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobuffileoptions = GoogleProtobufFileOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufGeneratedCodeInfo {
-    pub annotation: KvprotoSlicePtrGeneratedCodeInfoAnnotation,
+    pub annotation: KvprotoSliceGoogleProtobufGeneratedCodeInfoAnnotationPtr,
 }
 
 pub type GoogleProtobufgeneratedcodeinfo = GoogleProtobufGeneratedCodeInfo;
@@ -1278,8 +3838,11 @@ pub type GoogleProtobufgeneratedcodeinfo = GoogleProtobufGeneratedCodeInfo;
 #[repr(C)]
 pub struct GoogleProtobufGeneratedCodeInfoAnnotation {
     pub path: KvprotoSliceInt32T,
+    pub has_source_file: bool,
     pub source_file: KvprotoStringView,
+    pub has_begin: bool,
     pub begin: i32,
+    pub has_end: bool,
     pub end: i32,
 }
 
@@ -1287,22 +3850,31 @@ pub type GoogleProtobufgeneratedcodeinfoannotation = GoogleProtobufGeneratedCode
 
 #[repr(C)]
 pub struct GoogleProtobufMessageOptions {
+    pub has_message_set_wire_format: bool,
     pub message_set_wire_format: bool,
+    pub has_no_standard_descriptor_accessor: bool,
     pub no_standard_descriptor_accessor: bool,
+    pub has_deprecated: bool,
     pub deprecated: bool,
+    pub has_map_entry: bool,
     pub map_entry: bool,
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobufmessageoptions = GoogleProtobufMessageOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufMethodDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
+    pub has_input_type: bool,
     pub input_type: KvprotoStringView,
+    pub has_output_type: bool,
     pub output_type: KvprotoStringView,
     pub options: *mut GoogleProtobufMethodOptions,
+    pub has_client_streaming: bool,
     pub client_streaming: bool,
+    pub has_server_streaming: bool,
     pub server_streaming: bool,
 }
 
@@ -1310,15 +3882,18 @@ pub type GoogleProtobufmethoddescriptorproto = GoogleProtobufMethodDescriptorPro
 
 #[repr(C)]
 pub struct GoogleProtobufMethodOptions {
+    pub has_deprecated: bool,
     pub deprecated: bool,
+    pub has_idempotency_level: bool,
     pub idempotency_level: i32,
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobufmethodoptions = GoogleProtobufMethodOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufOneofDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
     pub options: *mut GoogleProtobufOneofOptions,
 }
@@ -1327,15 +3902,16 @@ pub type GoogleProtobufoneofdescriptorproto = GoogleProtobufOneofDescriptorProto
 
 #[repr(C)]
 pub struct GoogleProtobufOneofOptions {
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobufoneofoptions = GoogleProtobufOneofOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufServiceDescriptorProto {
+    pub has_name: bool,
     pub name: KvprotoStringView,
-    pub method: KvprotoSlicePtrMethodDescriptorProto,
+    pub method: KvprotoSliceGoogleProtobufMethodDescriptorProtoPtr,
     pub options: *mut GoogleProtobufServiceOptions,
 }
 
@@ -1343,15 +3919,16 @@ pub type GoogleProtobufservicedescriptorproto = GoogleProtobufServiceDescriptorP
 
 #[repr(C)]
 pub struct GoogleProtobufServiceOptions {
+    pub has_deprecated: bool,
     pub deprecated: bool,
-    pub uninterpreted_option: KvprotoSlicePtrUninterpretedOption,
+    pub uninterpreted_option: KvprotoSliceGoogleProtobufUninterpretedOptionPtr,
 }
 
 pub type GoogleProtobufserviceoptions = GoogleProtobufServiceOptions;
 
 #[repr(C)]
 pub struct GoogleProtobufSourceCodeInfo {
-    pub location: KvprotoSlicePtrSourceCodeInfoLocation,
+    pub location: KvprotoSliceGoogleProtobufSourceCodeInfoLocationPtr,
 }
 
 pub type GoogleProtobufsourcecodeinfo = GoogleProtobufSourceCodeInfo;
@@ -1360,7 +3937,9 @@ pub type GoogleProtobufsourcecodeinfo = GoogleProtobufSourceCodeInfo;
 pub struct GoogleProtobufSourceCodeInfoLocation {
     pub path: KvprotoSliceInt32T,
     pub span: KvprotoSliceInt32T,
+    pub has_leading_comments: bool,
     pub leading_comments: KvprotoStringView,
+    pub has_trailing_comments: bool,
     pub trailing_comments: KvprotoStringView,
     pub leading_detached_comments: KvprotoSliceKvprotoStringView,
 }
@@ -1369,12 +3948,18 @@ pub type GoogleProtobufsourcecodeinfolocation = GoogleProtobufSourceCodeInfoLoca
 
 #[repr(C)]
 pub struct GoogleProtobufUninterpretedOption {
-    pub name: KvprotoSlicePtrUninterpretedOptionNamePart,
+    pub name: KvprotoSliceGoogleProtobufUninterpretedOptionNamePartPtr,
+    pub has_identifier_value: bool,
     pub identifier_value: KvprotoStringView,
+    pub has_positive_int_value: bool,
     pub positive_int_value: u64,
+    pub has_negative_int_value: bool,
     pub negative_int_value: i64,
+    pub has_double_value: bool,
     pub double_value: f64,
+    pub has_string_value: bool,
     pub string_value: KvprotoBytesView,
+    pub has_aggregate_value: bool,
     pub aggregate_value: KvprotoStringView,
 }
 
@@ -1382,11 +3967,634 @@ pub type GoogleProtobufuninterpretedoption = GoogleProtobufUninterpretedOption;
 
 #[repr(C)]
 pub struct GoogleProtobufUninterpretedOptionNamePart {
+    pub has_name_part: bool,
     pub name_part: KvprotoStringView,
+    pub has_is_extension: bool,
     pub is_extension: bool,
 }
 
 pub type GoogleProtobufuninterpretedoptionnamepart = GoogleProtobufUninterpretedOptionNamePart;
+
+#[repr(C)]
+pub struct ImportKvpbCleanupEngineRequest {
+    pub uuid: KvprotoBytesView,
+}
+
+pub type ImportKvpbcleanupenginerequest = ImportKvpbCleanupEngineRequest;
+
+#[repr(C)]
+pub struct ImportKvpbCleanupEngineResponse {
+}
+
+pub type ImportKvpbcleanupengineresponse = ImportKvpbCleanupEngineResponse;
+
+#[repr(C)]
+pub struct ImportKvpbCloseEngineRequest {
+    pub uuid: KvprotoBytesView,
+}
+
+pub type ImportKvpbcloseenginerequest = ImportKvpbCloseEngineRequest;
+
+#[repr(C)]
+pub struct ImportKvpbCloseEngineResponse {
+    pub error: *mut ImportKvpbError,
+}
+
+pub type ImportKvpbcloseengineresponse = ImportKvpbCloseEngineResponse;
+
+#[repr(C)]
+pub struct ImportKvpbCompactClusterRequest {
+    pub pd_addr: KvprotoStringView,
+    pub request: *mut ImportSstpbCompactRequest,
+}
+
+pub type ImportKvpbcompactclusterrequest = ImportKvpbCompactClusterRequest;
+
+#[repr(C)]
+pub struct ImportKvpbCompactClusterResponse {
+}
+
+pub type ImportKvpbcompactclusterresponse = ImportKvpbCompactClusterResponse;
+
+#[repr(C)]
+pub struct ImportKvpbError {
+    pub engine_not_found: *mut ImportKvpbErrorEngineNotFound,
+}
+
+pub type ImportKvpberror = ImportKvpbError;
+
+#[repr(C)]
+pub struct ImportKvpbErrorEngineNotFound {
+    pub uuid: KvprotoBytesView,
+}
+
+pub type ImportKvpberrorenginenotfound = ImportKvpbErrorEngineNotFound;
+
+#[repr(C)]
+pub struct ImportKvpbGetMetricsRequest {
+}
+
+pub type ImportKvpbgetmetricsrequest = ImportKvpbGetMetricsRequest;
+
+#[repr(C)]
+pub struct ImportKvpbGetMetricsResponse {
+    pub prometheus: KvprotoStringView,
+}
+
+pub type ImportKvpbgetmetricsresponse = ImportKvpbGetMetricsResponse;
+
+#[repr(C)]
+pub struct ImportKvpbGetVersionRequest {
+}
+
+pub type ImportKvpbgetversionrequest = ImportKvpbGetVersionRequest;
+
+#[repr(C)]
+pub struct ImportKvpbGetVersionResponse {
+    pub version: KvprotoStringView,
+    pub commit: KvprotoStringView,
+}
+
+pub type ImportKvpbgetversionresponse = ImportKvpbGetVersionResponse;
+
+#[repr(C)]
+pub struct ImportKvpbImportEngineRequest {
+    pub uuid: KvprotoBytesView,
+    pub pd_addr: KvprotoStringView,
+}
+
+pub type ImportKvpbimportenginerequest = ImportKvpbImportEngineRequest;
+
+#[repr(C)]
+pub struct ImportKvpbImportEngineResponse {
+}
+
+pub type ImportKvpbimportengineresponse = ImportKvpbImportEngineResponse;
+
+#[repr(C)]
+pub struct ImportKvpbKVPair {
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+}
+
+pub type ImportKvpbkvpair = ImportKvpbKVPair;
+
+#[repr(C)]
+pub struct ImportKvpbMutation {
+    pub op: i32,
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+}
+
+pub type ImportKvpbmutation = ImportKvpbMutation;
+
+#[repr(C)]
+pub struct ImportKvpbOpenEngineRequest {
+    pub uuid: KvprotoBytesView,
+    pub key_prefix: KvprotoBytesView,
+}
+
+pub type ImportKvpbopenenginerequest = ImportKvpbOpenEngineRequest;
+
+#[repr(C)]
+pub struct ImportKvpbOpenEngineResponse {
+}
+
+pub type ImportKvpbopenengineresponse = ImportKvpbOpenEngineResponse;
+
+#[repr(C)]
+pub struct ImportKvpbSwitchModeRequest {
+    pub pd_addr: KvprotoStringView,
+    pub request: *mut ImportSstpbSwitchModeRequest,
+}
+
+pub type ImportKvpbswitchmoderequest = ImportKvpbSwitchModeRequest;
+
+#[repr(C)]
+pub struct ImportKvpbSwitchModeResponse {
+}
+
+pub type ImportKvpbswitchmoderesponse = ImportKvpbSwitchModeResponse;
+
+#[repr(C)]
+pub struct ImportKvpbWriteBatch {
+    pub commit_ts: u64,
+    pub mutations: KvprotoSliceImportKvpbMutationPtr,
+}
+
+pub type ImportKvpbwritebatch = ImportKvpbWriteBatch;
+
+#[repr(C)]
+pub struct ImportKvpbWriteEngineRequest {
+    // oneof discriminator storing the active field number
+    pub chunk_case: i32,
+    pub head: *mut ImportKvpbWriteHead,
+    pub batch: *mut ImportKvpbWriteBatch,
+}
+
+pub type ImportKvpbwriteenginerequest = ImportKvpbWriteEngineRequest;
+
+#[repr(C)]
+pub struct ImportKvpbWriteEngineResponse {
+    pub error: *mut ImportKvpbError,
+}
+
+pub type ImportKvpbwriteengineresponse = ImportKvpbWriteEngineResponse;
+
+#[repr(C)]
+pub struct ImportKvpbWriteEngineV3Request {
+    pub uuid: KvprotoBytesView,
+    pub commit_ts: u64,
+    pub pairs: KvprotoSliceImportKvpbKVPairPtr,
+}
+
+pub type ImportKvpbwriteenginev3request = ImportKvpbWriteEngineV3Request;
+
+#[repr(C)]
+pub struct ImportKvpbWriteHead {
+    pub uuid: KvprotoBytesView,
+}
+
+pub type ImportKvpbwritehead = ImportKvpbWriteHead;
+
+#[repr(C)]
+pub struct ImportSstpbAddPartitionRangeRequest {
+    pub range_field: *mut ImportSstpbRange,
+    pub ttl_seconds: u64,
+}
+
+pub type ImportSstpbaddpartitionrangerequest = ImportSstpbAddPartitionRangeRequest;
+
+#[repr(C)]
+pub struct ImportSstpbAddPartitionRangeResponse {
+}
+
+pub type ImportSstpbaddpartitionrangeresponse = ImportSstpbAddPartitionRangeResponse;
+
+#[repr(C)]
+pub struct ImportSstpbApplyRequest {
+    pub meta: *mut ImportSstpbKVMeta,
+    pub rewrite_rule: *mut ImportSstpbRewriteRule,
+    pub storage_backend: *mut BackupStorageBackend,
+    pub context: *mut KvrpcpbContext,
+    pub storage_cache_id: KvprotoStringView,
+    pub cipher_info: *mut BackupCipherInfo,
+    pub metas: KvprotoSliceImportSstpbKVMetaPtr,
+    pub rewrite_rules: KvprotoSliceImportSstpbRewriteRulePtr,
+    pub master_keys: KvprotoSliceEncryptionpbMasterKeyPtr,
+}
+
+pub type ImportSstpbapplyrequest = ImportSstpbApplyRequest;
+
+#[repr(C)]
+pub struct ImportSstpbApplyResponse {
+    pub range_field: *mut ImportSstpbRange,
+    pub error: *mut ImportSstpbError,
+}
+
+pub type ImportSstpbapplyresponse = ImportSstpbApplyResponse;
+
+#[repr(C)]
+pub struct ImportSstpbClearRequest {
+    pub prefix: KvprotoStringView,
+}
+
+pub type ImportSstpbclearrequest = ImportSstpbClearRequest;
+
+#[repr(C)]
+pub struct ImportSstpbClearResponse {
+    pub error: *mut ImportSstpbError,
+}
+
+pub type ImportSstpbclearresponse = ImportSstpbClearResponse;
+
+#[repr(C)]
+pub struct ImportSstpbCompactRequest {
+    pub range_field: *mut ImportSstpbRange,
+    pub output_level: i32,
+    pub context: *mut KvrpcpbContext,
+}
+
+pub type ImportSstpbcompactrequest = ImportSstpbCompactRequest;
+
+#[repr(C)]
+pub struct ImportSstpbCompactResponse {
+}
+
+pub type ImportSstpbcompactresponse = ImportSstpbCompactResponse;
+
+#[repr(C)]
+pub struct ImportSstpbDownloadRequest {
+    pub ssts: KvprotoSliceImportSstpbDownloadRequestSstsEntryPtr,
+    pub sst: *mut ImportSstpbSSTMeta,
+    pub resolved_ts: u64,
+    pub name: KvprotoStringView,
+    pub rewrite_rule: *mut ImportSstpbRewriteRule,
+    pub storage_backend: *mut BackupStorageBackend,
+    pub is_raw_kv: bool,
+    pub cipher_info: *mut BackupCipherInfo,
+    pub storage_cache_id: KvprotoStringView,
+    pub request_type: i32,
+    pub context: *mut KvrpcpbContext,
+    pub sorted_rewrite_rules: KvprotoSliceImportSstpbRewriteRulePtr,
+}
+
+pub type ImportSstpbdownloadrequest = ImportSstpbDownloadRequest;
+
+#[repr(C)]
+pub struct ImportSstpbDownloadResponse {
+    pub range_field: *mut ImportSstpbRange,
+    pub is_empty: bool,
+    pub error: *mut ImportSstpbError,
+    pub crc32: u32,
+    pub length: u64,
+    pub ssts: KvprotoSliceImportSstpbSSTMetaPtr,
+}
+
+pub type ImportSstpbdownloadresponse = ImportSstpbDownloadResponse;
+
+#[repr(C)]
+pub struct ImportSstpbDuplicateDetectRequest {
+    pub context: *mut KvrpcpbContext,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub key_only: bool,
+    pub min_commit_ts: u64,
+}
+
+pub type ImportSstpbduplicatedetectrequest = ImportSstpbDuplicateDetectRequest;
+
+#[repr(C)]
+pub struct ImportSstpbDuplicateDetectResponse {
+    pub region_error: *mut ErrorpbError,
+    pub key_error: *mut ImportSstpbError,
+    pub pairs: KvprotoSliceImportSstpbKvPairPtr,
+}
+
+pub type ImportSstpbduplicatedetectresponse = ImportSstpbDuplicateDetectResponse;
+
+#[repr(C)]
+pub struct ImportSstpbError {
+    pub message: KvprotoStringView,
+    pub store_error: *mut ErrorpbError,
+}
+
+pub type ImportSstpberror = ImportSstpbError;
+
+#[repr(C)]
+pub struct ImportSstpbGetModeRequest {
+}
+
+pub type ImportSstpbgetmoderequest = ImportSstpbGetModeRequest;
+
+#[repr(C)]
+pub struct ImportSstpbGetModeResponse {
+    pub mode: i32,
+}
+
+pub type ImportSstpbgetmoderesponse = ImportSstpbGetModeResponse;
+
+#[repr(C)]
+pub struct ImportSstpbIngestRequest {
+    pub context: *mut KvrpcpbContext,
+    pub sst: *mut ImportSstpbSSTMeta,
+}
+
+pub type ImportSstpbingestrequest = ImportSstpbIngestRequest;
+
+#[repr(C)]
+pub struct ImportSstpbIngestResponse {
+    pub error: *mut ErrorpbError,
+}
+
+pub type ImportSstpbingestresponse = ImportSstpbIngestResponse;
+
+#[repr(C)]
+pub struct ImportSstpbKVMeta {
+    pub name: KvprotoStringView,
+    pub length: u64,
+    pub cf: KvprotoStringView,
+    pub is_delete: bool,
+    pub restore_ts: u64,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub sha256: KvprotoBytesView,
+    pub start_snapshot_ts: u64,
+    pub start_ts: u64,
+    pub range_offset: u64,
+    pub range_length: u64,
+    pub compression_type: i32,
+    pub file_encryption_info: *mut EncryptionpbFileEncryptionInfo,
+}
+
+pub type ImportSstpbkvmeta = ImportSstpbKVMeta;
+
+#[repr(C)]
+pub struct ImportSstpbKvPair {
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+    pub commit_ts: u64,
+}
+
+pub type ImportSstpbkvpair = ImportSstpbKvPair;
+
+#[repr(C)]
+pub struct ImportSstpbMultiIngestRequest {
+    pub context: *mut KvrpcpbContext,
+    pub ssts: KvprotoSliceImportSstpbSSTMetaPtr,
+}
+
+pub type ImportSstpbmultiingestrequest = ImportSstpbMultiIngestRequest;
+
+#[repr(C)]
+pub struct ImportSstpbPair {
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+    pub op: i32,
+}
+
+pub type ImportSstpbpair = ImportSstpbPair;
+
+#[repr(C)]
+pub struct ImportSstpbRange {
+    pub start: KvprotoBytesView,
+    pub end: KvprotoBytesView,
+}
+
+pub type ImportSstpbrange = ImportSstpbRange;
+
+#[repr(C)]
+pub struct ImportSstpbRawWriteBatch {
+    pub ttl: u64,
+    pub pairs: KvprotoSliceImportSstpbPairPtr,
+    pub ts: u64,
+}
+
+pub type ImportSstpbrawwritebatch = ImportSstpbRawWriteBatch;
+
+#[repr(C)]
+pub struct ImportSstpbRawWriteRequest {
+    // oneof discriminator storing the active field number
+    pub chunk_case: i32,
+    pub meta: *mut ImportSstpbSSTMeta,
+    pub batch: *mut ImportSstpbRawWriteBatch,
+    pub context: *mut KvrpcpbContext,
+}
+
+pub type ImportSstpbrawwriterequest = ImportSstpbRawWriteRequest;
+
+#[repr(C)]
+pub struct ImportSstpbRawWriteResponse {
+    pub error: *mut ImportSstpbError,
+    pub metas: KvprotoSliceImportSstpbSSTMetaPtr,
+}
+
+pub type ImportSstpbrawwriteresponse = ImportSstpbRawWriteResponse;
+
+#[repr(C)]
+pub struct ImportSstpbRemovePartitionRangeRequest {
+    pub range_field: *mut ImportSstpbRange,
+}
+
+pub type ImportSstpbremovepartitionrangerequest = ImportSstpbRemovePartitionRangeRequest;
+
+#[repr(C)]
+pub struct ImportSstpbRemovePartitionRangeResponse {
+}
+
+pub type ImportSstpbremovepartitionrangeresponse = ImportSstpbRemovePartitionRangeResponse;
+
+#[repr(C)]
+pub struct ImportSstpbRewriteRule {
+    pub old_key_prefix: KvprotoBytesView,
+    pub new_key_prefix: KvprotoBytesView,
+    pub new_timestamp: u64,
+    pub ignore_after_timestamp: u64,
+    pub ignore_before_timestamp: u64,
+}
+
+pub type ImportSstpbrewriterule = ImportSstpbRewriteRule;
+
+#[repr(C)]
+pub struct ImportSstpbSSTMeta {
+    pub uuid: KvprotoBytesView,
+    pub range_field: *mut ImportSstpbRange,
+    pub crc32: u32,
+    pub length: u64,
+    pub cf_name: KvprotoStringView,
+    pub region_id: u64,
+    pub region_epoch: *mut MetapbRegionEpoch,
+    pub end_key_exclusive: bool,
+    pub total_kvs: u64,
+    pub total_bytes: u64,
+    pub api_version: i32,
+    pub cipher_iv: KvprotoBytesView,
+}
+
+pub type ImportSstpbsstmeta = ImportSstpbSSTMeta;
+
+#[repr(C)]
+pub struct ImportSstpbSetDownloadSpeedLimitRequest {
+    pub speed_limit: u64,
+}
+
+pub type ImportSstpbsetdownloadspeedlimitrequest = ImportSstpbSetDownloadSpeedLimitRequest;
+
+#[repr(C)]
+pub struct ImportSstpbSetDownloadSpeedLimitResponse {
+}
+
+pub type ImportSstpbsetdownloadspeedlimitresponse = ImportSstpbSetDownloadSpeedLimitResponse;
+
+#[repr(C)]
+pub struct ImportSstpbSuspendImportRPCRequest {
+    pub should_suspend_imports: bool,
+    pub duration_in_secs: u64,
+    pub caller: KvprotoStringView,
+}
+
+pub type ImportSstpbsuspendimportrpcrequest = ImportSstpbSuspendImportRPCRequest;
+
+#[repr(C)]
+pub struct ImportSstpbSuspendImportRPCResponse {
+    pub already_suspended: bool,
+}
+
+pub type ImportSstpbsuspendimportrpcresponse = ImportSstpbSuspendImportRPCResponse;
+
+#[repr(C)]
+pub struct ImportSstpbSwitchModeRequest {
+    pub mode: i32,
+    pub ranges: KvprotoSliceImportSstpbRangePtr,
+}
+
+pub type ImportSstpbswitchmoderequest = ImportSstpbSwitchModeRequest;
+
+#[repr(C)]
+pub struct ImportSstpbSwitchModeResponse {
+}
+
+pub type ImportSstpbswitchmoderesponse = ImportSstpbSwitchModeResponse;
+
+#[repr(C)]
+pub struct ImportSstpbUploadRequest {
+    // oneof discriminator storing the active field number
+    pub chunk_case: i32,
+    pub meta: *mut ImportSstpbSSTMeta,
+    pub data: KvprotoBytesView,
+}
+
+pub type ImportSstpbuploadrequest = ImportSstpbUploadRequest;
+
+#[repr(C)]
+pub struct ImportSstpbUploadResponse {
+}
+
+pub type ImportSstpbuploadresponse = ImportSstpbUploadResponse;
+
+#[repr(C)]
+pub struct ImportSstpbWriteBatch {
+    pub commit_ts: u64,
+    pub pairs: KvprotoSliceImportSstpbPairPtr,
+}
+
+pub type ImportSstpbwritebatch = ImportSstpbWriteBatch;
+
+#[repr(C)]
+pub struct ImportSstpbWriteRequest {
+    // oneof discriminator storing the active field number
+    pub chunk_case: i32,
+    pub meta: *mut ImportSstpbSSTMeta,
+    pub batch: *mut ImportSstpbWriteBatch,
+    pub context: *mut KvrpcpbContext,
+}
+
+pub type ImportSstpbwriterequest = ImportSstpbWriteRequest;
+
+#[repr(C)]
+pub struct ImportSstpbWriteResponse {
+    pub error: *mut ImportSstpbError,
+    pub metas: KvprotoSliceImportSstpbSSTMetaPtr,
+}
+
+pub type ImportSstpbwriteresponse = ImportSstpbWriteResponse;
+
+#[repr(C)]
+pub struct KeyspacepbGetAllKeyspacesRequest {
+    pub header: *mut PdpbRequestHeader,
+    pub start_id: u32,
+    pub limit: u32,
+}
+
+pub type KeyspacepbGetallkeyspacesrequest = KeyspacepbGetAllKeyspacesRequest;
+
+#[repr(C)]
+pub struct KeyspacepbGetAllKeyspacesResponse {
+    pub header: *mut PdpbResponseHeader,
+    pub keyspaces: KvprotoSliceKeyspacepbKeyspaceMetaPtr,
+}
+
+pub type KeyspacepbGetallkeyspacesresponse = KeyspacepbGetAllKeyspacesResponse;
+
+#[repr(C)]
+pub struct KeyspacepbKeyspaceMeta {
+    pub id: u32,
+    pub name: KvprotoStringView,
+    pub state: i32,
+    pub created_at: i64,
+    pub state_changed_at: i64,
+    pub config: KvprotoSliceKeyspacepbKeyspaceMetaConfigEntryPtr,
+}
+
+pub type KeyspacepbKeyspacemeta = KeyspacepbKeyspaceMeta;
+
+#[repr(C)]
+pub struct KeyspacepbLoadKeyspaceRequest {
+    pub header: *mut PdpbRequestHeader,
+    pub name: KvprotoStringView,
+}
+
+pub type KeyspacepbLoadkeyspacerequest = KeyspacepbLoadKeyspaceRequest;
+
+#[repr(C)]
+pub struct KeyspacepbLoadKeyspaceResponse {
+    pub header: *mut PdpbResponseHeader,
+    pub keyspace: *mut KeyspacepbKeyspaceMeta,
+}
+
+pub type KeyspacepbLoadkeyspaceresponse = KeyspacepbLoadKeyspaceResponse;
+
+#[repr(C)]
+pub struct KeyspacepbUpdateKeyspaceStateRequest {
+    pub header: *mut PdpbRequestHeader,
+    pub id: u32,
+    pub state: i32,
+}
+
+pub type KeyspacepbUpdatekeyspacestaterequest = KeyspacepbUpdateKeyspaceStateRequest;
+
+#[repr(C)]
+pub struct KeyspacepbUpdateKeyspaceStateResponse {
+    pub header: *mut PdpbResponseHeader,
+    pub keyspace: *mut KeyspacepbKeyspaceMeta,
+}
+
+pub type KeyspacepbUpdatekeyspacestateresponse = KeyspacepbUpdateKeyspaceStateResponse;
+
+#[repr(C)]
+pub struct KeyspacepbWatchKeyspacesRequest {
+    pub header: *mut PdpbRequestHeader,
+}
+
+pub type KeyspacepbWatchkeyspacesrequest = KeyspacepbWatchKeyspacesRequest;
+
+#[repr(C)]
+pub struct KeyspacepbWatchKeyspacesResponse {
+    pub header: *mut PdpbResponseHeader,
+    pub keyspaces: KvprotoSliceKeyspacepbKeyspaceMetaPtr,
+}
+
+pub type KeyspacepbWatchkeyspacesresponse = KeyspacepbWatchKeyspacesResponse;
 
 #[repr(C)]
 pub struct KvrpcpbAlreadyExist {
@@ -1418,7 +4626,7 @@ pub type KvrpcpbBatchgetrequest = KvrpcpbBatchGetRequest;
 #[repr(C)]
 pub struct KvrpcpbBatchGetResponse {
     pub region_error: *mut ErrorpbError,
-    pub pairs: KvprotoSlicePtrKvPair,
+    pub pairs: KvprotoSliceKvrpcpbKvPairPtr,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
     pub error: *mut KvrpcpbKeyError,
 }
@@ -1447,7 +4655,7 @@ pub type KvrpcpbBatchrollbackresponse = KvrpcpbBatchRollbackResponse;
 #[repr(C)]
 pub struct KvrpcpbBroadcastTxnStatusRequest {
     pub context: *mut KvrpcpbContext,
-    pub txn_status: KvprotoSlicePtrTxnStatus,
+    pub txn_status: KvprotoSliceKvrpcpbTxnStatusPtr,
 }
 
 pub type KvrpcpbBroadcasttxnstatusrequest = KvrpcpbBroadcastTxnStatusRequest;
@@ -1471,7 +4679,7 @@ pub type KvrpcpbBufferbatchgetrequest = KvrpcpbBufferBatchGetRequest;
 pub struct KvrpcpbBufferBatchGetResponse {
     pub region_error: *mut ErrorpbError,
     pub error: *mut KvrpcpbKeyError,
-    pub pairs: KvprotoSlicePtrKvPair,
+    pub pairs: KvprotoSliceKvrpcpbKvPairPtr,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
 }
 
@@ -1479,7 +4687,7 @@ pub type KvrpcpbBufferbatchgetresponse = KvrpcpbBufferBatchGetResponse;
 
 #[repr(C)]
 pub struct KvrpcpbCheckLeaderRequest {
-    pub regions: KvprotoSlicePtrLeaderInfo,
+    pub regions: KvprotoSliceKvrpcpbLeaderInfoPtr,
     pub ts: u64,
 }
 
@@ -1505,7 +4713,7 @@ pub type KvrpcpbChecklockobserverrequest = KvrpcpbCheckLockObserverRequest;
 pub struct KvrpcpbCheckLockObserverResponse {
     pub error: KvprotoStringView,
     pub is_clean: bool,
-    pub locks: KvprotoSlicePtrLockInfo,
+    pub locks: KvprotoSliceKvrpcpbLockInfoPtr,
 }
 
 pub type KvrpcpbChecklockobserverresponse = KvrpcpbCheckLockObserverResponse;
@@ -1523,7 +4731,7 @@ pub type KvrpcpbChecksecondarylocksrequest = KvrpcpbCheckSecondaryLocksRequest;
 pub struct KvrpcpbCheckSecondaryLocksResponse {
     pub region_error: *mut ErrorpbError,
     pub error: *mut KvrpcpbKeyError,
-    pub locks: KvprotoSlicePtrLockInfo,
+    pub locks: KvprotoSliceKvrpcpbLockInfoPtr,
     pub commit_ts: u64,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
 }
@@ -1716,13 +4924,13 @@ pub struct KvrpcpbDeadlock {
     pub lock_ts: u64,
     pub lock_key: KvprotoBytesView,
     pub deadlock_key_hash: u64,
-    pub wait_chain: KvprotoSlicePtrdeadlockWaitForEntry,
+    pub wait_chain: KvprotoSliceDeadlockWaitForEntryPtr,
     pub deadlock_key: KvprotoBytesView,
 }
 
 #[repr(C)]
 pub struct KvrpcpbDebugInfo {
-    pub mvcc_info: KvprotoSlicePtrMvccDebugInfo,
+    pub mvcc_info: KvprotoSliceKvrpcpbMvccDebugInfoPtr,
 }
 
 pub type KvrpcpbDebuginfo = KvrpcpbDebugInfo;
@@ -1786,7 +4994,7 @@ pub type KvrpcpbFlashbacktoversionresponse = KvrpcpbFlashbackToVersionResponse;
 #[repr(C)]
 pub struct KvrpcpbFlushRequest {
     pub context: *mut KvrpcpbContext,
-    pub mutations: KvprotoSlicePtrMutation,
+    pub mutations: KvprotoSliceKvrpcpbMutationPtr,
     pub primary_key: KvprotoBytesView,
     pub start_ts: u64,
     pub min_commit_ts: u64,
@@ -1800,7 +5008,7 @@ pub type KvrpcpbFlushrequest = KvrpcpbFlushRequest;
 #[repr(C)]
 pub struct KvrpcpbFlushResponse {
     pub region_error: *mut ErrorpbError,
-    pub errors: KvprotoSlicePtrKeyError,
+    pub errors: KvprotoSliceKvrpcpbKeyErrorPtr,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
 }
 
@@ -1848,7 +5056,7 @@ pub type KvrpcpbGetlockwaithistoryrequest = KvrpcpbGetLockWaitHistoryRequest;
 pub struct KvrpcpbGetLockWaitHistoryResponse {
     pub region_error: *mut ErrorpbError,
     pub error: KvprotoStringView,
-    pub entries: KvprotoSlicePtrdeadlockWaitForEntry,
+    pub entries: KvprotoSliceDeadlockWaitForEntryPtr,
 }
 
 pub type KvrpcpbGetlockwaithistoryresponse = KvrpcpbGetLockWaitHistoryResponse;
@@ -1864,7 +5072,7 @@ pub type KvrpcpbGetlockwaitinforequest = KvrpcpbGetLockWaitInfoRequest;
 pub struct KvrpcpbGetLockWaitInfoResponse {
     pub region_error: *mut ErrorpbError,
     pub error: KvprotoStringView,
-    pub entries: KvprotoSlicePtrdeadlockWaitForEntry,
+    pub entries: KvprotoSliceDeadlockWaitForEntryPtr,
 }
 
 pub type KvrpcpbGetlockwaitinforesponse = KvrpcpbGetLockWaitInfoResponse;
@@ -1900,7 +5108,7 @@ pub type KvrpcpbHealthfeedback = KvrpcpbHealthFeedback;
 
 #[repr(C)]
 pub struct KvrpcpbImportRequest {
-    pub mutations: KvprotoSlicePtrMutation,
+    pub mutations: KvprotoSliceKvrpcpbMutationPtr,
     pub commit_version: u64,
 }
 
@@ -2033,15 +5241,15 @@ pub type KvrpcpbMvccgetbystarttsresponse = KvrpcpbMvccGetByStartTsResponse;
 #[repr(C)]
 pub struct KvrpcpbMvccInfo {
     pub lock: *mut KvrpcpbMvccLock,
-    pub writes: KvprotoSlicePtrMvccWrite,
-    pub values: KvprotoSlicePtrMvccValue,
+    pub writes: KvprotoSliceKvrpcpbMvccWritePtr,
+    pub values: KvprotoSliceKvrpcpbMvccValuePtr,
 }
 
 pub type KvrpcpbMvccinfo = KvrpcpbMvccInfo;
 
 #[repr(C)]
 pub struct KvrpcpbMvccLock {
-    pub r#type: i32,
+    pub type_field: i32,
     pub start_ts: u64,
     pub primary: KvprotoBytesView,
     pub short_value: KvprotoBytesView,
@@ -2067,7 +5275,7 @@ pub type KvrpcpbMvccvalue = KvrpcpbMvccValue;
 
 #[repr(C)]
 pub struct KvrpcpbMvccWrite {
-    pub r#type: i32,
+    pub type_field: i32,
     pub start_ts: u64,
     pub commit_ts: u64,
     pub short_value: KvprotoBytesView,
@@ -2082,7 +5290,7 @@ pub type KvrpcpbMvccwrite = KvrpcpbMvccWrite;
 
 #[repr(C)]
 pub struct KvrpcpbPessimisticLockKeyResult {
-    pub r#type: i32,
+    pub type_field: i32,
     pub value: KvprotoBytesView,
     pub existence: bool,
     pub locked_with_conflict_ts: u64,
@@ -2094,7 +5302,7 @@ pub type KvrpcpbPessimisticlockkeyresult = KvrpcpbPessimisticLockKeyResult;
 #[repr(C)]
 pub struct KvrpcpbPessimisticLockRequest {
     pub context: *mut KvrpcpbContext,
-    pub mutations: KvprotoSlicePtrMutation,
+    pub mutations: KvprotoSliceKvrpcpbMutationPtr,
     pub primary_lock: KvprotoBytesView,
     pub start_version: u64,
     pub lock_ttl: u64,
@@ -2114,13 +5322,13 @@ pub type KvrpcpbPessimisticlockrequest = KvrpcpbPessimisticLockRequest;
 #[repr(C)]
 pub struct KvrpcpbPessimisticLockResponse {
     pub region_error: *mut ErrorpbError,
-    pub errors: KvprotoSlicePtrKeyError,
+    pub errors: KvprotoSliceKvrpcpbKeyErrorPtr,
     pub commit_ts: u64,
     pub value: KvprotoBytesView,
     pub values: KvprotoSliceKvprotoBytesView,
     pub not_founds: KvprotoSliceBool,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
-    pub results: KvprotoSlicePtrPessimisticLockKeyResult,
+    pub results: KvprotoSliceKvrpcpbPessimisticLockKeyResultPtr,
 }
 
 pub type KvrpcpbPessimisticlockresponse = KvrpcpbPessimisticLockResponse;
@@ -2138,7 +5346,7 @@ pub type KvrpcpbPessimisticrollbackrequest = KvrpcpbPessimisticRollbackRequest;
 #[repr(C)]
 pub struct KvrpcpbPessimisticRollbackResponse {
     pub region_error: *mut ErrorpbError,
-    pub errors: KvprotoSlicePtrKeyError,
+    pub errors: KvprotoSliceKvrpcpbKeyErrorPtr,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
 }
 
@@ -2157,7 +5365,7 @@ pub type KvrpcpbPhysicalscanlockrequest = KvrpcpbPhysicalScanLockRequest;
 #[repr(C)]
 pub struct KvrpcpbPhysicalScanLockResponse {
     pub error: KvprotoStringView,
-    pub locks: KvprotoSlicePtrLockInfo,
+    pub locks: KvprotoSliceKvrpcpbLockInfoPtr,
 }
 
 pub type KvrpcpbPhysicalscanlockresponse = KvrpcpbPhysicalScanLockResponse;
@@ -2184,7 +5392,7 @@ pub type KvrpcpbPrepareflashbacktoversionresponse = KvrpcpbPrepareFlashbackToVer
 #[repr(C)]
 pub struct KvrpcpbPrewriteRequest {
     pub context: *mut KvrpcpbContext,
-    pub mutations: KvprotoSlicePtrMutation,
+    pub mutations: KvprotoSliceKvrpcpbMutationPtr,
     pub primary_lock: KvprotoBytesView,
     pub start_version: u64,
     pub lock_ttl: u64,
@@ -2198,7 +5406,7 @@ pub struct KvrpcpbPrewriteRequest {
     pub try_one_pc: bool,
     pub max_commit_ts: u64,
     pub assertion_level: i32,
-    pub for_update_ts_constraints: KvprotoSlicePtrPrewriteRequestForUpdateTSConstraint,
+    pub for_update_ts_constraints: KvprotoSliceKvrpcpbPrewriteRequestForUpdateTSConstraintPtr,
     pub txn_file_chunks: KvprotoSliceUint64T,
 }
 
@@ -2215,7 +5423,7 @@ pub type KvrpcpbPrewriterequestforupdatetsconstraint = KvrpcpbPrewriteRequestFor
 #[repr(C)]
 pub struct KvrpcpbPrewriteResponse {
     pub region_error: *mut ErrorpbError,
-    pub errors: KvprotoSlicePtrKeyError,
+    pub errors: KvprotoSliceKvrpcpbKeyErrorPtr,
     pub min_commit_ts: u64,
     pub one_pc_commit_ts: u64,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
@@ -2260,7 +5468,7 @@ pub type KvrpcpbRawbatchgetrequest = KvrpcpbRawBatchGetRequest;
 #[repr(C)]
 pub struct KvrpcpbRawBatchGetResponse {
     pub region_error: *mut ErrorpbError,
-    pub pairs: KvprotoSlicePtrKvPair,
+    pub pairs: KvprotoSliceKvrpcpbKvPairPtr,
 }
 
 pub type KvrpcpbRawbatchgetresponse = KvrpcpbRawBatchGetResponse;
@@ -2268,7 +5476,7 @@ pub type KvrpcpbRawbatchgetresponse = KvrpcpbRawBatchGetResponse;
 #[repr(C)]
 pub struct KvrpcpbRawBatchPutRequest {
     pub context: *mut KvrpcpbContext,
-    pub pairs: KvprotoSlicePtrKvPair,
+    pub pairs: KvprotoSliceKvrpcpbKvPairPtr,
     pub cf: KvprotoStringView,
     pub ttl: u64,
     pub for_cas: bool,
@@ -2288,7 +5496,7 @@ pub type KvrpcpbRawbatchputresponse = KvrpcpbRawBatchPutResponse;
 #[repr(C)]
 pub struct KvrpcpbRawBatchScanRequest {
     pub context: *mut KvrpcpbContext,
-    pub ranges: KvprotoSlicePtrKeyRange,
+    pub ranges: KvprotoSliceKvrpcpbKeyRangePtr,
     pub each_limit: u32,
     pub key_only: bool,
     pub cf: KvprotoStringView,
@@ -2300,7 +5508,7 @@ pub type KvrpcpbRawbatchscanrequest = KvrpcpbRawBatchScanRequest;
 #[repr(C)]
 pub struct KvrpcpbRawBatchScanResponse {
     pub region_error: *mut ErrorpbError,
-    pub kvs: KvprotoSlicePtrKvPair,
+    pub kvs: KvprotoSliceKvrpcpbKvPairPtr,
 }
 
 pub type KvrpcpbRawbatchscanresponse = KvrpcpbRawBatchScanResponse;
@@ -2333,7 +5541,7 @@ pub type KvrpcpbRawcasresponse = KvrpcpbRawCASResponse;
 pub struct KvrpcpbRawChecksumRequest {
     pub context: *mut KvrpcpbContext,
     pub algorithm: i32,
-    pub ranges: KvprotoSlicePtrKeyRange,
+    pub ranges: KvprotoSliceKvrpcpbKeyRangePtr,
 }
 
 pub type KvrpcpbRawchecksumrequest = KvrpcpbRawChecksumRequest;
@@ -2354,7 +5562,7 @@ pub struct KvrpcpbRawCoprocessorRequest {
     pub context: *mut KvrpcpbContext,
     pub copr_name: KvprotoStringView,
     pub copr_version_req: KvprotoStringView,
-    pub ranges: KvprotoSlicePtrKeyRange,
+    pub ranges: KvprotoSliceKvrpcpbKeyRangePtr,
     pub data: KvprotoBytesView,
 }
 
@@ -2479,7 +5687,7 @@ pub type KvrpcpbRawscanrequest = KvrpcpbRawScanRequest;
 #[repr(C)]
 pub struct KvrpcpbRawScanResponse {
     pub region_error: *mut ErrorpbError,
-    pub kvs: KvprotoSlicePtrKvPair,
+    pub kvs: KvprotoSliceKvrpcpbKvPairPtr,
 }
 
 pub type KvrpcpbRawscanresponse = KvrpcpbRawScanResponse;
@@ -2488,7 +5696,7 @@ pub type KvrpcpbRawscanresponse = KvrpcpbRawScanResponse;
 pub struct KvrpcpbReadIndexRequest {
     pub context: *mut KvrpcpbContext,
     pub start_ts: u64,
-    pub ranges: KvprotoSlicePtrKeyRange,
+    pub ranges: KvprotoSliceKvrpcpbKeyRangePtr,
 }
 
 pub type KvrpcpbReadindexrequest = KvrpcpbReadIndexRequest;
@@ -2545,7 +5753,7 @@ pub struct KvrpcpbResolveLockRequest {
     pub context: *mut KvrpcpbContext,
     pub start_version: u64,
     pub commit_version: u64,
-    pub txn_infos: KvprotoSlicePtrTxnInfo,
+    pub txn_infos: KvprotoSliceKvrpcpbTxnInfoPtr,
     pub keys: KvprotoSliceKvprotoBytesView,
     pub is_txn_file: bool,
 }
@@ -2622,7 +5830,7 @@ pub type KvrpcpbScanlockrequest = KvrpcpbScanLockRequest;
 pub struct KvrpcpbScanLockResponse {
     pub region_error: *mut ErrorpbError,
     pub error: *mut KvrpcpbKeyError,
-    pub locks: KvprotoSlicePtrLockInfo,
+    pub locks: KvprotoSliceKvrpcpbLockInfoPtr,
     pub exec_details_v2: *mut KvrpcpbExecDetailsV2,
 }
 
@@ -2645,7 +5853,7 @@ pub type KvrpcpbScanrequest = KvrpcpbScanRequest;
 #[repr(C)]
 pub struct KvrpcpbScanResponse {
     pub region_error: *mut ErrorpbError,
-    pub pairs: KvprotoSlicePtrKvPair,
+    pub pairs: KvprotoSliceKvrpcpbKvPairPtr,
     pub error: *mut KvrpcpbKeyError,
 }
 
@@ -2676,8 +5884,8 @@ pub struct KvrpcpbSplitRegionResponse {
     pub region_error: *mut ErrorpbError,
     pub left: *mut MetapbRegion,
     pub right: *mut MetapbRegion,
-    pub regions: KvprotoSlicePtrmetapbRegion,
-    pub errors: KvprotoSlicePtrKeyError,
+    pub regions: KvprotoSliceMetapbRegionPtr,
+    pub errors: KvprotoSliceKvrpcpbKeyErrorPtr,
 }
 
 pub type KvrpcpbSplitregionresponse = KvrpcpbSplitRegionResponse;
@@ -2843,6 +6051,207 @@ pub struct KvrpcpbWriteDetail {
 pub type KvrpcpbWritedetail = KvrpcpbWriteDetail;
 
 #[repr(C)]
+pub struct LogbackupFlushEvent {
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub checkpoint: u64,
+}
+
+pub type LogbackupFlushevent = LogbackupFlushEvent;
+
+#[repr(C)]
+pub struct LogbackupFlushNowRequest {
+}
+
+pub type LogbackupFlushnowrequest = LogbackupFlushNowRequest;
+
+#[repr(C)]
+pub struct LogbackupFlushNowResponse {
+    pub results: KvprotoSliceLogbackupFlushResultPtr,
+}
+
+pub type LogbackupFlushnowresponse = LogbackupFlushNowResponse;
+
+#[repr(C)]
+pub struct LogbackupFlushResult {
+    pub task_name: KvprotoStringView,
+    pub success: bool,
+    pub error_message: KvprotoStringView,
+}
+
+pub type LogbackupFlushresult = LogbackupFlushResult;
+
+#[repr(C)]
+pub struct LogbackupGetLastFlushTSOfRegionRequest {
+    pub regions: KvprotoSliceLogbackupRegionIdentityPtr,
+}
+
+pub type LogbackupGetlastflushtsofregionrequest = LogbackupGetLastFlushTSOfRegionRequest;
+
+#[repr(C)]
+pub struct LogbackupGetLastFlushTSOfRegionResponse {
+    pub checkpoints: KvprotoSliceLogbackupRegionCheckpointPtr,
+}
+
+pub type LogbackupGetlastflushtsofregionresponse = LogbackupGetLastFlushTSOfRegionResponse;
+
+#[repr(C)]
+pub struct LogbackupRegionCheckpoint {
+    pub err: *mut ErrorpbError,
+    pub region: *mut LogbackupRegionIdentity,
+    pub checkpoint: u64,
+}
+
+pub type LogbackupRegioncheckpoint = LogbackupRegionCheckpoint;
+
+#[repr(C)]
+pub struct LogbackupRegionIdentity {
+    pub id: u64,
+    pub epoch_version: u64,
+}
+
+pub type LogbackupRegionidentity = LogbackupRegionIdentity;
+
+#[repr(C)]
+pub struct LogbackupSubscribeFlushEventRequest {
+    pub client_id: KvprotoStringView,
+}
+
+pub type LogbackupSubscribeflusheventrequest = LogbackupSubscribeFlushEventRequest;
+
+#[repr(C)]
+pub struct LogbackupSubscribeFlushEventResponse {
+    pub events: KvprotoSliceLogbackupFlushEventPtr,
+}
+
+pub type LogbackupSubscribeflusheventresponse = LogbackupSubscribeFlushEventResponse;
+
+#[repr(C)]
+pub struct MetaStoragepbDeleteRequest {
+    pub header: *mut MetaStoragepbRequestHeader,
+    pub key: KvprotoBytesView,
+    pub range_end: KvprotoBytesView,
+    pub prev_kv: bool,
+}
+
+pub type MetaStoragepbdeleterequest = MetaStoragepbDeleteRequest;
+
+#[repr(C)]
+pub struct MetaStoragepbDeleteResponse {
+    pub header: *mut MetaStoragepbResponseHeader,
+    pub deleted: i64,
+    pub prev_kvs: KvprotoSliceMetaStoragepbKeyValuePtr,
+}
+
+pub type MetaStoragepbdeleteresponse = MetaStoragepbDeleteResponse;
+
+#[repr(C)]
+pub struct MetaStoragepbError {
+    pub type_field: i32,
+    pub message: KvprotoStringView,
+}
+
+pub type MetaStoragepberror = MetaStoragepbError;
+
+#[repr(C)]
+pub struct MetaStoragepbEvent {
+    pub type_field: i32,
+    pub kv: *mut MetaStoragepbKeyValue,
+    pub prev_kv: *mut MetaStoragepbKeyValue,
+}
+
+pub type MetaStoragepbevent = MetaStoragepbEvent;
+
+#[repr(C)]
+pub struct MetaStoragepbGetRequest {
+    pub header: *mut MetaStoragepbRequestHeader,
+    pub key: KvprotoBytesView,
+    pub range_end: KvprotoBytesView,
+    pub limit: i64,
+    pub revision: i64,
+}
+
+pub type MetaStoragepbgetrequest = MetaStoragepbGetRequest;
+
+#[repr(C)]
+pub struct MetaStoragepbGetResponse {
+    pub header: *mut MetaStoragepbResponseHeader,
+    pub kvs: KvprotoSliceMetaStoragepbKeyValuePtr,
+    pub more: bool,
+    pub count: i64,
+}
+
+pub type MetaStoragepbgetresponse = MetaStoragepbGetResponse;
+
+#[repr(C)]
+pub struct MetaStoragepbKeyValue {
+    pub key: KvprotoBytesView,
+    pub create_revision: i64,
+    pub mod_revision: i64,
+    pub version: i64,
+    pub value: KvprotoBytesView,
+    pub lease: i64,
+}
+
+pub type MetaStoragepbkeyvalue = MetaStoragepbKeyValue;
+
+#[repr(C)]
+pub struct MetaStoragepbPutRequest {
+    pub header: *mut MetaStoragepbRequestHeader,
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+    pub lease: i64,
+    pub prev_kv: bool,
+}
+
+pub type MetaStoragepbputrequest = MetaStoragepbPutRequest;
+
+#[repr(C)]
+pub struct MetaStoragepbPutResponse {
+    pub header: *mut MetaStoragepbResponseHeader,
+    pub prev_kv: *mut MetaStoragepbKeyValue,
+}
+
+pub type MetaStoragepbputresponse = MetaStoragepbPutResponse;
+
+#[repr(C)]
+pub struct MetaStoragepbRequestHeader {
+    pub cluster_id: u64,
+    pub source: KvprotoStringView,
+}
+
+pub type MetaStoragepbrequestheader = MetaStoragepbRequestHeader;
+
+#[repr(C)]
+pub struct MetaStoragepbResponseHeader {
+    pub cluster_id: u64,
+    pub error: *mut MetaStoragepbError,
+    pub revision: i64,
+}
+
+pub type MetaStoragepbresponseheader = MetaStoragepbResponseHeader;
+
+#[repr(C)]
+pub struct MetaStoragepbWatchRequest {
+    pub header: *mut MetaStoragepbRequestHeader,
+    pub key: KvprotoBytesView,
+    pub range_end: KvprotoBytesView,
+    pub start_revision: i64,
+    pub prev_kv: bool,
+}
+
+pub type MetaStoragepbwatchrequest = MetaStoragepbWatchRequest;
+
+#[repr(C)]
+pub struct MetaStoragepbWatchResponse {
+    pub header: *mut MetaStoragepbResponseHeader,
+    pub compact_revision: i64,
+    pub events: KvprotoSliceMetaStoragepbEventPtr,
+}
+
+pub type MetaStoragepbwatchresponse = MetaStoragepbWatchResponse;
+
+#[repr(C)]
 pub struct MetapbBucketStats {
     pub read_bytes: KvprotoSliceUint64T,
     pub write_bytes: KvprotoSliceUint64T,
@@ -2883,7 +6292,7 @@ pub struct MetapbRegion {
     pub start_key: KvprotoBytesView,
     pub end_key: KvprotoBytesView,
     pub region_epoch: *mut MetapbRegionEpoch,
-    pub peers: KvprotoSlicePtrPeer,
+    pub peers: KvprotoSliceMetapbPeerPtr,
     pub encryption_meta: *mut EncryptionpbEncryptionMeta,
     pub is_in_flashback: bool,
     pub flashback_start_ts: u64,
@@ -2902,7 +6311,7 @@ pub struct MetapbStore {
     pub id: u64,
     pub address: KvprotoStringView,
     pub state: i32,
-    pub labels: KvprotoSlicePtrStoreLabel,
+    pub labels: KvprotoSliceMetapbStoreLabelPtr,
     pub version: KvprotoStringView,
     pub peer_address: KvprotoStringView,
     pub status_address: KvprotoStringView,
@@ -2921,6 +6330,119 @@ pub struct MetapbStoreLabel {
 }
 
 pub type MetapbStorelabel = MetapbStoreLabel;
+
+#[repr(C)]
+pub struct MppCancelTaskRequest {
+    pub meta: *mut MppTaskMeta,
+    pub error: *mut MppError,
+}
+
+pub type MppCanceltaskrequest = MppCancelTaskRequest;
+
+#[repr(C)]
+pub struct MppCancelTaskResponse {
+    pub error: *mut MppError,
+}
+
+pub type MppCanceltaskresponse = MppCancelTaskResponse;
+
+#[repr(C)]
+pub struct MppDispatchTaskRequest {
+    pub meta: *mut MppTaskMeta,
+    pub encoded_plan: KvprotoBytesView,
+    pub timeout: i64,
+    pub regions: KvprotoSliceCoprocessorRegionInfoPtr,
+    pub schema_ver: i64,
+    pub table_regions: KvprotoSliceCoprocessorTableRegionsPtr,
+}
+
+pub type MppDispatchtaskrequest = MppDispatchTaskRequest;
+
+#[repr(C)]
+pub struct MppDispatchTaskResponse {
+    pub error: *mut MppError,
+    pub retry_regions: KvprotoSliceMetapbRegionPtr,
+}
+
+pub type MppDispatchtaskresponse = MppDispatchTaskResponse;
+
+#[repr(C)]
+pub struct MppError {
+    pub code: i32,
+    pub msg: KvprotoStringView,
+    pub mpp_version: i64,
+}
+
+#[repr(C)]
+pub struct MppEstablishMPPConnectionRequest {
+    pub sender_meta: *mut MppTaskMeta,
+    pub receiver_meta: *mut MppTaskMeta,
+}
+
+pub type MppEstablishmppconnectionrequest = MppEstablishMPPConnectionRequest;
+
+#[repr(C)]
+pub struct MppIsAliveRequest {
+}
+
+pub type MppIsaliverequest = MppIsAliveRequest;
+
+#[repr(C)]
+pub struct MppIsAliveResponse {
+    pub available: bool,
+    pub mpp_version: i64,
+}
+
+pub type MppIsaliveresponse = MppIsAliveResponse;
+
+#[repr(C)]
+pub struct MppMPPDataPacket {
+    pub data: KvprotoBytesView,
+    pub error: *mut MppError,
+    pub chunks: KvprotoSliceKvprotoBytesView,
+    pub stream_ids: KvprotoSliceUint64T,
+    pub version: i64,
+}
+
+pub type MppMppdatapacket = MppMPPDataPacket;
+
+#[repr(C)]
+pub struct MppReportTaskStatusRequest {
+    pub meta: *mut MppTaskMeta,
+    pub data: KvprotoBytesView,
+    pub error: *mut MppError,
+}
+
+pub type MppReporttaskstatusrequest = MppReportTaskStatusRequest;
+
+#[repr(C)]
+pub struct MppReportTaskStatusResponse {
+    pub error: *mut MppError,
+}
+
+pub type MppReporttaskstatusresponse = MppReportTaskStatusResponse;
+
+#[repr(C)]
+pub struct MppTaskMeta {
+    pub start_ts: u64,
+    pub task_id: i64,
+    pub partition_id: i64,
+    pub address: KvprotoStringView,
+    pub gather_id: u64,
+    pub query_ts: u64,
+    pub local_query_id: u64,
+    pub server_id: u64,
+    pub mpp_version: i64,
+    pub keyspace_id: u32,
+    pub coordinator_address: KvprotoStringView,
+    pub report_execution_summary: bool,
+    pub api_version: i32,
+    pub resource_group_name: KvprotoStringView,
+    pub connection_id: u64,
+    pub connection_alias: KvprotoStringView,
+}
+
+pub type MppTaskmeta = MppTaskMeta;
 
 #[repr(C)]
 pub struct PdpbAdvanceGCSafePointRequest {
@@ -2988,7 +6510,7 @@ pub type PdpbAskbatchsplitrequest = PdpbAskBatchSplitRequest;
 #[repr(C)]
 pub struct PdpbAskBatchSplitResponse {
     pub header: *mut PdpbResponseHeader,
-    pub ids: KvprotoSlicePtrSplitID,
+    pub ids: KvprotoSlicePdpbSplitIDPtr,
 }
 
 pub type PdpbAskbatchsplitresponse = PdpbAskBatchSplitResponse;
@@ -3021,7 +6543,7 @@ pub type PdpbAwakenregions = PdpbAwakenRegions;
 pub struct PdpbBatchScanRegionsRequest {
     pub header: *mut PdpbRequestHeader,
     pub need_buckets: bool,
-    pub ranges: KvprotoSlicePtrKeyRange,
+    pub ranges: KvprotoSlicePdpbKeyRangePtr,
     pub limit: i32,
     pub contain_all_key_range: bool,
 }
@@ -3031,14 +6553,14 @@ pub type PdpbBatchscanregionsrequest = PdpbBatchScanRegionsRequest;
 #[repr(C)]
 pub struct PdpbBatchScanRegionsResponse {
     pub header: *mut PdpbResponseHeader,
-    pub regions: KvprotoSlicePtrRegion,
+    pub regions: KvprotoSlicePdpbRegionPtr,
 }
 
 pub type PdpbBatchscanregionsresponse = PdpbBatchScanRegionsResponse;
 
 #[repr(C)]
 pub struct PdpbBatchSwitchWitness {
-    pub switch_witnesses: KvprotoSlicePtrSwitchWitness,
+    pub switch_witnesses: KvprotoSlicePdpbSwitchWitnessPtr,
 }
 
 pub type PdpbBatchswitchwitness = PdpbBatchSwitchWitness;
@@ -3070,7 +6592,7 @@ pub type PdpbChangepeer = PdpbChangePeer;
 
 #[repr(C)]
 pub struct PdpbChangePeerV2 {
-    pub changes: KvprotoSlicePtrChangePeer,
+    pub changes: KvprotoSlicePdpbChangePeerPtr,
 }
 
 pub type PdpbChangepeerv2 = PdpbChangePeerV2;
@@ -3118,7 +6640,7 @@ pub type PdpbDeleteglobalgcbarrierresponse = PdpbDeleteGlobalGCBarrierResponse;
 #[repr(C)]
 pub struct PdpbDemoteFailedVoters {
     pub region_id: u64,
-    pub failed_voters: KvprotoSlicePtrmetapbPeer,
+    pub failed_voters: KvprotoSliceMetapbPeerPtr,
 }
 
 pub type PdpbDemotefailedvoters = PdpbDemoteFailedVoters;
@@ -3143,7 +6665,7 @@ pub type PdpbDfsstatscope = PdpbDfsStatScope;
 
 #[repr(C)]
 pub struct PdpbError {
-    pub r#type: i32,
+    pub type_field: i32,
     pub message: KvprotoStringView,
 }
 
@@ -3178,7 +6700,7 @@ pub struct PdpbGCState {
     pub is_keyspace_level_gc: bool,
     pub txn_safe_point: u64,
     pub gc_safe_point: u64,
-    pub gc_barriers: KvprotoSlicePtrGCBarrierInfo,
+    pub gc_barriers: KvprotoSlicePdpbGCBarrierInfoPtr,
 }
 
 pub type PdpbGcstate = PdpbGCState;
@@ -3193,7 +6715,7 @@ pub type PdpbGetallgcsafepointv2request = PdpbGetAllGCSafePointV2Request;
 #[repr(C)]
 pub struct PdpbGetAllGCSafePointV2Response {
     pub header: *mut PdpbResponseHeader,
-    pub gc_safe_points: KvprotoSlicePtrGCSafePointV2,
+    pub gc_safe_points: KvprotoSlicePdpbGCSafePointV2Ptr,
     pub revision: i64,
 }
 
@@ -3209,8 +6731,8 @@ pub type PdpbGetallkeyspacesgcstatesrequest = PdpbGetAllKeyspacesGCStatesRequest
 #[repr(C)]
 pub struct PdpbGetAllKeyspacesGCStatesResponse {
     pub header: *mut PdpbResponseHeader,
-    pub gc_states: KvprotoSlicePtrGCState,
-    pub global_gc_barriers: KvprotoSlicePtrGlobalGCBarrierInfo,
+    pub gc_states: KvprotoSlicePdpbGCStatePtr,
+    pub global_gc_barriers: KvprotoSlicePdpbGlobalGCBarrierInfoPtr,
 }
 
 pub type PdpbGetallkeyspacesgcstatesresponse = PdpbGetAllKeyspacesGCStatesResponse;
@@ -3226,7 +6748,7 @@ pub type PdpbGetallstoresrequest = PdpbGetAllStoresRequest;
 #[repr(C)]
 pub struct PdpbGetAllStoresResponse {
     pub header: *mut PdpbResponseHeader,
-    pub stores: KvprotoSlicePtrmetapbStore,
+    pub stores: KvprotoSliceMetapbStorePtr,
 }
 
 pub type PdpbGetallstoresresponse = PdpbGetAllStoresResponse;
@@ -3351,7 +6873,7 @@ pub type PdpbGetmembersrequest = PdpbGetMembersRequest;
 #[repr(C)]
 pub struct PdpbGetMembersResponse {
     pub header: *mut PdpbResponseHeader,
-    pub members: KvprotoSlicePtrMember,
+    pub members: KvprotoSlicePdpbMemberPtr,
     pub leader: *mut PdpbMember,
     pub etcd_leader: *mut PdpbMember,
     pub tso_allocator_leaders: KvprotoSlicePdpbGetMembersResponseTsoAllocatorLeadersEntryPtr,
@@ -3416,8 +6938,8 @@ pub struct PdpbGetRegionResponse {
     pub header: *mut PdpbResponseHeader,
     pub region: *mut MetapbRegion,
     pub leader: *mut MetapbPeer,
-    pub down_peers: KvprotoSlicePtrPeerStats,
-    pub pending_peers: KvprotoSlicePtrmetapbPeer,
+    pub down_peers: KvprotoSlicePdpbPeerStatsPtr,
+    pub pending_peers: KvprotoSliceMetapbPeerPtr,
     pub buckets: *mut MetapbBuckets,
 }
 
@@ -3515,7 +7037,7 @@ pub type PdpbLoadglobalconfigrequest = PdpbLoadGlobalConfigRequest;
 
 #[repr(C)]
 pub struct PdpbLoadGlobalConfigResponse {
-    pub items: KvprotoSlicePtrGlobalConfigItem,
+    pub items: KvprotoSlicePdpbGlobalConfigItemPtr,
     pub revision: i64,
 }
 
@@ -3572,12 +7094,12 @@ pub type PdpbPeerstats = PdpbPeerStats;
 
 #[repr(C)]
 pub struct PdpbPeers {
-    pub peers: KvprotoSlicePtrmetapbPeer,
+    pub peers: KvprotoSliceMetapbPeerPtr,
 }
 
 #[repr(C)]
 pub struct PdpbPeersStats {
-    pub peers: KvprotoSlicePtrPeerStats,
+    pub peers: KvprotoSlicePdpbPeerStatsPtr,
 }
 
 pub type PdpbPeersstats = PdpbPeersStats;
@@ -3661,10 +7183,10 @@ pub type PdpbRecordpair = PdpbRecordPair;
 
 #[repr(C)]
 pub struct PdpbRecoveryPlan {
-    pub creates: KvprotoSlicePtrmetapbRegion,
-    pub updates: KvprotoSlicePtrmetapbRegion,
+    pub creates: KvprotoSliceMetapbRegionPtr,
+    pub updates: KvprotoSliceMetapbRegionPtr,
     pub tombstones: KvprotoSliceUint64T,
-    pub demotes: KvprotoSlicePtrDemoteFailedVoters,
+    pub demotes: KvprotoSlicePdpbDemoteFailedVotersPtr,
     pub force_leader: *mut PdpbForceLeader,
     pub step: u64,
 }
@@ -3675,8 +7197,8 @@ pub type PdpbRecoveryplan = PdpbRecoveryPlan;
 pub struct PdpbRegion {
     pub region: *mut MetapbRegion,
     pub leader: *mut MetapbPeer,
-    pub down_peers: KvprotoSlicePtrPeerStats,
-    pub pending_peers: KvprotoSlicePtrmetapbPeer,
+    pub down_peers: KvprotoSlicePdpbPeerStatsPtr,
+    pub pending_peers: KvprotoSliceMetapbPeerPtr,
     pub buckets: *mut MetapbBuckets,
 }
 
@@ -3685,8 +7207,8 @@ pub struct PdpbRegionHeartbeatRequest {
     pub header: *mut PdpbRequestHeader,
     pub region: *mut MetapbRegion,
     pub leader: *mut MetapbPeer,
-    pub down_peers: KvprotoSlicePtrPeerStats,
-    pub pending_peers: KvprotoSlicePtrmetapbPeer,
+    pub down_peers: KvprotoSlicePdpbPeerStatsPtr,
+    pub pending_peers: KvprotoSliceMetapbPeerPtr,
     pub bytes_written: u64,
     pub bytes_read: u64,
     pub keys_written: u64,
@@ -3724,8 +7246,8 @@ pub type PdpbRegionheartbeatresponse = PdpbRegionHeartbeatResponse;
 pub struct PdpbRegionResponse {
     pub region: *mut MetapbRegion,
     pub leader: *mut MetapbPeer,
-    pub down_peers: KvprotoSlicePtrPeerStats,
-    pub pending_peers: KvprotoSlicePtrmetapbPeer,
+    pub down_peers: KvprotoSlicePdpbPeerStatsPtr,
+    pub pending_peers: KvprotoSliceMetapbPeerPtr,
     pub buckets: *mut MetapbBuckets,
 }
 
@@ -3744,7 +7266,7 @@ pub type PdpbRegionstat = PdpbRegionStat;
 #[repr(C)]
 pub struct PdpbReportBatchSplitRequest {
     pub header: *mut PdpbRequestHeader,
-    pub regions: KvprotoSlicePtrmetapbRegion,
+    pub regions: KvprotoSliceMetapbRegionPtr,
 }
 
 pub type PdpbReportbatchsplitrequest = PdpbReportBatchSplitRequest;
@@ -3826,7 +7348,7 @@ pub type PdpbResponseheader = PdpbResponseHeader;
 pub struct PdpbSafePointEvent {
     pub keyspace_id: u32,
     pub safe_point: u64,
-    pub r#type: i32,
+    pub type_field: i32,
 }
 
 pub type PdpbSafepointevent = PdpbSafePointEvent;
@@ -3844,9 +7366,9 @@ pub type PdpbScanregionsrequest = PdpbScanRegionsRequest;
 #[repr(C)]
 pub struct PdpbScanRegionsResponse {
     pub header: *mut PdpbResponseHeader,
-    pub region_metas: KvprotoSlicePtrmetapbRegion,
-    pub leaders: KvprotoSlicePtrmetapbPeer,
-    pub regions: KvprotoSlicePtrRegion,
+    pub region_metas: KvprotoSliceMetapbRegionPtr,
+    pub leaders: KvprotoSliceMetapbPeerPtr,
+    pub regions: KvprotoSlicePdpbRegionPtr,
 }
 
 pub type PdpbScanregionsresponse = PdpbScanRegionsResponse;
@@ -4003,7 +7525,7 @@ pub type PdpbSplitregionsresponse = PdpbSplitRegionsResponse;
 
 #[repr(C)]
 pub struct PdpbStoreGlobalConfigRequest {
-    pub changes: KvprotoSlicePtrGlobalConfigItem,
+    pub changes: KvprotoSlicePdpbGlobalConfigItemPtr,
     pub config_path: KvprotoStringView,
 }
 
@@ -4042,7 +7564,7 @@ pub type PdpbStoreheartbeatresponse = PdpbStoreHeartbeatResponse;
 
 #[repr(C)]
 pub struct PdpbStoreReport {
-    pub peer_reports: KvprotoSlicePtrPeerReport,
+    pub peer_reports: KvprotoSlicePdpbPeerReportPtr,
     pub step: u64,
 }
 
@@ -4065,22 +7587,22 @@ pub struct PdpbStoreStats {
     pub bytes_read: u64,
     pub keys_read: u64,
     pub interval: *mut PdpbTimeInterval,
-    pub cpu_usages: KvprotoSlicePtrRecordPair,
-    pub read_io_rates: KvprotoSlicePtrRecordPair,
-    pub write_io_rates: KvprotoSlicePtrRecordPair,
-    pub op_latencies: KvprotoSlicePtrRecordPair,
-    pub peer_stats: KvprotoSlicePtrPeerStat,
+    pub cpu_usages: KvprotoSlicePdpbRecordPairPtr,
+    pub read_io_rates: KvprotoSlicePdpbRecordPairPtr,
+    pub write_io_rates: KvprotoSlicePdpbRecordPairPtr,
+    pub op_latencies: KvprotoSlicePdpbRecordPairPtr,
+    pub peer_stats: KvprotoSlicePdpbPeerStatPtr,
     pub query_stats: *mut PdpbQueryStats,
     pub slow_score: u64,
     pub damaged_regions_id: KvprotoSliceUint64T,
     pub is_apply_busy: bool,
-    pub snapshot_stats: KvprotoSlicePtrSnapshotStat,
+    pub snapshot_stats: KvprotoSlicePdpbSnapshotStatPtr,
     pub slow_trend: *mut PdpbSlowTrend,
     pub is_grpc_paused: bool,
     pub total_memory: u64,
     pub used_memory: u64,
     pub network_slow_scores: KvprotoSlicePdpbStoreStatsNetworkSlowScoresEntryPtr,
-    pub dfs: KvprotoSlicePtrDfsStatItem,
+    pub dfs: KvprotoSlicePdpbDfsStatItemPtr,
     pub is_stopping: bool,
 }
 
@@ -4124,13 +7646,13 @@ pub type PdpbSyncregionrequest = PdpbSyncRegionRequest;
 #[repr(C)]
 pub struct PdpbSyncRegionResponse {
     pub header: *mut PdpbResponseHeader,
-    pub regions: KvprotoSlicePtrmetapbRegion,
+    pub regions: KvprotoSliceMetapbRegionPtr,
     pub start_index: u64,
-    pub region_stats: KvprotoSlicePtrRegionStat,
-    pub region_leaders: KvprotoSlicePtrmetapbPeer,
-    pub buckets: KvprotoSlicePtrmetapbBuckets,
-    pub down_peers: KvprotoSlicePtrPeersStats,
-    pub pending_peers: KvprotoSlicePtrPeers,
+    pub region_stats: KvprotoSlicePdpbRegionStatPtr,
+    pub region_leaders: KvprotoSliceMetapbPeerPtr,
+    pub buckets: KvprotoSliceMetapbBucketsPtr,
+    pub down_peers: KvprotoSlicePdpbPeersStatsPtr,
+    pub pending_peers: KvprotoSlicePdpbPeersPtr,
 }
 
 pub type PdpbSyncregionresponse = PdpbSyncRegionResponse;
@@ -4153,7 +7675,7 @@ pub struct PdpbTimestamp {
 #[repr(C)]
 pub struct PdpbTransferLeader {
     pub peer: *mut MetapbPeer,
-    pub peers: KvprotoSlicePtrmetapbPeer,
+    pub peers: KvprotoSliceMetapbPeerPtr,
 }
 
 pub type PdpbTransferleader = PdpbTransferLeader;
@@ -4261,7 +7783,7 @@ pub type PdpbWatchgcsafepointv2request = PdpbWatchGCSafePointV2Request;
 #[repr(C)]
 pub struct PdpbWatchGCSafePointV2Response {
     pub header: *mut PdpbResponseHeader,
-    pub events: KvprotoSlicePtrSafePointEvent,
+    pub events: KvprotoSlicePdpbSafePointEventPtr,
     pub revision: i64,
 }
 
@@ -4277,12 +7799,514 @@ pub type PdpbWatchglobalconfigrequest = PdpbWatchGlobalConfigRequest;
 
 #[repr(C)]
 pub struct PdpbWatchGlobalConfigResponse {
-    pub changes: KvprotoSlicePtrGlobalConfigItem,
+    pub changes: KvprotoSlicePdpbGlobalConfigItemPtr,
     pub revision: i64,
     pub header: *mut PdpbResponseHeader,
 }
 
 pub type PdpbWatchglobalconfigresponse = PdpbWatchGlobalConfigResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbAdminRequest {
+    pub cmd_type: i32,
+    pub change_peer: *mut RaftCmdpbChangePeerRequest,
+    pub split: *mut RaftCmdpbSplitRequest,
+    pub compact_log: *mut RaftCmdpbCompactLogRequest,
+    pub transfer_leader: *mut RaftCmdpbTransferLeaderRequest,
+    pub verify_hash: *mut RaftCmdpbVerifyHashRequest,
+    pub prepare_merge: *mut RaftCmdpbPrepareMergeRequest,
+    pub commit_merge: *mut RaftCmdpbCommitMergeRequest,
+    pub rollback_merge: *mut RaftCmdpbRollbackMergeRequest,
+    pub splits: *mut RaftCmdpbBatchSplitRequest,
+    pub change_peer_v2: *mut RaftCmdpbChangePeerV2Request,
+    pub compute_hash: *mut RaftCmdpbComputeHashRequest,
+    pub prepare_flashback: *mut RaftCmdpbPrepareFlashbackRequest,
+    pub finish_flashback: *mut RaftCmdpbFinishFlashbackRequest,
+    pub switch_witnesses: *mut RaftCmdpbBatchSwitchWitnessRequest,
+    pub update_gc_peers: *mut RaftCmdpbUpdateGcPeerRequest,
+}
+
+pub type RaftCmdpbadminrequest = RaftCmdpbAdminRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbAdminResponse {
+    pub cmd_type: i32,
+    pub change_peer: *mut RaftCmdpbChangePeerResponse,
+    pub split: *mut RaftCmdpbSplitResponse,
+    pub compact_log: *mut RaftCmdpbCompactLogResponse,
+    pub transfer_leader: *mut RaftCmdpbTransferLeaderResponse,
+    pub verify_hash: *mut RaftCmdpbVerifyHashResponse,
+    pub prepare_merge: *mut RaftCmdpbPrepareMergeResponse,
+    pub commit_merge: *mut RaftCmdpbCommitMergeResponse,
+    pub rollback_merge: *mut RaftCmdpbRollbackMergeResponse,
+    pub splits: *mut RaftCmdpbBatchSplitResponse,
+    pub change_peer_v2: *mut RaftCmdpbChangePeerV2Response,
+    pub prepare_flashback: *mut RaftCmdpbPrepareFlashbackResponse,
+    pub finish_flashback: *mut RaftCmdpbFinishFlashbackResponse,
+    pub switch_witnesses: *mut RaftCmdpbBatchSwitchWitnessResponse,
+}
+
+pub type RaftCmdpbadminresponse = RaftCmdpbAdminResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbBatchSplitRequest {
+    pub requests: KvprotoSliceRaftCmdpbSplitRequestPtr,
+    pub right_derive: bool,
+    pub share_source_region_size: bool,
+}
+
+pub type RaftCmdpbbatchsplitrequest = RaftCmdpbBatchSplitRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbBatchSplitResponse {
+    pub regions: KvprotoSliceMetapbRegionPtr,
+}
+
+pub type RaftCmdpbbatchsplitresponse = RaftCmdpbBatchSplitResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbBatchSwitchWitnessRequest {
+    pub switch_witnesses: KvprotoSliceRaftCmdpbSwitchWitnessRequestPtr,
+}
+
+pub type RaftCmdpbbatchswitchwitnessrequest = RaftCmdpbBatchSwitchWitnessRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbBatchSwitchWitnessResponse {
+}
+
+pub type RaftCmdpbbatchswitchwitnessresponse = RaftCmdpbBatchSwitchWitnessResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbChangePeerRequest {
+    pub change_type: i32,
+    pub peer: *mut MetapbPeer,
+}
+
+pub type RaftCmdpbchangepeerrequest = RaftCmdpbChangePeerRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbChangePeerResponse {
+    pub region: *mut MetapbRegion,
+}
+
+pub type RaftCmdpbchangepeerresponse = RaftCmdpbChangePeerResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbChangePeerV2Request {
+    pub changes: KvprotoSliceRaftCmdpbChangePeerRequestPtr,
+}
+
+pub type RaftCmdpbchangepeerv2request = RaftCmdpbChangePeerV2Request;
+
+#[repr(C)]
+pub struct RaftCmdpbChangePeerV2Response {
+    pub region: *mut MetapbRegion,
+}
+
+pub type RaftCmdpbchangepeerv2response = RaftCmdpbChangePeerV2Response;
+
+#[repr(C)]
+pub struct RaftCmdpbCommitMergeRequest {
+    pub source: *mut MetapbRegion,
+    pub commit: u64,
+    pub entries: KvprotoSliceEraftpbEntryPtr,
+    pub source_state: *mut RaftServerpbRegionLocalState,
+    pub source_meta: KvprotoBytesView,
+}
+
+pub type RaftCmdpbcommitmergerequest = RaftCmdpbCommitMergeRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbCommitMergeResponse {
+}
+
+pub type RaftCmdpbcommitmergeresponse = RaftCmdpbCommitMergeResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbCompactLogRequest {
+    pub compact_index: u64,
+    pub compact_term: u64,
+    pub voter_replicated_index: u64,
+}
+
+pub type RaftCmdpbcompactlogrequest = RaftCmdpbCompactLogRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbCompactLogResponse {
+}
+
+pub type RaftCmdpbcompactlogresponse = RaftCmdpbCompactLogResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbComputeHashRequest {
+    pub context: KvprotoBytesView,
+}
+
+pub type RaftCmdpbcomputehashrequest = RaftCmdpbComputeHashRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbCustomRequest {
+    pub data: KvprotoBytesView,
+}
+
+pub type RaftCmdpbcustomrequest = RaftCmdpbCustomRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbDeleteRangeRequest {
+    pub cf: KvprotoStringView,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+    pub notify_only: bool,
+}
+
+pub type RaftCmdpbdeleterangerequest = RaftCmdpbDeleteRangeRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbDeleteRangeResponse {
+}
+
+pub type RaftCmdpbdeleterangeresponse = RaftCmdpbDeleteRangeResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbDeleteRequest {
+    pub cf: KvprotoStringView,
+    pub key: KvprotoBytesView,
+}
+
+pub type RaftCmdpbdeleterequest = RaftCmdpbDeleteRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbDeleteResponse {
+}
+
+pub type RaftCmdpbdeleteresponse = RaftCmdpbDeleteResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbFinishFlashbackRequest {
+}
+
+pub type RaftCmdpbfinishflashbackrequest = RaftCmdpbFinishFlashbackRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbFinishFlashbackResponse {
+}
+
+pub type RaftCmdpbfinishflashbackresponse = RaftCmdpbFinishFlashbackResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbGetRequest {
+    pub cf: KvprotoStringView,
+    pub key: KvprotoBytesView,
+}
+
+pub type RaftCmdpbgetrequest = RaftCmdpbGetRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbGetResponse {
+    pub value: KvprotoBytesView,
+}
+
+pub type RaftCmdpbgetresponse = RaftCmdpbGetResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbIngestSSTRequest {
+    pub sst: *mut ImportSstpbSSTMeta,
+}
+
+pub type RaftCmdpbingestsstrequest = RaftCmdpbIngestSSTRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbIngestSSTResponse {
+}
+
+pub type RaftCmdpbingestsstresponse = RaftCmdpbIngestSSTResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbPrepareFlashbackRequest {
+    pub start_ts: u64,
+}
+
+pub type RaftCmdpbprepareflashbackrequest = RaftCmdpbPrepareFlashbackRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbPrepareFlashbackResponse {
+}
+
+pub type RaftCmdpbprepareflashbackresponse = RaftCmdpbPrepareFlashbackResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbPrepareMergeRequest {
+    pub min_index: u64,
+    pub target: *mut MetapbRegion,
+}
+
+pub type RaftCmdpbpreparemergerequest = RaftCmdpbPrepareMergeRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbPrepareMergeResponse {
+}
+
+pub type RaftCmdpbpreparemergeresponse = RaftCmdpbPrepareMergeResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbPrewriteRequest {
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+    pub lock: KvprotoBytesView,
+}
+
+pub type RaftCmdpbprewriterequest = RaftCmdpbPrewriteRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbPrewriteResponse {
+}
+
+pub type RaftCmdpbprewriteresponse = RaftCmdpbPrewriteResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbPutRequest {
+    pub cf: KvprotoStringView,
+    pub key: KvprotoBytesView,
+    pub value: KvprotoBytesView,
+}
+
+pub type RaftCmdpbputrequest = RaftCmdpbPutRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbPutResponse {
+}
+
+pub type RaftCmdpbputresponse = RaftCmdpbPutResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbRaftCmdRequest {
+    pub header: *mut RaftCmdpbRaftRequestHeader,
+    pub requests: KvprotoSliceRaftCmdpbRequestPtr,
+    pub admin_request: *mut RaftCmdpbAdminRequest,
+    pub status_request: *mut RaftCmdpbStatusRequest,
+    pub custom_request: *mut RaftCmdpbCustomRequest,
+}
+
+pub type RaftCmdpbraftcmdrequest = RaftCmdpbRaftCmdRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbRaftCmdResponse {
+    pub header: *mut RaftCmdpbRaftResponseHeader,
+    pub responses: KvprotoSliceRaftCmdpbResponsePtr,
+    pub admin_response: *mut RaftCmdpbAdminResponse,
+    pub status_response: *mut RaftCmdpbStatusResponse,
+}
+
+pub type RaftCmdpbraftcmdresponse = RaftCmdpbRaftCmdResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbRaftRequestHeader {
+    pub region_id: u64,
+    pub peer: *mut MetapbPeer,
+    pub read_quorum: bool,
+    pub uuid: KvprotoBytesView,
+    pub region_epoch: *mut MetapbRegionEpoch,
+    pub term: u64,
+    pub sync_log: bool,
+    pub replica_read: bool,
+    pub applied_index: u64,
+    pub flags: u64,
+    pub flag_data: KvprotoBytesView,
+    pub priority: i32,
+    pub resource_group_name: KvprotoStringView,
+}
+
+pub type RaftCmdpbraftrequestheader = RaftCmdpbRaftRequestHeader;
+
+#[repr(C)]
+pub struct RaftCmdpbRaftResponseHeader {
+    pub error: *mut ErrorpbError,
+    pub uuid: KvprotoBytesView,
+    pub current_term: u64,
+}
+
+pub type RaftCmdpbraftresponseheader = RaftCmdpbRaftResponseHeader;
+
+#[repr(C)]
+pub struct RaftCmdpbReadIndexRequest {
+    pub start_ts: u64,
+    pub key_ranges: KvprotoSliceKvrpcpbKeyRangePtr,
+}
+
+pub type RaftCmdpbreadindexrequest = RaftCmdpbReadIndexRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbReadIndexResponse {
+    pub read_index: u64,
+    pub locked: *mut KvrpcpbLockInfo,
+}
+
+pub type RaftCmdpbreadindexresponse = RaftCmdpbReadIndexResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbRegionDetailRequest {
+}
+
+pub type RaftCmdpbregiondetailrequest = RaftCmdpbRegionDetailRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbRegionDetailResponse {
+    pub region: *mut MetapbRegion,
+    pub leader: *mut MetapbPeer,
+}
+
+pub type RaftCmdpbregiondetailresponse = RaftCmdpbRegionDetailResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbRegionLeaderRequest {
+}
+
+pub type RaftCmdpbregionleaderrequest = RaftCmdpbRegionLeaderRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbRegionLeaderResponse {
+    pub leader: *mut MetapbPeer,
+}
+
+pub type RaftCmdpbregionleaderresponse = RaftCmdpbRegionLeaderResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbRequest {
+    pub cmd_type: i32,
+    pub get: *mut RaftCmdpbGetRequest,
+    pub put: *mut RaftCmdpbPutRequest,
+    pub delete: *mut RaftCmdpbDeleteRequest,
+    pub snap: *mut RaftCmdpbSnapRequest,
+    pub prewrite: *mut RaftCmdpbPrewriteRequest,
+    pub delete_range: *mut RaftCmdpbDeleteRangeRequest,
+    pub ingest_sst: *mut RaftCmdpbIngestSSTRequest,
+    pub read_index: *mut RaftCmdpbReadIndexRequest,
+}
+
+pub type RaftCmdpbrequest = RaftCmdpbRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbResponse {
+    pub cmd_type: i32,
+    pub get: *mut RaftCmdpbGetResponse,
+    pub put: *mut RaftCmdpbPutResponse,
+    pub delete: *mut RaftCmdpbDeleteResponse,
+    pub snap: *mut RaftCmdpbSnapResponse,
+    pub prewrite: *mut RaftCmdpbPrewriteResponse,
+    pub delte_range: *mut RaftCmdpbDeleteRangeResponse,
+    pub ingest_sst: *mut RaftCmdpbIngestSSTResponse,
+    pub read_index: *mut RaftCmdpbReadIndexResponse,
+}
+
+pub type RaftCmdpbresponse = RaftCmdpbResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbRollbackMergeRequest {
+    pub commit: u64,
+}
+
+pub type RaftCmdpbrollbackmergerequest = RaftCmdpbRollbackMergeRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbRollbackMergeResponse {
+}
+
+pub type RaftCmdpbrollbackmergeresponse = RaftCmdpbRollbackMergeResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbSnapRequest {
+}
+
+pub type RaftCmdpbsnaprequest = RaftCmdpbSnapRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbSnapResponse {
+    pub region: *mut MetapbRegion,
+}
+
+pub type RaftCmdpbsnapresponse = RaftCmdpbSnapResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbSplitRequest {
+    pub split_key: KvprotoBytesView,
+    pub new_region_id: u64,
+    pub new_peer_ids: KvprotoSliceUint64T,
+    pub right_derive: bool,
+    pub share_source_region_size: bool,
+}
+
+pub type RaftCmdpbsplitrequest = RaftCmdpbSplitRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbSplitResponse {
+    pub left: *mut MetapbRegion,
+    pub right: *mut MetapbRegion,
+}
+
+pub type RaftCmdpbsplitresponse = RaftCmdpbSplitResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbStatusRequest {
+    pub cmd_type: i32,
+    pub region_leader: *mut RaftCmdpbRegionLeaderRequest,
+    pub region_detail: *mut RaftCmdpbRegionDetailRequest,
+}
+
+pub type RaftCmdpbstatusrequest = RaftCmdpbStatusRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbStatusResponse {
+    pub cmd_type: i32,
+    pub region_leader: *mut RaftCmdpbRegionLeaderResponse,
+    pub region_detail: *mut RaftCmdpbRegionDetailResponse,
+}
+
+pub type RaftCmdpbstatusresponse = RaftCmdpbStatusResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbSwitchWitnessRequest {
+    pub peer_id: u64,
+    pub is_witness: bool,
+}
+
+pub type RaftCmdpbswitchwitnessrequest = RaftCmdpbSwitchWitnessRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbTransferLeaderRequest {
+    pub peer: *mut MetapbPeer,
+    pub peers: KvprotoSliceMetapbPeerPtr,
+}
+
+pub type RaftCmdpbtransferleaderrequest = RaftCmdpbTransferLeaderRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbTransferLeaderResponse {
+}
+
+pub type RaftCmdpbtransferleaderresponse = RaftCmdpbTransferLeaderResponse;
+
+#[repr(C)]
+pub struct RaftCmdpbUpdateGcPeerRequest {
+    pub peer_id: KvprotoSliceUint64T,
+}
+
+pub type RaftCmdpbupdategcpeerrequest = RaftCmdpbUpdateGcPeerRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbVerifyHashRequest {
+    pub index: u64,
+    pub hash: KvprotoBytesView,
+    pub context: KvprotoBytesView,
+}
+
+pub type RaftCmdpbverifyhashrequest = RaftCmdpbVerifyHashRequest;
+
+#[repr(C)]
+pub struct RaftCmdpbVerifyHashResponse {
+}
+
+pub type RaftCmdpbverifyhashresponse = RaftCmdpbVerifyHashResponse;
 
 #[repr(C)]
 pub struct RaftServerpbAcceptedSnapshotFiles {
@@ -4319,9 +8343,9 @@ pub type RaftServerpbdone = RaftServerpbDone;
 
 #[repr(C)]
 pub struct RaftServerpbExtraMessage {
-    pub r#type: i32,
+    pub type_field: i32,
     pub index: u64,
-    pub check_peers: KvprotoSlicePtrmetapbPeer,
+    pub check_peers: KvprotoSliceMetapbPeerPtr,
     pub wait_data: bool,
     pub forcely_awaken: bool,
     pub check_gc_peer: *mut RaftServerpbCheckGcPeer,
@@ -4361,13 +8385,13 @@ pub type RaftServerpbmergestate = RaftServerpbMergeState;
 pub struct RaftServerpbMergedRecord {
     pub source_region_id: u64,
     pub source_epoch: *mut MetapbRegionEpoch,
-    pub source_peers: KvprotoSlicePtrmetapbPeer,
+    pub source_peers: KvprotoSliceMetapbPeerPtr,
     pub target_region_id: u64,
     pub target_epoch: *mut MetapbRegionEpoch,
-    pub target_peers: KvprotoSlicePtrmetapbPeer,
+    pub target_peers: KvprotoSliceMetapbPeerPtr,
     pub index: u64,
     pub source_index: u64,
-    pub source_removed_records: KvprotoSlicePtrmetapbPeer,
+    pub source_removed_records: KvprotoSliceMetapbPeerPtr,
 }
 
 pub type RaftServerpbmergedrecord = RaftServerpbMergedRecord;
@@ -4413,11 +8437,11 @@ pub type RaftServerpbraftmessage = RaftServerpbRaftMessage;
 pub struct RaftServerpbRaftSnapshotData {
     pub region: *mut MetapbRegion,
     pub file_size: u64,
-    pub data: KvprotoSlicePtrKeyValue,
+    pub data: KvprotoSliceRaftServerpbKeyValuePtr,
     pub version: u64,
     pub meta: *mut RaftServerpbSnapshotMeta,
-    pub removed_records: KvprotoSlicePtrmetapbPeer,
-    pub merged_records: KvprotoSlicePtrMergedRecord,
+    pub removed_records: KvprotoSliceMetapbPeerPtr,
+    pub merged_records: KvprotoSliceRaftServerpbMergedRecordPtr,
 }
 
 pub type RaftServerpbraftsnapshotdata = RaftServerpbRaftSnapshotData;
@@ -4445,8 +8469,8 @@ pub struct RaftServerpbRegionLocalState {
     pub region: *mut MetapbRegion,
     pub merge_state: *mut RaftServerpbMergeState,
     pub tablet_index: u64,
-    pub removed_records: KvprotoSlicePtrmetapbPeer,
-    pub merged_records: KvprotoSlicePtrMergedRecord,
+    pub removed_records: KvprotoSliceMetapbPeerPtr,
+    pub merged_records: KvprotoSliceRaftServerpbMergedRecordPtr,
 }
 
 pub type RaftServerpbregionlocalstate = RaftServerpbRegionLocalState;
@@ -4480,7 +8504,7 @@ pub type RaftServerpbsnapshotchunk = RaftServerpbSnapshotChunk;
 
 #[repr(C)]
 pub struct RaftServerpbSnapshotMeta {
-    pub cf_files: KvprotoSlicePtrSnapshotCFFile,
+    pub cf_files: KvprotoSliceRaftServerpbSnapshotCFFilePtr,
     pub for_balance: bool,
     pub for_witness: bool,
     pub start: u64,
@@ -4545,7 +8569,7 @@ pub type RaftServerpbtabletsnapshothead = RaftServerpbTabletSnapshotHead;
 
 #[repr(C)]
 pub struct RaftServerpbTabletSnapshotPreview {
-    pub metas: KvprotoSlicePtrTabletSnapshotFileMeta,
+    pub metas: KvprotoSliceRaftServerpbTabletSnapshotFileMetaPtr,
     pub end: bool,
 }
 
@@ -4569,6 +8593,83 @@ pub struct RaftServerpbTabletSnapshotResponse {
 }
 
 pub type RaftServerpbtabletsnapshotresponse = RaftServerpbTabletSnapshotResponse;
+
+#[repr(C)]
+pub struct RecoverDataError {
+    pub msg: KvprotoStringView,
+}
+
+pub type RecoverDataerror = RecoverDataError;
+
+#[repr(C)]
+pub struct RecoverDataReadRegionMetaRequest {
+    pub store_id: u64,
+}
+
+pub type RecoverDatareadregionmetarequest = RecoverDataReadRegionMetaRequest;
+
+#[repr(C)]
+pub struct RecoverDataRecoverRegionRequest {
+    pub region_id: u64,
+    pub as_leader: bool,
+    pub tombstone: bool,
+}
+
+pub type RecoverDatarecoverregionrequest = RecoverDataRecoverRegionRequest;
+
+#[repr(C)]
+pub struct RecoverDataRecoverRegionResponse {
+    pub error: *mut RecoverDataError,
+    pub store_id: u64,
+}
+
+pub type RecoverDatarecoverregionresponse = RecoverDataRecoverRegionResponse;
+
+#[repr(C)]
+pub struct RecoverDataRegionMeta {
+    pub region_id: u64,
+    pub peer_id: u64,
+    pub last_log_term: u64,
+    pub last_index: u64,
+    pub commit_index: u64,
+    pub version: u64,
+    pub tombstone: bool,
+    pub start_key: KvprotoBytesView,
+    pub end_key: KvprotoBytesView,
+}
+
+pub type RecoverDataregionmeta = RecoverDataRegionMeta;
+
+#[repr(C)]
+pub struct RecoverDataResolveKvDataRequest {
+    pub resolved_ts: u64,
+}
+
+pub type RecoverDataresolvekvdatarequest = RecoverDataResolveKvDataRequest;
+
+#[repr(C)]
+pub struct RecoverDataResolveKvDataResponse {
+    pub error: *mut RecoverDataError,
+    pub store_id: u64,
+    pub resolved_key_count: u64,
+    pub current_commit_ts: u64,
+}
+
+pub type RecoverDataresolvekvdataresponse = RecoverDataResolveKvDataResponse;
+
+#[repr(C)]
+pub struct RecoverDataWaitApplyRequest {
+    pub store_id: u64,
+}
+
+pub type RecoverDatawaitapplyrequest = RecoverDataWaitApplyRequest;
+
+#[repr(C)]
+pub struct RecoverDataWaitApplyResponse {
+    pub error: *mut RecoverDataError,
+}
+
+pub type RecoverDatawaitapplyresponse = RecoverDataWaitApplyResponse;
 
 #[repr(C)]
 pub struct ReplicationModepbDRAutoSync {
@@ -4672,7 +8773,7 @@ pub type ResourceManagergetresourcegroupresponse = ResourceManagerGetResourceGro
 
 #[repr(C)]
 pub struct ResourceManagerGrantedRUTokenBucket {
-    pub r#type: i32,
+    pub type_field: i32,
     pub granted_tokens: *mut ResourceManagerTokenBucket,
     pub trickle_time_ms: i64,
 }
@@ -4681,7 +8782,7 @@ pub type ResourceManagergrantedrutokenbucket = ResourceManagerGrantedRUTokenBuck
 
 #[repr(C)]
 pub struct ResourceManagerGrantedRawResourceTokenBucket {
-    pub r#type: i32,
+    pub type_field: i32,
     pub granted_tokens: *mut ResourceManagerTokenBucket,
     pub trickle_time_ms: i64,
 }
@@ -4722,7 +8823,7 @@ pub type ResourceManagerlistresourcegroupsrequest = ResourceManagerListResourceG
 #[repr(C)]
 pub struct ResourceManagerListResourceGroupsResponse {
     pub error: *mut ResourceManagerError,
-    pub groups: KvprotoSlicePtrResourceGroup,
+    pub groups: KvprotoSliceResourceManagerResourceGroupPtr,
 }
 
 pub type ResourceManagerlistresourcegroupsresponse = ResourceManagerListResourceGroupsResponse;
@@ -4753,7 +8854,7 @@ pub type ResourceManagerputresourcegroupresponse = ResourceManagerPutResourceGro
 
 #[repr(C)]
 pub struct ResourceManagerRawResourceItem {
-    pub r#type: i32,
+    pub type_field: i32,
     pub value: f64,
 }
 
@@ -4761,7 +8862,7 @@ pub type ResourceManagerrawresourceitem = ResourceManagerRawResourceItem;
 
 #[repr(C)]
 pub struct ResourceManagerRequestUnitItem {
-    pub r#type: i32,
+    pub type_field: i32,
     pub value: f64,
 }
 
@@ -4804,7 +8905,7 @@ pub type ResourceManagerrunawaysettings = ResourceManagerRunawaySettings;
 #[repr(C)]
 pub struct ResourceManagerRunawayWatch {
     pub lasting_duration_ms: i64,
-    pub r#type: i32,
+    pub type_field: i32,
 }
 
 pub type ResourceManagerrunawaywatch = ResourceManagerRunawayWatch;
@@ -4834,14 +8935,14 @@ pub type ResourceManagertokenbucketrequest = ResourceManagerTokenBucketRequest;
 
 #[repr(C)]
 pub struct ResourceManagerTokenBucketRequestRequestRU {
-    pub request_r_u: KvprotoSlicePtrRequestUnitItem,
+    pub request_r_u: KvprotoSliceResourceManagerRequestUnitItemPtr,
 }
 
 pub type ResourceManagertokenbucketrequestrequestru = ResourceManagerTokenBucketRequestRequestRU;
 
 #[repr(C)]
 pub struct ResourceManagerTokenBucketRequestRequestRawResource {
-    pub request_raw_resource: KvprotoSlicePtrRawResourceItem,
+    pub request_raw_resource: KvprotoSliceResourceManagerRawResourceItemPtr,
 }
 
 pub type ResourceManagertokenbucketrequestrequestrawresource = ResourceManagerTokenBucketRequestRequestRawResource;
@@ -4849,8 +8950,8 @@ pub type ResourceManagertokenbucketrequestrequestrawresource = ResourceManagerTo
 #[repr(C)]
 pub struct ResourceManagerTokenBucketResponse {
     pub resource_group_name: KvprotoStringView,
-    pub granted_r_u_tokens: KvprotoSlicePtrGrantedRUTokenBucket,
-    pub granted_resource_tokens: KvprotoSlicePtrGrantedRawResourceTokenBucket,
+    pub granted_r_u_tokens: KvprotoSliceResourceManagerGrantedRUTokenBucketPtr,
+    pub granted_resource_tokens: KvprotoSliceResourceManagerGrantedRawResourceTokenBucketPtr,
     pub keyspace_id: *mut ResourceManagerKeyspaceIDValue,
 }
 
@@ -4858,7 +8959,7 @@ pub type ResourceManagertokenbucketresponse = ResourceManagerTokenBucketResponse
 
 #[repr(C)]
 pub struct ResourceManagerTokenBucketsRequest {
-    pub requests: KvprotoSlicePtrTokenBucketRequest,
+    pub requests: KvprotoSliceResourceManagerTokenBucketRequestPtr,
     pub target_request_period_ms: u64,
     pub client_unique_id: u64,
 }
@@ -4868,7 +8969,7 @@ pub type ResourceManagertokenbucketsrequest = ResourceManagerTokenBucketsRequest
 #[repr(C)]
 pub struct ResourceManagerTokenBucketsResponse {
     pub error: *mut ResourceManagerError,
-    pub responses: KvprotoSlicePtrTokenBucketResponse,
+    pub responses: KvprotoSliceResourceManagerTokenBucketResponsePtr,
 }
 
 pub type ResourceManagertokenbucketsresponse = ResourceManagerTokenBucketsResponse;
@@ -4881,6 +8982,356 @@ pub struct ResourceManagerTokenLimitSettings {
 }
 
 pub type ResourceManagertokenlimitsettings = ResourceManagerTokenLimitSettings;
+
+#[repr(C)]
+pub struct ResourceUsageAgentEmptyResponse {
+}
+
+pub type ResourceUsageagentemptyresponse = ResourceUsageAgentEmptyResponse;
+
+#[repr(C)]
+pub struct ResourceUsageAgentGroupTagRecord {
+    pub resource_group_tag: KvprotoBytesView,
+    pub items: KvprotoSliceResourceUsageAgentGroupTagRecordItemPtr,
+}
+
+pub type ResourceUsageagentgrouptagrecord = ResourceUsageAgentGroupTagRecord;
+
+#[repr(C)]
+pub struct ResourceUsageAgentGroupTagRecordItem {
+    pub timestamp_sec: u64,
+    pub cpu_time_ms: u32,
+    pub read_keys: u32,
+    pub write_keys: u32,
+    pub network_in_bytes: u64,
+    pub network_out_bytes: u64,
+    pub logical_read_bytes: u64,
+    pub logical_write_bytes: u64,
+}
+
+pub type ResourceUsageagentgrouptagrecorditem = ResourceUsageAgentGroupTagRecordItem;
+
+#[repr(C)]
+pub struct ResourceUsageAgentRegionRecord {
+    pub region_id: u64,
+    pub items: KvprotoSliceResourceUsageAgentGroupTagRecordItemPtr,
+}
+
+pub type ResourceUsageagentregionrecord = ResourceUsageAgentRegionRecord;
+
+#[repr(C)]
+pub struct ResourceUsageAgentResourceMeteringRequest {
+}
+
+pub type ResourceUsageagentresourcemeteringrequest = ResourceUsageAgentResourceMeteringRequest;
+
+#[repr(C)]
+pub struct ResourceUsageAgentResourceUsageRecord {
+    // oneof discriminator storing the active field number
+    pub record_oneof_case: i32,
+    pub record: *mut ResourceUsageAgentGroupTagRecord,
+    pub region_record: *mut ResourceUsageAgentRegionRecord,
+}
+
+pub type ResourceUsageagentresourceusagerecord = ResourceUsageAgentResourceUsageRecord;
+
+#[repr(C)]
+pub struct SchedulingpbAskBatchSplitRequest {
+    pub header: *mut SchedulingpbRequestHeader,
+    pub region: *mut MetapbRegion,
+    pub split_count: u32,
+}
+
+pub type SchedulingpbAskbatchsplitrequest = SchedulingpbAskBatchSplitRequest;
+
+#[repr(C)]
+pub struct SchedulingpbAskBatchSplitResponse {
+    pub header: *mut SchedulingpbResponseHeader,
+    pub ids: KvprotoSlicePdpbSplitIDPtr,
+}
+
+pub type SchedulingpbAskbatchsplitresponse = SchedulingpbAskBatchSplitResponse;
+
+#[repr(C)]
+pub struct SchedulingpbError {
+    pub type_field: i32,
+    pub message: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct SchedulingpbGetOperatorRequest {
+    pub header: *mut SchedulingpbRequestHeader,
+    pub region_id: u64,
+}
+
+pub type SchedulingpbGetoperatorrequest = SchedulingpbGetOperatorRequest;
+
+#[repr(C)]
+pub struct SchedulingpbGetOperatorResponse {
+    pub header: *mut SchedulingpbResponseHeader,
+    pub region_id: u64,
+    pub desc: KvprotoBytesView,
+    pub status: i32,
+    pub kind: KvprotoBytesView,
+}
+
+pub type SchedulingpbGetoperatorresponse = SchedulingpbGetOperatorResponse;
+
+#[repr(C)]
+pub struct SchedulingpbParticipant {
+    pub name: KvprotoStringView,
+    pub id: u64,
+    pub listen_urls: KvprotoSliceKvprotoStringView,
+}
+
+#[repr(C)]
+pub struct SchedulingpbRegionBucketsRequest {
+    pub header: *mut SchedulingpbRequestHeader,
+    pub region_epoch: *mut MetapbRegionEpoch,
+    pub buckets: *mut MetapbBuckets,
+}
+
+pub type SchedulingpbRegionbucketsrequest = SchedulingpbRegionBucketsRequest;
+
+#[repr(C)]
+pub struct SchedulingpbRegionBucketsResponse {
+    pub header: *mut SchedulingpbResponseHeader,
+}
+
+pub type SchedulingpbRegionbucketsresponse = SchedulingpbRegionBucketsResponse;
+
+#[repr(C)]
+pub struct SchedulingpbRegionHeartbeatRequest {
+    pub header: *mut SchedulingpbRequestHeader,
+    pub region: *mut MetapbRegion,
+    pub leader: *mut MetapbPeer,
+    pub term: u64,
+    pub down_peers: KvprotoSlicePdpbPeerStatsPtr,
+    pub pending_peers: KvprotoSliceMetapbPeerPtr,
+    pub bytes_written: u64,
+    pub bytes_read: u64,
+    pub keys_written: u64,
+    pub keys_read: u64,
+    pub approximate_size: u64,
+    pub approximate_keys: u64,
+    pub query_stats: *mut PdpbQueryStats,
+    pub interval: *mut PdpbTimeInterval,
+}
+
+pub type SchedulingpbRegionheartbeatrequest = SchedulingpbRegionHeartbeatRequest;
+
+#[repr(C)]
+pub struct SchedulingpbRegionHeartbeatResponse {
+    pub header: *mut SchedulingpbResponseHeader,
+    pub region_id: u64,
+    pub region_epoch: *mut MetapbRegionEpoch,
+    pub target_peer: *mut MetapbPeer,
+    pub change_peer: *mut PdpbChangePeer,
+    pub transfer_leader: *mut PdpbTransferLeader,
+    pub merge: *mut PdpbMerge,
+    pub split_region: *mut PdpbSplitRegion,
+    pub change_peer_v2: *mut PdpbChangePeerV2,
+    pub switch_witnesses: *mut PdpbBatchSwitchWitness,
+}
+
+pub type SchedulingpbRegionheartbeatresponse = SchedulingpbRegionHeartbeatResponse;
+
+#[repr(C)]
+pub struct SchedulingpbRequestHeader {
+    pub cluster_id: u64,
+    pub sender_id: u64,
+}
+
+pub type SchedulingpbRequestheader = SchedulingpbRequestHeader;
+
+#[repr(C)]
+pub struct SchedulingpbResponseHeader {
+    pub cluster_id: u64,
+    pub error: *mut SchedulingpbError,
+}
+
+pub type SchedulingpbResponseheader = SchedulingpbResponseHeader;
+
+#[repr(C)]
+pub struct SchedulingpbScatterRegionsRequest {
+    pub header: *mut SchedulingpbRequestHeader,
+    pub group: KvprotoStringView,
+    pub regions_id: KvprotoSliceUint64T,
+    pub retry_limit: u64,
+    pub skip_store_limit: bool,
+}
+
+pub type SchedulingpbScatterregionsrequest = SchedulingpbScatterRegionsRequest;
+
+#[repr(C)]
+pub struct SchedulingpbScatterRegionsResponse {
+    pub header: *mut SchedulingpbResponseHeader,
+    pub finished_percentage: u64,
+    pub failed_regions_id: KvprotoSliceUint64T,
+}
+
+pub type SchedulingpbScatterregionsresponse = SchedulingpbScatterRegionsResponse;
+
+#[repr(C)]
+pub struct SchedulingpbSplitRegionsRequest {
+    pub header: *mut SchedulingpbRequestHeader,
+    pub split_keys: KvprotoSliceKvprotoBytesView,
+    pub retry_limit: u64,
+}
+
+pub type SchedulingpbSplitregionsrequest = SchedulingpbSplitRegionsRequest;
+
+#[repr(C)]
+pub struct SchedulingpbSplitRegionsResponse {
+    pub header: *mut SchedulingpbResponseHeader,
+    pub finished_percentage: u64,
+    pub regions_id: KvprotoSliceUint64T,
+}
+
+pub type SchedulingpbSplitregionsresponse = SchedulingpbSplitRegionsResponse;
+
+#[repr(C)]
+pub struct SchedulingpbStoreHeartbeatRequest {
+    pub header: *mut SchedulingpbRequestHeader,
+    pub stats: *mut PdpbStoreStats,
+}
+
+pub type SchedulingpbStoreheartbeatrequest = SchedulingpbStoreHeartbeatRequest;
+
+#[repr(C)]
+pub struct SchedulingpbStoreHeartbeatResponse {
+    pub header: *mut SchedulingpbResponseHeader,
+    pub cluster_version: KvprotoStringView,
+}
+
+pub type SchedulingpbStoreheartbeatresponse = SchedulingpbStoreHeartbeatResponse;
+
+#[repr(C)]
+pub struct TikvpbBatchCommandsEmptyRequest {
+    pub test_id: u64,
+    pub delay_time: u64,
+}
+
+pub type TikvpbBatchcommandsemptyrequest = TikvpbBatchCommandsEmptyRequest;
+
+#[repr(C)]
+pub struct TikvpbBatchCommandsEmptyResponse {
+    pub test_id: u64,
+}
+
+pub type TikvpbBatchcommandsemptyresponse = TikvpbBatchCommandsEmptyResponse;
+
+#[repr(C)]
+pub struct TikvpbBatchCommandsRequest {
+    pub requests: KvprotoSliceTikvpbBatchCommandsRequestRequestPtr,
+    pub request_ids: KvprotoSliceUint64T,
+}
+
+pub type TikvpbBatchcommandsrequest = TikvpbBatchCommandsRequest;
+
+#[repr(C)]
+pub struct TikvpbBatchCommandsRequestRequest {
+    // oneof discriminator storing the active field number
+    pub cmd_case: i32,
+    pub Get: *mut KvrpcpbGetRequest,
+    pub Scan: *mut KvrpcpbScanRequest,
+    pub Prewrite: *mut KvrpcpbPrewriteRequest,
+    pub Commit: *mut KvrpcpbCommitRequest,
+    pub Import: *mut KvrpcpbImportRequest,
+    pub Cleanup: *mut KvrpcpbCleanupRequest,
+    pub BatchGet: *mut KvrpcpbBatchGetRequest,
+    pub BatchRollback: *mut KvrpcpbBatchRollbackRequest,
+    pub ScanLock: *mut KvrpcpbScanLockRequest,
+    pub ResolveLock: *mut KvrpcpbResolveLockRequest,
+    pub GC: *mut KvrpcpbGCRequest,
+    pub DeleteRange: *mut KvrpcpbDeleteRangeRequest,
+    pub RawGet: *mut KvrpcpbRawGetRequest,
+    pub RawBatchGet: *mut KvrpcpbRawBatchGetRequest,
+    pub RawPut: *mut KvrpcpbRawPutRequest,
+    pub RawBatchPut: *mut KvrpcpbRawBatchPutRequest,
+    pub RawDelete: *mut KvrpcpbRawDeleteRequest,
+    pub RawBatchDelete: *mut KvrpcpbRawBatchDeleteRequest,
+    pub RawScan: *mut KvrpcpbRawScanRequest,
+    pub RawDeleteRange: *mut KvrpcpbRawDeleteRangeRequest,
+    pub RawBatchScan: *mut KvrpcpbRawBatchScanRequest,
+    pub Coprocessor: *mut CoprocessorRequest,
+    pub PessimisticLock: *mut KvrpcpbPessimisticLockRequest,
+    pub PessimisticRollback: *mut KvrpcpbPessimisticRollbackRequest,
+    pub CheckTxnStatus: *mut KvrpcpbCheckTxnStatusRequest,
+    pub TxnHeartBeat: *mut KvrpcpbTxnHeartBeatRequest,
+    pub CheckSecondaryLocks: *mut KvrpcpbCheckSecondaryLocksRequest,
+    pub RawCoprocessor: *mut KvrpcpbRawCoprocessorRequest,
+    pub FlashbackToVersion: *mut KvrpcpbFlashbackToVersionRequest,
+    pub PrepareFlashbackToVersion: *mut KvrpcpbPrepareFlashbackToVersionRequest,
+    pub Flush: *mut KvrpcpbFlushRequest,
+    pub BufferBatchGet: *mut KvrpcpbBufferBatchGetRequest,
+    pub GetHealthFeedback: *mut KvrpcpbGetHealthFeedbackRequest,
+    pub BroadcastTxnStatus: *mut KvrpcpbBroadcastTxnStatusRequest,
+    pub Empty: *mut TikvpbBatchCommandsEmptyRequest,
+}
+
+pub type TikvpbBatchcommandsrequestrequest = TikvpbBatchCommandsRequestRequest;
+
+#[repr(C)]
+pub struct TikvpbBatchCommandsResponse {
+    pub responses: KvprotoSliceTikvpbBatchCommandsResponseResponsePtr,
+    pub request_ids: KvprotoSliceUint64T,
+    pub transport_layer_load: u64,
+    pub health_feedback: *mut KvrpcpbHealthFeedback,
+}
+
+pub type TikvpbBatchcommandsresponse = TikvpbBatchCommandsResponse;
+
+#[repr(C)]
+pub struct TikvpbBatchCommandsResponseResponse {
+    // oneof discriminator storing the active field number
+    pub cmd_case: i32,
+    pub Get: *mut KvrpcpbGetResponse,
+    pub Scan: *mut KvrpcpbScanResponse,
+    pub Prewrite: *mut KvrpcpbPrewriteResponse,
+    pub Commit: *mut KvrpcpbCommitResponse,
+    pub Import: *mut KvrpcpbImportResponse,
+    pub Cleanup: *mut KvrpcpbCleanupResponse,
+    pub BatchGet: *mut KvrpcpbBatchGetResponse,
+    pub BatchRollback: *mut KvrpcpbBatchRollbackResponse,
+    pub ScanLock: *mut KvrpcpbScanLockResponse,
+    pub ResolveLock: *mut KvrpcpbResolveLockResponse,
+    pub GC: *mut KvrpcpbGCResponse,
+    pub DeleteRange: *mut KvrpcpbDeleteRangeResponse,
+    pub RawGet: *mut KvrpcpbRawGetResponse,
+    pub RawBatchGet: *mut KvrpcpbRawBatchGetResponse,
+    pub RawPut: *mut KvrpcpbRawPutResponse,
+    pub RawBatchPut: *mut KvrpcpbRawBatchPutResponse,
+    pub RawDelete: *mut KvrpcpbRawDeleteResponse,
+    pub RawBatchDelete: *mut KvrpcpbRawBatchDeleteResponse,
+    pub RawScan: *mut KvrpcpbRawScanResponse,
+    pub RawDeleteRange: *mut KvrpcpbRawDeleteRangeResponse,
+    pub RawBatchScan: *mut KvrpcpbRawBatchScanResponse,
+    pub Coprocessor: *mut CoprocessorResponse,
+    pub PessimisticLock: *mut KvrpcpbPessimisticLockResponse,
+    pub PessimisticRollback: *mut KvrpcpbPessimisticRollbackResponse,
+    pub CheckTxnStatus: *mut KvrpcpbCheckTxnStatusResponse,
+    pub TxnHeartBeat: *mut KvrpcpbTxnHeartBeatResponse,
+    pub CheckSecondaryLocks: *mut KvrpcpbCheckSecondaryLocksResponse,
+    pub RawCoprocessor: *mut KvrpcpbRawCoprocessorResponse,
+    pub FlashbackToVersion: *mut KvrpcpbFlashbackToVersionResponse,
+    pub PrepareFlashbackToVersion: *mut KvrpcpbPrepareFlashbackToVersionResponse,
+    pub Flush: *mut KvrpcpbFlushResponse,
+    pub BufferBatchGet: *mut KvrpcpbBufferBatchGetResponse,
+    pub GetHealthFeedback: *mut KvrpcpbGetHealthFeedbackResponse,
+    pub BroadcastTxnStatus: *mut KvrpcpbBroadcastTxnStatusResponse,
+    pub Empty: *mut TikvpbBatchCommandsEmptyResponse,
+}
+
+pub type TikvpbBatchcommandsresponseresponse = TikvpbBatchCommandsResponseResponse;
+
+#[repr(C)]
+pub struct TikvpbBatchRaftMessage {
+    pub msgs: KvprotoSliceRaftServerpbRaftMessagePtr,
+    pub last_observed_time: u64,
+}
+
+pub type TikvpbBatchraftmessage = TikvpbBatchRaftMessage;
 
 #[repr(C)]
 pub struct TracepbNotifyCollect {
@@ -4905,8 +9356,8 @@ pub type TracepbRemoteparentspan = TracepbRemoteParentSpan;
 
 #[repr(C)]
 pub struct TracepbReport {
-    pub remote_parent_spans: KvprotoSlicePtrRemoteParentSpan,
-    pub spans: KvprotoSlicePtrSpan,
+    pub remote_parent_spans: KvprotoSliceTracepbRemoteParentSpanPtr,
+    pub spans: KvprotoSliceTracepbSpanPtr,
 }
 
 #[repr(C)]
@@ -4916,12 +9367,12 @@ pub struct TracepbSpan {
     pub begin_unix_ns: u64,
     pub duration_ns: u64,
     pub event: KvprotoStringView,
-    pub properties: KvprotoSlicePtrProperty,
+    pub properties: KvprotoSliceTracepbPropertyPtr,
 }
 
 #[repr(C)]
 pub struct TracepbTraceContext {
-    pub remote_parent_spans: KvprotoSlicePtrRemoteParentSpan,
+    pub remote_parent_spans: KvprotoSliceTracepbRemoteParentSpanPtr,
     pub duration_threshold_ms: u32,
 }
 
@@ -4942,6 +9393,124 @@ pub struct TracepbTraceRecordRequest {
 }
 
 pub type TracepbTracerecordrequest = TracepbTraceRecordRequest;
+
+#[repr(C)]
+pub struct TsopbError {
+    pub type_field: i32,
+    pub message: KvprotoStringView,
+}
+
+#[repr(C)]
+pub struct TsopbFindGroupByKeyspaceIDRequest {
+    pub header: *mut TsopbRequestHeader,
+    pub keyspace_id: u32,
+}
+
+pub type TsopbFindgroupbykeyspaceidrequest = TsopbFindGroupByKeyspaceIDRequest;
+
+#[repr(C)]
+pub struct TsopbFindGroupByKeyspaceIDResponse {
+    pub header: *mut TsopbResponseHeader,
+    pub keyspace_group: *mut TsopbKeyspaceGroup,
+}
+
+pub type TsopbFindgroupbykeyspaceidresponse = TsopbFindGroupByKeyspaceIDResponse;
+
+#[repr(C)]
+pub struct TsopbGetMinTSRequest {
+    pub header: *mut TsopbRequestHeader,
+    pub dc_location: KvprotoStringView,
+}
+
+pub type TsopbGetmintsrequest = TsopbGetMinTSRequest;
+
+#[repr(C)]
+pub struct TsopbGetMinTSResponse {
+    pub header: *mut TsopbResponseHeader,
+    pub timestamp: *mut PdpbTimestamp,
+    pub keyspace_groups_serving: u32,
+    pub keyspace_groups_total: u32,
+}
+
+pub type TsopbGetmintsresponse = TsopbGetMinTSResponse;
+
+#[repr(C)]
+pub struct TsopbKeyspaceGroup {
+    pub id: u32,
+    pub user_kind: KvprotoStringView,
+    pub split_state: *mut TsopbSplitState,
+    pub members: KvprotoSliceTsopbKeyspaceGroupMemberPtr,
+}
+
+pub type TsopbKeyspacegroup = TsopbKeyspaceGroup;
+
+#[repr(C)]
+pub struct TsopbKeyspaceGroupMember {
+    pub address: KvprotoStringView,
+    pub is_primary: bool,
+}
+
+pub type TsopbKeyspacegroupmember = TsopbKeyspaceGroupMember;
+
+#[repr(C)]
+pub struct TsopbParticipant {
+    pub name: KvprotoStringView,
+    pub id: u64,
+    pub listen_urls: KvprotoSliceKvprotoStringView,
+}
+
+#[repr(C)]
+pub struct TsopbRequestHeader {
+    pub cluster_id: u64,
+    pub sender_id: u64,
+    pub keyspace_id: u32,
+    pub keyspace_group_id: u32,
+}
+
+pub type TsopbRequestheader = TsopbRequestHeader;
+
+#[repr(C)]
+pub struct TsopbResponseHeader {
+    pub cluster_id: u64,
+    pub error: *mut TsopbError,
+    pub keyspace_id: u32,
+    pub keyspace_group_id: u32,
+}
+
+pub type TsopbResponseheader = TsopbResponseHeader;
+
+#[repr(C)]
+pub struct TsopbSplitState {
+    pub split_source: u32,
+}
+
+pub type TsopbSplitstate = TsopbSplitState;
+
+#[repr(C)]
+pub struct TsopbTsoRequest {
+    pub header: *mut TsopbRequestHeader,
+    pub count: u32,
+    pub dc_location: KvprotoStringView,
+}
+
+pub type TsopbTsorequest = TsopbTsoRequest;
+
+#[repr(C)]
+pub struct TsopbTsoResponse {
+    pub header: *mut TsopbResponseHeader,
+    pub count: u32,
+    pub timestamp: *mut PdpbTimestamp,
+}
+
+pub type TsopbTsoresponse = TsopbTsoResponse;
+
+#[repr(C)]
+pub struct BackupCloudDynamicAttrsEntry {
+    pub key: KvprotoStringView,
+    pub value: KvprotoStringView,
+}
+
+pub type BackupClouddynamicattrsentry = BackupCloudDynamicAttrsEntry;
 
 #[repr(C)]
 pub struct EncryptionpbEncryptedContentMetadataEntry {
@@ -4966,6 +9535,22 @@ pub struct EncryptionpbKeyDictionaryKeysEntry {
 }
 
 pub type EncryptionpbKeydictionarykeysentry = EncryptionpbKeyDictionaryKeysEntry;
+
+#[repr(C)]
+pub struct ImportSstpbDownloadRequestSstsEntry {
+    pub key: KvprotoStringView,
+    pub value: *mut ImportSstpbSSTMeta,
+}
+
+pub type ImportSstpbdownloadrequestsstsentry = ImportSstpbDownloadRequestSstsEntry;
+
+#[repr(C)]
+pub struct KeyspacepbKeyspaceMetaConfigEntry {
+    pub key: KvprotoStringView,
+    pub value: KvprotoStringView,
+}
+
+pub type KeyspacepbKeyspacemetaconfigentry = KeyspacepbKeyspaceMetaConfigEntry;
 
 #[repr(C)]
 pub struct PdpbGetMembersResponseTsoAllocatorLeadersEntry {

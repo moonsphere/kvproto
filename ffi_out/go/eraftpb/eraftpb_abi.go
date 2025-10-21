@@ -10,8 +10,8 @@ import "C"
 
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrConfChangeSingle = C.kvproto_slice_ptrConfChangeSingle
-type SlicePtrEntry = C.kvproto_slice_ptrEntry
+type SliceEraftpbConfChangeSinglePtr = C.kvproto_slice_eraftpb_ConfChangeSingle_ptr
+type SliceEraftpbEntryPtr = C.kvproto_slice_eraftpb_Entry_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type ConfChange = C.eraftpb_ConfChange

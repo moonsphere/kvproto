@@ -8,18 +8,16 @@ package tikvpb
 */
 import "C"
 
-type SlicePtrBatchCommandsRequestRequest = C.kvproto_slice_ptrBatchCommandsRequestRequest
-type SlicePtrBatchCommandsResponseResponse = C.kvproto_slice_ptrBatchCommandsResponseResponse
-type SlicePtrraftServerpbRaftMessage = C.kvproto_slice_ptrraft_serverpb_RaftMessage
+type SliceRaftServerpbRaftMessagePtr = C.kvproto_slice_raft_serverpb_RaftMessage_ptr
+type SliceTikvpbBatchCommandsRequestRequestPtr = C.kvproto_slice_tikvpb_BatchCommandsRequest_Request_ptr
+type SliceTikvpbBatchCommandsResponseResponsePtr = C.kvproto_slice_tikvpb_BatchCommandsResponse_Response_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type BatchCommandsEmptyRequest = C.tikvpb_BatchCommandsEmptyRequest
 type BatchCommandsEmptyResponse = C.tikvpb_BatchCommandsEmptyResponse
 type BatchCommandsRequest = C.tikvpb_BatchCommandsRequest
-type BatchCommandsRequestRequest = C.tikvpb_BatchCommandsRequest_Request
 type BatchCommandsRequest_Request = C.tikvpb_BatchCommandsRequest_Request
 type BatchCommandsResponse = C.tikvpb_BatchCommandsResponse
-type BatchCommandsResponseResponse = C.tikvpb_BatchCommandsResponse_Response
 type BatchCommandsResponse_Response = C.tikvpb_BatchCommandsResponse_Response
 type BatchRaftMessage = C.tikvpb_BatchRaftMessage
 

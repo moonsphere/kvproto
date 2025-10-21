@@ -10,9 +10,9 @@ import "C"
 
 type StringView = C.kvproto_string_view
 
-type SlicePtrProperty = C.kvproto_slice_ptrProperty
-type SlicePtrRemoteParentSpan = C.kvproto_slice_ptrRemoteParentSpan
-type SlicePtrSpan = C.kvproto_slice_ptrSpan
+type SliceTracepbPropertyPtr = C.kvproto_slice_tracepb_Property_ptr
+type SliceTracepbRemoteParentSpanPtr = C.kvproto_slice_tracepb_RemoteParentSpan_ptr
+type SliceTracepbSpanPtr = C.kvproto_slice_tracepb_Span_ptr
 
 type NotifyCollect = C.tracepb_NotifyCollect
 type Property = C.tracepb_Property

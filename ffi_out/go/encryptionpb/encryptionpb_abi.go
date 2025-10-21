@@ -12,25 +12,22 @@ type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
 type SliceEncryptionpbEncryptedContentMetadataEntryPtr = C.kvproto_slice_encryptionpb_EncryptedContent_MetadataEntry_ptr
+type SliceEncryptionpbEncryptedContentPtr = C.kvproto_slice_encryptionpb_EncryptedContent_ptr
 type SliceEncryptionpbFileDictionaryFilesEntryPtr = C.kvproto_slice_encryptionpb_FileDictionary_FilesEntry_ptr
 type SliceEncryptionpbKeyDictionaryKeysEntryPtr = C.kvproto_slice_encryptionpb_KeyDictionary_KeysEntry_ptr
-type SlicePtrEncryptedContent = C.kvproto_slice_ptrEncryptedContent
 
 type AwsKms = C.encryptionpb_AwsKms
 type AzureKms = C.encryptionpb_AzureKms
 type DataKey = C.encryptionpb_DataKey
 type EncryptedContent = C.encryptionpb_EncryptedContent
-type EncryptedContentMetadataEntry = C.encryptionpb_EncryptedContent_MetadataEntry
 type EncryptedContent_MetadataEntry = C.encryptionpb_EncryptedContent_MetadataEntry
 type EncryptionMeta = C.encryptionpb_EncryptionMeta
 type FileDictionary = C.encryptionpb_FileDictionary
-type FileDictionaryFilesEntry = C.encryptionpb_FileDictionary_FilesEntry
 type FileDictionary_FilesEntry = C.encryptionpb_FileDictionary_FilesEntry
 type FileEncryptionInfo = C.encryptionpb_FileEncryptionInfo
 type FileInfo = C.encryptionpb_FileInfo
 type GcpKms = C.encryptionpb_GcpKms
 type KeyDictionary = C.encryptionpb_KeyDictionary
-type KeyDictionaryKeysEntry = C.encryptionpb_KeyDictionary_KeysEntry
 type KeyDictionary_KeysEntry = C.encryptionpb_KeyDictionary_KeysEntry
 type MasterKey = C.encryptionpb_MasterKey
 type MasterKeyBased = C.encryptionpb_MasterKeyBased

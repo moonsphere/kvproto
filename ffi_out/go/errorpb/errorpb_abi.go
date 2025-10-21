@@ -12,7 +12,7 @@ type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
 type SliceKvprotoBytesView = C.kvproto_slice_kvproto_bytes_view
-type SlicePtrmetapbRegion = C.kvproto_slice_ptrmetapb_Region
+type SliceMetapbRegionPtr = C.kvproto_slice_metapb_Region_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type BucketVersionNotMatch = C.errorpb_BucketVersionNotMatch

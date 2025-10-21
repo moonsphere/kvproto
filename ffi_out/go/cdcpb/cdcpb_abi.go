@@ -11,19 +11,16 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrEvent = C.kvproto_slice_ptrEvent
-type SlicePtrEventRow = C.kvproto_slice_ptrEventRow
-type SlicePtrTxnInfo = C.kvproto_slice_ptrTxnInfo
-type SlicePtrTxnStatus = C.kvproto_slice_ptrTxnStatus
+type SliceCdcpbEventRowPtr = C.kvproto_slice_cdcpb_Event_Row_ptr
+type SliceCdcpbEventPtr = C.kvproto_slice_cdcpb_Event_ptr
+type SliceCdcpbTxnInfoPtr = C.kvproto_slice_cdcpb_TxnInfo_ptr
+type SliceCdcpbTxnStatusPtr = C.kvproto_slice_cdcpb_TxnStatus_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type ChangeDataEvent = C.cdcpb_ChangeDataEvent
 type ChangeDataRequest = C.cdcpb_ChangeDataRequest
-type ChangeDataRequestDeregister = C.cdcpb_ChangeDataRequest_Deregister
 type ChangeDataRequest_Deregister = C.cdcpb_ChangeDataRequest_Deregister
-type ChangeDataRequestNotifyTxnStatus = C.cdcpb_ChangeDataRequest_NotifyTxnStatus
 type ChangeDataRequest_NotifyTxnStatus = C.cdcpb_ChangeDataRequest_NotifyTxnStatus
-type ChangeDataRequestRegister = C.cdcpb_ChangeDataRequest_Register
 type ChangeDataRequest_Register = C.cdcpb_ChangeDataRequest_Register
 type ClusterIDMismatch = C.cdcpb_ClusterIDMismatch
 type Compatibility = C.cdcpb_Compatibility
@@ -31,13 +28,9 @@ type Congested = C.cdcpb_Congested
 type DuplicateRequest = C.cdcpb_DuplicateRequest
 type Error = C.cdcpb_Error
 type Event = C.cdcpb_Event
-type EventAdmin = C.cdcpb_Event_Admin
 type Event_Admin = C.cdcpb_Event_Admin
-type EventEntries = C.cdcpb_Event_Entries
 type Event_Entries = C.cdcpb_Event_Entries
-type EventLongTxn = C.cdcpb_Event_LongTxn
 type Event_LongTxn = C.cdcpb_Event_LongTxn
-type EventRow = C.cdcpb_Event_Row
 type Event_Row = C.cdcpb_Event_Row
 type Header = C.cdcpb_Header
 type ResolvedTs = C.cdcpb_ResolvedTs

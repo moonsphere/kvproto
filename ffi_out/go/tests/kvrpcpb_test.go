@@ -202,14 +202,14 @@ func TestGetRequestResponseRoundTrip(t *testing.T) {
 	arena := runtime.NewArena()
 	defer arena.Free()
 
-	reqRepr := kvrpcpbffi.NewReprGetRequest(arena, req)
-	roundReq := kvrpcpbffi.FromReprGetRequest(reqRepr)
+	reqRepr := kvrpcpbffi.NewReprGetRequestGenerated(arena, req)
+	roundReq := kvrpcpbffi.FromReprGetRequestGenerated(reqRepr)
 	if !reflect.DeepEqual(req, roundReq) {
 		t.Fatalf("request mismatch: expected %#v, got %#v", req, roundReq)
 	}
 
-	respRepr := kvrpcpbffi.NewReprGetResponse(arena, resp)
-	roundResp := kvrpcpbffi.FromReprGetResponse(respRepr)
+	respRepr := kvrpcpbffi.NewReprGetResponseGenerated(arena, resp)
+	roundResp := kvrpcpbffi.FromReprGetResponseGenerated(respRepr)
 	if !reflect.DeepEqual(resp, roundResp) {
 		t.Fatalf("response mismatch: expected %#v, got %#v", resp, roundResp)
 	}

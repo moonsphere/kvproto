@@ -10,7 +10,7 @@ import "C"
 
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrGroupTagRecordItem = C.kvproto_slice_ptrGroupTagRecordItem
+type SliceResourceUsageAgentGroupTagRecordItemPtr = C.kvproto_slice_resource_usage_agent_GroupTagRecordItem_ptr
 
 type EmptyResponse = C.resource_usage_agent_EmptyResponse
 type usage_agent_EmptyResponse = C.resource_usage_agent_EmptyResponse

@@ -11,15 +11,15 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrChangePeerRequest = C.kvproto_slice_ptrChangePeerRequest
-type SlicePtrRequest = C.kvproto_slice_ptrRequest
-type SlicePtrResponse = C.kvproto_slice_ptrResponse
-type SlicePtrSplitRequest = C.kvproto_slice_ptrSplitRequest
-type SlicePtrSwitchWitnessRequest = C.kvproto_slice_ptrSwitchWitnessRequest
-type SlicePtreraftpbEntry = C.kvproto_slice_ptreraftpb_Entry
-type SlicePtrkvrpcpbKeyRange = C.kvproto_slice_ptrkvrpcpb_KeyRange
-type SlicePtrmetapbPeer = C.kvproto_slice_ptrmetapb_Peer
-type SlicePtrmetapbRegion = C.kvproto_slice_ptrmetapb_Region
+type SliceEraftpbEntryPtr = C.kvproto_slice_eraftpb_Entry_ptr
+type SliceKvrpcpbKeyRangePtr = C.kvproto_slice_kvrpcpb_KeyRange_ptr
+type SliceMetapbPeerPtr = C.kvproto_slice_metapb_Peer_ptr
+type SliceMetapbRegionPtr = C.kvproto_slice_metapb_Region_ptr
+type SliceRaftCmdpbChangePeerRequestPtr = C.kvproto_slice_raft_cmdpb_ChangePeerRequest_ptr
+type SliceRaftCmdpbRequestPtr = C.kvproto_slice_raft_cmdpb_Request_ptr
+type SliceRaftCmdpbResponsePtr = C.kvproto_slice_raft_cmdpb_Response_ptr
+type SliceRaftCmdpbSplitRequestPtr = C.kvproto_slice_raft_cmdpb_SplitRequest_ptr
+type SliceRaftCmdpbSwitchWitnessRequestPtr = C.kvproto_slice_raft_cmdpb_SwitchWitnessRequest_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type AdminRequest = C.raft_cmdpb_AdminRequest

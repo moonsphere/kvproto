@@ -11,14 +11,14 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrKeyRange = C.kvproto_slice_ptrKeyRange
-type SlicePtrRegionInfo = C.kvproto_slice_ptrRegionInfo
-type SlicePtrShardInfo = C.kvproto_slice_ptrShardInfo
-type SlicePtrStoreBatchTask = C.kvproto_slice_ptrStoreBatchTask
-type SlicePtrStoreBatchTaskResponse = C.kvproto_slice_ptrStoreBatchTaskResponse
-type SlicePtrTableRegions = C.kvproto_slice_ptrTableRegions
-type SlicePtrTableShardInfos = C.kvproto_slice_ptrTableShardInfos
-type SlicePtrmetapbRegion = C.kvproto_slice_ptrmetapb_Region
+type SliceCoprocessorKeyRangePtr = C.kvproto_slice_coprocessor_KeyRange_ptr
+type SliceCoprocessorRegionInfoPtr = C.kvproto_slice_coprocessor_RegionInfo_ptr
+type SliceCoprocessorShardInfoPtr = C.kvproto_slice_coprocessor_ShardInfo_ptr
+type SliceCoprocessorStoreBatchTaskResponsePtr = C.kvproto_slice_coprocessor_StoreBatchTaskResponse_ptr
+type SliceCoprocessorStoreBatchTaskPtr = C.kvproto_slice_coprocessor_StoreBatchTask_ptr
+type SliceCoprocessorTableRegionsPtr = C.kvproto_slice_coprocessor_TableRegions_ptr
+type SliceCoprocessorTableShardInfosPtr = C.kvproto_slice_coprocessor_TableShardInfos_ptr
+type SliceMetapbRegionPtr = C.kvproto_slice_metapb_Region_ptr
 
 type BatchRequest = C.coprocessor_BatchRequest
 type BatchResponse = C.coprocessor_BatchResponse

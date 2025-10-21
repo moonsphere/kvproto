@@ -11,10 +11,10 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
+type SliceCoprocessorRegionInfoPtr = C.kvproto_slice_coprocessor_RegionInfo_ptr
+type SliceCoprocessorTableRegionsPtr = C.kvproto_slice_coprocessor_TableRegions_ptr
 type SliceKvprotoBytesView = C.kvproto_slice_kvproto_bytes_view
-type SlicePtrcoprocessorRegionInfo = C.kvproto_slice_ptrcoprocessor_RegionInfo
-type SlicePtrcoprocessorTableRegions = C.kvproto_slice_ptrcoprocessor_TableRegions
-type SlicePtrmetapbRegion = C.kvproto_slice_ptrmetapb_Region
+type SliceMetapbRegionPtr = C.kvproto_slice_metapb_Region_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type CancelTaskRequest = C.mpp_CancelTaskRequest

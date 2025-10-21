@@ -10,9 +10,13 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/gogo/protobuf/gogoproto"
+	gogoProto "github.com/gogo/protobuf/proto"
+	gogodescriptor "github.com/gogo/protobuf/protoc-gen-gogo/descriptor"
 	"google.golang.org/protobuf/proto"
 	descriptorpb "google.golang.org/protobuf/types/descriptorpb"
 	pluginpb "google.golang.org/protobuf/types/pluginpb"
+	"unicode"
 )
 
 func main() {
@@ -110,14 +114,14 @@ func writeResponse(resp *pluginpb.CodeGeneratorResponse) {
 
 type descriptorSchema struct {
 	messages map[string]*protoMessage
-	enums    map[string]struct{}
+	enums    map[string]*protoFile
 	files    map[string]*protoFile
 }
 
 func collectFromDescriptors(req *pluginpb.CodeGeneratorRequest) (*descriptorSchema, error) {
 	files := make(map[string]*protoFile)
 	messageIndex := make(map[string]*descriptorMessage)
-	enumNames := make(map[string]struct{})
+	enumNames := make(map[string]*protoFile)
 
 	for _, file := range req.GetProtoFile() {
 		info := buildFileInfo(file)
@@ -162,11 +166,16 @@ type descriptorMessage struct {
 func buildFileInfo(file *descriptorpb.FileDescriptorProto) *protoFile {
 	pkg := file.GetPackage()
 	goPkg, goImport := parseGoPackageOption(file.GetOptions().GetGoPackage(), file.GetName(), pkg)
+	syntax := strings.ToLower(file.GetSyntax())
+	if syntax == "" {
+		syntax = "proto2"
+	}
 	return &protoFile{
 		ProtoPath:    file.GetName(),
 		Package:      pkg,
 		GoPackage:    goPkg,
 		GoImportPath: goImport,
+		Syntax:       syntax,
 	}
 }
 
@@ -214,17 +223,17 @@ func registerMessages(file *descriptorpb.FileDescriptorProto, info *protoFile, r
 	}
 }
 
-func registerEnums(file *descriptorpb.FileDescriptorProto, info *protoFile, enums map[string]struct{}) {
+func registerEnums(file *descriptorpb.FileDescriptorProto, info *protoFile, enums map[string]*protoFile) {
 	var walk func(pathParts []string, msg *descriptorpb.DescriptorProto)
 	for _, enum := range file.GetEnumType() {
 		full := "." + joinWithPkg(info.Package, enum.GetName())
-		enums[full] = struct{}{}
+		enums[full] = info
 	}
 	walk = func(pathParts []string, msg *descriptorpb.DescriptorProto) {
 		current := append(pathParts, msg.GetName())
 		for _, enum := range msg.GetEnumType() {
 			full := "." + joinWithPkg(info.Package, append(current, enum.GetName())...)
-			enums[full] = struct{}{}
+			enums[full] = info
 		}
 		for _, nested := range msg.GetNestedType() {
 			walk(current, nested)
@@ -262,6 +271,7 @@ func buildProtoField(field *descriptorpb.FieldDescriptorProto, meta *descriptorM
 		Repeated:   false,
 		Oneof:      "",
 		descriptor: field.GetType(),
+		Nullable:   true,
 	}
 
 	if field.OneofIndex != nil && meta.desc.GetOneofDecl() != nil {
@@ -271,8 +281,43 @@ func buildProtoField(field *descriptorpb.FieldDescriptorProto, meta *descriptorM
 		}
 	}
 
+	pf.Nullable = true
+	if data, err := proto.Marshal(field); err == nil {
+		legacy := new(gogodescriptor.FieldDescriptorProto)
+		if err := gogoProto.Unmarshal(data, legacy); err == nil {
+			pf.Nullable = gogoproto.IsNullable(legacy)
+			pf.CustomType = gogoproto.GetCustomType(legacy)
+		}
+	}
+
 	if field.GetLabel() == descriptorpb.FieldDescriptorProto_LABEL_REPEATED {
 		pf.Repeated = true
+	}
+
+	syntax := meta.file.Syntax
+	if syntax == "" {
+		syntax = "proto2"
+	}
+	if strings.ToLower(syntax) == "proto2" && !pf.Repeated && pf.Oneof == "" {
+		switch field.GetType() {
+		case descriptorpb.FieldDescriptorProto_TYPE_STRING,
+			descriptorpb.FieldDescriptorProto_TYPE_BOOL,
+			descriptorpb.FieldDescriptorProto_TYPE_DOUBLE,
+			descriptorpb.FieldDescriptorProto_TYPE_FLOAT,
+			descriptorpb.FieldDescriptorProto_TYPE_INT32,
+			descriptorpb.FieldDescriptorProto_TYPE_SINT32,
+			descriptorpb.FieldDescriptorProto_TYPE_SFIXED32,
+			descriptorpb.FieldDescriptorProto_TYPE_UINT32,
+			descriptorpb.FieldDescriptorProto_TYPE_FIXED32,
+			descriptorpb.FieldDescriptorProto_TYPE_INT64,
+			descriptorpb.FieldDescriptorProto_TYPE_SINT64,
+			descriptorpb.FieldDescriptorProto_TYPE_SFIXED64,
+			descriptorpb.FieldDescriptorProto_TYPE_UINT64,
+			descriptorpb.FieldDescriptorProto_TYPE_FIXED64,
+			descriptorpb.FieldDescriptorProto_TYPE_BYTES,
+			descriptorpb.FieldDescriptorProto_TYPE_ENUM:
+			pf.Proto2Optional = true
+		}
 	}
 
 	switch field.GetType() {
@@ -416,6 +461,7 @@ type protoFile struct {
 	Package      string
 	GoPackage    string
 	GoImportPath string
+	Syntax       string
 }
 
 type fieldKind int
@@ -429,15 +475,18 @@ const (
 )
 
 type protoField struct {
-	Number     int
-	Name       string
-	TypeName   string
-	FullType   string
-	Kind       fieldKind
-	Scalar     string
-	Repeated   bool
-	Oneof      string
-	descriptor descriptorpb.FieldDescriptorProto_Type
+	Number         int
+	Name           string
+	TypeName       string
+	FullType       string
+	Kind           fieldKind
+	Scalar         string
+	Repeated       bool
+	Oneof          string
+	descriptor     descriptorpb.FieldDescriptorProto_Type
+	Proto2Optional bool
+	Nullable       bool
+	CustomType     string
 }
 
 type protoMap struct {
@@ -514,27 +563,30 @@ type mapFieldInfo struct {
 	Value         protoField
 	ValueFullType string
 	ValueMessage  *messageSpec
+	ValueEnumFile *protoFile
 }
 
 type fieldSpec struct {
-	Name       string
-	CType      string
-	RustType   string
-	GoType     string
-	Comment    string
-	Slice      *sliceSpec
-	UsesString bool
-	UsesBytes  bool
-	Proto      protoField
-	FullType   string
-	Message    *messageSpec
-	Enum       bool
-	Map        *mapFieldInfo
+	Name           string
+	CType          string
+	RustType       string
+	GoType         string
+	Comment        string
+	Slice          *sliceSpec
+	UsesString     bool
+	UsesBytes      bool
+	Proto          protoField
+	FullType       string
+	Message        *messageSpec
+	Enum           bool
+	EnumFile       *protoFile
+	Map            *mapFieldInfo
+	Proto2Optional bool
 }
 
 type specBuilder struct {
 	messages map[string]*protoMessage
-	enums    map[string]struct{}
+	enums    map[string]*protoFile
 	files    map[string]*protoFile
 
 	slices     map[string]*sliceSpec
@@ -681,12 +733,13 @@ func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
 				fields = append(fields, fs)
 			} else {
 				fields = append(fields, fieldSpec{
-					Name:       fieldName,
-					CType:      "kvproto_string_view",
-					RustType:   "KvprotoStringView",
-					GoType:     "StringView",
-					UsesString: true,
-					Proto:      field,
+					Name:           fieldName,
+					CType:          "kvproto_string_view",
+					RustType:       "KvprotoStringView",
+					GoType:         "StringView",
+					UsesString:     true,
+					Proto:          field,
+					Proto2Optional: field.Proto2Optional,
 				})
 			}
 			continue
@@ -699,12 +752,13 @@ func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
 				fields = append(fields, fs)
 			} else {
 				fields = append(fields, fieldSpec{
-					Name:      fieldName,
-					CType:     "kvproto_bytes_view",
-					RustType:  "KvprotoBytesView",
-					GoType:    "BytesView",
-					UsesBytes: true,
-					Proto:     field,
+					Name:           fieldName,
+					CType:          "kvproto_bytes_view",
+					RustType:       "KvprotoBytesView",
+					GoType:         "BytesView",
+					UsesBytes:      true,
+					Proto:          field,
+					Proto2Optional: field.Proto2Optional,
 				})
 			}
 			continue
@@ -718,11 +772,12 @@ func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
 				fields = append(fields, fs)
 			} else {
 				fields = append(fields, fieldSpec{
-					Name:     fieldName,
-					CType:    scalar.c,
-					RustType: scalar.rust,
-					GoType:   scalar.goType,
-					Proto:    field,
+					Name:           fieldName,
+					CType:          scalar.c,
+					RustType:       scalar.rust,
+					GoType:         scalar.goType,
+					Proto:          field,
+					Proto2Optional: field.Proto2Optional,
 				})
 			}
 			continue
@@ -730,23 +785,26 @@ func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
 
 		fullType := b.resolveFullName(field.TypeName, msg)
 		field.FullType = fullType
-		if _, ok := b.enums[fullType]; ok {
+		if enumFile, ok := b.enums[fullType]; ok {
 			if field.Repeated {
 				slice := b.ensureSlice(makeSliceIdentifier("int32_t"), "int32_t", "i32", "int32")
 				fs := makeSliceField(fieldName, slice)
 				fs.Proto = field
 				fs.FullType = fullType
 				fs.Enum = true
+				fs.EnumFile = enumFile
 				fields = append(fields, fs)
 			} else {
 				fields = append(fields, fieldSpec{
-					Name:     fieldName,
-					CType:    "int32_t",
-					RustType: "i32",
-					GoType:   "int32",
-					Proto:    field,
-					FullType: fullType,
-					Enum:     true,
+					Name:           fieldName,
+					CType:          "int32_t",
+					RustType:       "i32",
+					GoType:         "int32",
+					Proto:          field,
+					FullType:       fullType,
+					Enum:           true,
+					EnumFile:       enumFile,
+					Proto2Optional: field.Proto2Optional,
 				})
 			}
 			continue
@@ -764,7 +822,7 @@ func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
 				goType = "*" + target.GoPackage + "." + goAlias
 			}
 			if field.Repeated {
-				slice := b.ensureSlice(makeSliceIdentifier(goType), ptrC, ptrRust, goType)
+				slice := b.ensureSlice(makeSliceIdentifier(ptrC), ptrC, ptrRust, goType)
 				fs := makeSliceField(fieldName, slice)
 				fs.Proto = field
 				fs.FullType = fullType
@@ -791,7 +849,7 @@ func (b *specBuilder) buildFields(msg *protoMessage) []fieldSpec {
 		}
 		goType := "*" + goExtPkg + "." + goAlias
 		if field.Repeated {
-			slice := b.ensureSlice(makeSliceIdentifier(goType), ptrC, ptrRust, goType)
+			slice := b.ensureSlice(makeSliceIdentifier(ptrC), ptrC, ptrRust, goType)
 			fs := makeSliceField(fieldName, slice)
 			fs.Proto = field
 			fs.FullType = fullType
@@ -827,7 +885,8 @@ func (b *specBuilder) buildMapField(msg *protoMessage, m *protoMap, fieldName st
 				{Number: 1, Name: "key", TypeName: m.KeyType},
 				{Number: 2, Name: "value", TypeName: m.Field.TypeName},
 			},
-			File: msg.File,
+			File:       msg.File,
+			IsMapEntry: true,
 		}
 		entryFields := b.buildFields(entryMsg)
 		entrySpec := &messageSpec{
@@ -864,6 +923,11 @@ func (b *specBuilder) buildMapField(msg *protoMessage, m *protoMap, fieldName st
 	if m.Field.Kind == fieldKindMessage || m.Field.Kind == fieldKindEnum {
 		mapInfo.ValueFullType = b.resolveFullName(m.Field.TypeName, msg)
 		mapInfo.Value.FullType = mapInfo.ValueFullType
+		if m.Field.Kind == fieldKindEnum {
+			if enumFile, ok := b.enums[mapInfo.ValueFullType]; ok {
+				mapInfo.ValueEnumFile = enumFile
+			}
+		}
 	}
 	fs.Map = mapInfo
 	return fs
@@ -1043,6 +1107,9 @@ func emitC(messages []*messageSpec, slices []*sliceSpec, needStringView, needByt
 			if field.Comment != "" {
 				fmt.Fprintf(&buf, "    /* %s */\n", field.Comment)
 			}
+			if field.Proto2Optional {
+				fmt.Fprintf(&buf, "    bool %s;\n", presenceFieldName(field.Name))
+			}
 			fmt.Fprintf(&buf, "    %s %s;\n", field.CType, field.Name)
 		}
 		buf.WriteString("};\n\n")
@@ -1071,6 +1138,9 @@ func emitRust(messages []*messageSpec, slices []*sliceSpec, needStringView, need
 		for _, field := range msg.Fields {
 			if field.Comment != "" {
 				fmt.Fprintf(&buf, "    // %s\n", field.Comment)
+			}
+			if field.Proto2Optional {
+				fmt.Fprintf(&buf, "    pub %s: bool,\n", rustFieldName(presenceFieldName(field.Name)))
 			}
 			fmt.Fprintf(&buf, "    pub %s: %s,\n", rustFieldName(field.Name), field.RustType)
 		}
@@ -1211,25 +1281,6 @@ func goConversionsPath(spec *goFileSpec) string {
 	return filepath.Join(dir, "conversions_gen.go")
 }
 
-func buildGoConversionsFile(spec *goFileSpec) []byte {
-	if spec.GoPackage != "pdpb" {
-		return nil
-	}
-	var memberSpec, getMembersSpec *messageSpec
-	for _, msg := range spec.Messages {
-		if msg.GoAlias == "Member" {
-			memberSpec = msg
-		}
-		if msg.GoAlias == "GetMembersResponse" {
-			getMembersSpec = msg
-		}
-	}
-	if memberSpec == nil && getMembersSpec == nil {
-		return nil
-	}
-	return buildGoPdpbConversions(spec, memberSpec, getMembersSpec)
-}
-
 func buildGoFile(spec *goFileSpec, headerInclude string) []byte {
 	var buf bytes.Buffer
 	buf.WriteString("// Code generated by protoc-gen-kvffi. DO NOT EDIT.\n\n")
@@ -1286,193 +1337,6 @@ func buildGoFile(spec *goFileSpec, headerInclude string) []byte {
 	return append(buf.Bytes(), '\n')
 }
 
-func buildGoPdpbConversions(spec *goFileSpec, memberSpec, getMembersSpec *messageSpec) []byte {
-	var buf bytes.Buffer
-	buf.WriteString("//go:build kvffi_gen\n")
-	buf.WriteString("// +build kvffi_gen\n\n")
-	buf.WriteString("package ")
-	buf.WriteString(spec.GoPackage)
-	buf.WriteString("\n\n")
-	buf.WriteString("/*\n")
-	buf.WriteString("#cgo CFLAGS: -I../../c\n")
-	buf.WriteString("#include \"kvproto_abi.h\"\n")
-	buf.WriteString("*/\n")
-	buf.WriteString("import \"C\"\n\n")
-	buf.WriteString("import (\n")
-	buf.WriteString("\t\"unsafe\"\n\n")
-	pbAlias := spec.GoPackage + "proto"
-	fmt.Fprintf(&buf, "\t%s \"%s\"\n", pbAlias, spec.PBImportPath)
-	buf.WriteString("\truntime \"github.com/pingcap/kvproto/ffi_out/go/runtime\"\n")
-	buf.WriteString(")\n\n")
-
-	if memberSpec != nil {
-		goName := memberSpec.GoAlias
-		buf.WriteString(buildGoMemberNewRepr(goName, pbAlias, memberSpec))
-		buf.WriteByte('\n')
-		buf.WriteString(buildGoMemberInto(goName, pbAlias, memberSpec))
-		buf.WriteByte('\n')
-		buf.WriteString(buildGoMemberFrom(goName, pbAlias, memberSpec))
-		buf.WriteByte('\n')
-	}
-
-	if getMembersSpec != nil {
-		goName := getMembersSpec.GoAlias
-		buf.WriteString(buildGoGetMembersResponseNewRepr(goName, pbAlias, getMembersSpec))
-		buf.WriteByte('\n')
-		buf.WriteString(buildGoGetMembersResponseInto(goName, pbAlias, getMembersSpec))
-		buf.WriteByte('\n')
-		buf.WriteString(buildGoGetMembersResponseFrom(goName, pbAlias, getMembersSpec))
-		buf.WriteByte('\n')
-	}
-
-	return buf.Bytes()
-}
-
-func buildGoMemberNewRepr(goName, pbAlias string, msg *messageSpec) string {
-	var buf bytes.Buffer
-	fmt.Fprintf(&buf, "func NewRepr%sGenerated(arena *runtime.Arena, src *%s.%s) *%s {\n", goName, pbAlias, goName, goName)
-	buf.WriteString("\tif arena == nil || src == nil {\n\t\treturn nil\n\t}\n")
-	fmt.Fprintf(&buf, "\tptr := (*%s)(arena.AllocZero(uintptr(C.sizeof_%s)))\n", goName, msg.CName)
-	fmt.Fprintf(&buf, "\tIntoRepr%sGenerated(arena, ptr, src)\n", goName)
-	buf.WriteString("\treturn ptr\n}\n")
-	return buf.String()
-}
-
-func buildGoMemberInto(goName, pbAlias string, msg *messageSpec) string {
-	var buf bytes.Buffer
-	fmt.Fprintf(&buf, "func IntoRepr%sGenerated(arena *runtime.Arena, dst *%s, src *%s.%s) {\n", goName, goName, pbAlias, goName)
-	buf.WriteString("\tif arena == nil || dst == nil || src == nil {\n\t\treturn\n\t}\n")
-	for _, field := range msg.Fields {
-		switch {
-		case field.UsesString && field.Slice == nil:
-			getter := fmt.Sprintf("src.%s()", goGetterName(field.Proto))
-			fmt.Fprintf(&buf, "\tif data, length := arena.AllocString(%s); length > 0 {\n", getter)
-			fmt.Fprintf(&buf, "\t\tdst.%s.data = (*C.char)(data)\n", field.Name)
-			fmt.Fprintf(&buf, "\t\tdst.%s.len = C.size_t(length)\n", field.Name)
-			buf.WriteString("\t}\n")
-		case field.UsesBytes && field.Slice == nil:
-			getter := fmt.Sprintf("src.%s()", goGetterName(field.Proto))
-			fmt.Fprintf(&buf, "\tif data, length := arena.AllocBytes(%s); length > 0 {\n", getter)
-			fmt.Fprintf(&buf, "\t\tdst.%s.data = (*C.uint8_t)(data)\n", field.Name)
-			fmt.Fprintf(&buf, "\t\tdst.%s.len = C.size_t(length)\n", field.Name)
-			buf.WriteString("\t}\n")
-		case field.Slice != nil && field.UsesString:
-			getter := fmt.Sprintf("src.%s()", goGetterName(field.Proto))
-			fmt.Fprintf(&buf, "\truntime.SetStringSlice(arena, unsafe.Pointer(&dst.%s), %s)\n", field.Name, getter)
-		case field.Proto.Kind == fieldKindScalar && field.Slice == nil:
-			getter := fmt.Sprintf("src.%s()", goGetterName(field.Proto))
-			fmt.Fprintf(&buf, "\tdst.%s = C.%s(%s)\n", field.Name, field.CType, getter)
-		}
-	}
-	buf.WriteString("}\n")
-	return buf.String()
-}
-
-func buildGoMemberFrom(goName, pbAlias string, msg *messageSpec) string {
-	var buf bytes.Buffer
-	fmt.Fprintf(&buf, "func FromRepr%sGenerated(src *%s) *%s.%s {\n", goName, goName, pbAlias, goName)
-	buf.WriteString("\tif src == nil {\n\t\treturn nil\n\t}\n")
-	fmt.Fprintf(&buf, "\tout := &%s.%s{}\n", pbAlias, goName)
-	for _, field := range msg.Fields {
-		switch {
-		case field.UsesString && field.Slice == nil:
-			fmt.Fprintf(&buf, "\tout.%s = runtime.StringFrom(unsafe.Pointer(src.%s.data), int(src.%s.len))\n", goExportedName(field.Proto.Name), field.Name, field.Name)
-		case field.UsesBytes && field.Slice == nil:
-			fmt.Fprintf(&buf, "\tout.%s = runtime.BytesFrom(unsafe.Pointer(src.%s.data), int(src.%s.len))\n", goExportedName(field.Proto.Name), field.Name, field.Name)
-		case field.Slice != nil && field.UsesString:
-			fmt.Fprintf(&buf, "\tout.%s = runtime.CopyStringSlice(unsafe.Pointer(&src.%s))\n", goExportedName(field.Proto.Name), field.Name)
-		case field.Proto.Kind == fieldKindScalar && field.Slice == nil:
-			fmt.Fprintf(&buf, "\tout.%s = %s(src.%s)\n", goExportedName(field.Proto.Name), goScalarGoType(field.Proto.TypeName), field.Name)
-		}
-	}
-	buf.WriteString("\treturn out\n}\n")
-	return buf.String()
-}
-
-func buildGoGetMembersResponseNewRepr(goName, pbAlias string, msg *messageSpec) string {
-	var buf bytes.Buffer
-	fmt.Fprintf(&buf, "func NewRepr%sGenerated(arena *runtime.Arena, src *%s.%s) *%s {\n", goName, pbAlias, goName, goName)
-	buf.WriteString("\tif arena == nil || src == nil {\n\t\treturn nil\n\t}\n")
-	fmt.Fprintf(&buf, "\tptr := (*%s)(arena.AllocZero(uintptr(C.sizeof_%s)))\n", goName, msg.CName)
-	fmt.Fprintf(&buf, "\tIntoRepr%sGenerated(arena, ptr, src)\n", goName)
-	buf.WriteString("\treturn ptr\n}\n")
-	return buf.String()
-}
-
-func buildGoGetMembersResponseInto(goName, pbAlias string, msg *messageSpec) string {
-	var buf bytes.Buffer
-	fmt.Fprintf(&buf, "func IntoRepr%sGenerated(arena *runtime.Arena, dst *%s, src *%s.%s) {\n", goName, goName, pbAlias, goName)
-	buf.WriteString("\tif arena == nil || dst == nil || src == nil {\n\t\treturn\n\t}\n")
-	buf.WriteString("\tdst.header = intoReprResponseHeader(arena, src.GetHeader())\n")
-	buf.WriteString("\tif members := src.GetMembers(); len(members) > 0 {\n")
-	buf.WriteString("\t\tptr := arena.AllocZero(uintptr(len(members)) * unsafe.Sizeof((*Member)(nil)))\n")
-	buf.WriteString("\t\tarray := unsafe.Slice((**Member)(ptr), len(members))\n")
-	buf.WriteString("\t\tfor i, member := range members {\n")
-	buf.WriteString("\t\t\tarray[i] = intoReprMember(arena, member)\n")
-	buf.WriteString("\t\t}\n")
-	buf.WriteString("\t\tdst.members.data = (**Member)(ptr)\n")
-	buf.WriteString("\t\tdst.members.len = C.size_t(len(members))\n")
-	buf.WriteString("\t\tdst.members.cap = C.size_t(len(members))\n")
-	buf.WriteString("\t}\n")
-	buf.WriteString("\tdst.leader = intoReprMember(arena, src.GetLeader())\n")
-	buf.WriteString("\tdst.etcd_leader = intoReprMember(arena, src.GetEtcdLeader())\n")
-	buf.WriteString("\tif allocators := src.GetTsoAllocatorLeaders(); len(allocators) > 0 {\n")
-	buf.WriteString("\t\tptr := arena.AllocZero(uintptr(len(allocators)) * unsafe.Sizeof((*GetMembersResponseTsoAllocatorLeadersEntry)(nil)))\n")
-	buf.WriteString("\t\tarray := unsafe.Slice((**GetMembersResponseTsoAllocatorLeadersEntry)(ptr), len(allocators))\n")
-	buf.WriteString("\t\tidx := 0\n")
-	buf.WriteString("\t\tfor key, value := range allocators {\n")
-	buf.WriteString("\t\t\tentry := (*GetMembersResponseTsoAllocatorLeadersEntry)(arena.AllocZero(uintptr(C.sizeof_pdpb_GetMembersResponse_TsoAllocatorLeadersEntry)))\n")
-	buf.WriteString("\t\t\tif data, length := arena.AllocString(key); length > 0 {\n")
-	buf.WriteString("\t\t\t\tentry.key.data = (*C.char)(data)\n")
-	buf.WriteString("\t\t\t\tentry.key.len = C.size_t(length)\n")
-	buf.WriteString("\t\t\t}\n")
-	buf.WriteString("\t\t\tentry.value = intoReprMember(arena, value)\n")
-	buf.WriteString("\t\t\tarray[idx] = entry\n")
-	buf.WriteString("\t\t\tidx++\n")
-	buf.WriteString("\t\t}\n")
-	buf.WriteString("\t\tdst.tso_allocator_leaders.data = (**GetMembersResponseTsoAllocatorLeadersEntry)(ptr)\n")
-	buf.WriteString("\t\tdst.tso_allocator_leaders.len = C.size_t(len(allocators))\n")
-	buf.WriteString("\t\tdst.tso_allocator_leaders.cap = C.size_t(len(allocators))\n")
-	buf.WriteString("\t}\n")
-	buf.WriteString("}\n")
-	return buf.String()
-}
-
-func buildGoGetMembersResponseFrom(goName, pbAlias string, msg *messageSpec) string {
-	var buf bytes.Buffer
-	fmt.Fprintf(&buf, "func FromRepr%sGenerated(src *%s) *%s.%s {\n", goName, goName, pbAlias, goName)
-	buf.WriteString("\tif src == nil {\n\t\treturn nil\n\t}\n")
-	fmt.Fprintf(&buf, "\tout := &%s.%s{}\n", pbAlias, goName)
-	buf.WriteString("\tif src.header != nil {\n")
-	buf.WriteString("\t\tout.Header = fromReprResponseHeader(src.header)\n")
-	buf.WriteString("\t}\n")
-	buf.WriteString("\tif src.members.data != nil && src.members.len > 0 {\n")
-	buf.WriteString("\t\tlength := int(src.members.len)\n")
-	buf.WriteString("\t\tptrs := unsafe.Slice((**Member)(unsafe.Pointer(src.members.data)), length)\n")
-	buf.WriteString("\t\tout.Members = make([]*pdpbproto.Member, 0, length)\n")
-	buf.WriteString("\t\tfor _, ptr := range ptrs {\n")
-	buf.WriteString("\t\t\tout.Members = append(out.Members, fromReprMember(ptr))\n")
-	buf.WriteString("\t\t}\n")
-	buf.WriteString("\t}\n")
-	buf.WriteString("\tout.Leader = fromReprMember(src.leader)\n")
-	buf.WriteString("\tout.EtcdLeader = fromReprMember(src.etcd_leader)\n")
-	buf.WriteString("\tif src.tso_allocator_leaders.data != nil && src.tso_allocator_leaders.len > 0 {\n")
-	buf.WriteString("\t\tlength := int(src.tso_allocator_leaders.len)\n")
-	buf.WriteString("\t\tptrs := unsafe.Slice((**GetMembersResponseTsoAllocatorLeadersEntry)(unsafe.Pointer(src.tso_allocator_leaders.data)), length)\n")
-	buf.WriteString("\t\tm := make(map[string]*pdpbproto.Member, length)\n")
-	buf.WriteString("\t\tfor _, entry := range ptrs {\n")
-	buf.WriteString("\t\t\tif entry == nil {\n")
-	buf.WriteString("\t\t\t\tcontinue\n")
-	buf.WriteString("\t\t\t}\n")
-	buf.WriteString("\t\t\tkey := runtime.StringFrom(unsafe.Pointer(entry.key.data), int(entry.key.len))\n")
-	buf.WriteString("\t\t\tm[key] = fromReprMember(entry.value)\n")
-	buf.WriteString("\t\t}\n")
-	buf.WriteString("\t\tout.TsoAllocatorLeaders = m\n")
-	buf.WriteString("\t}\n")
-	buf.WriteString("\treturn out\n}\n")
-	return buf.String()
-}
-
 func messageFullName(parts []string, pkg string) string {
 	all := make([]string, 0, len(parts)+1)
 	if pkg != "" {
@@ -1490,7 +1354,7 @@ func joinMessageAlias(parts []string) string {
 	for i, part := range parts {
 		alias[i] = toPascalCase(part)
 	}
-	return strings.Join(alias, "")
+	return strings.Join(alias, "_")
 }
 
 func joinWithPkg(pkg string, parts ...string) string {
@@ -1547,10 +1411,14 @@ func sanitizeFieldName(name string) string {
 	if clean == "" {
 		clean = "_"
 	}
-	if reservedCKeywords[clean] {
+	if reservedCKeywords[clean] || reservedGoKeywords[clean] {
 		clean = clean + "_field"
 	}
 	return clean
+}
+
+func presenceFieldName(name string) string {
+	return "has_" + name
 }
 
 func rustFieldName(name string) string {
@@ -1601,6 +1469,34 @@ var reservedCKeywords = map[string]bool{
 	"while":    true,
 }
 
+var reservedGoKeywords = map[string]bool{
+	"break":       true,
+	"case":        true,
+	"chan":        true,
+	"const":       true,
+	"continue":    true,
+	"default":     true,
+	"defer":       true,
+	"else":        true,
+	"fallthrough": true,
+	"for":         true,
+	"func":        true,
+	"go":          true,
+	"goto":        true,
+	"if":          true,
+	"import":      true,
+	"interface":   true,
+	"map":         true,
+	"package":     true,
+	"range":       true,
+	"return":      true,
+	"select":      true,
+	"struct":      true,
+	"switch":      true,
+	"type":        true,
+	"var":         true,
+}
+
 var rustKeywords = map[string]struct{}{
 	"as": {}, "break": {}, "const": {}, "continue": {}, "crate": {}, "else": {}, "enum": {}, "extern": {},
 	"false": {}, "fn": {}, "for": {}, "if": {}, "impl": {}, "in": {}, "let": {}, "loop": {}, "match": {},
@@ -1633,26 +1529,45 @@ func makeSliceIdentifier(typeRepr string) string {
 }
 
 func toPascalCase(id string) string {
-	parts := strings.Split(id, "_")
 	var buf strings.Builder
-	for _, part := range parts {
-		if part == "" {
-			continue
-		}
-		buf.WriteString(strings.ToUpper(part[:1]))
-		if len(part) > 1 {
-			buf.WriteString(part[1:])
+	upperNext := true
+	for _, r := range id {
+		switch {
+		case r == '_' || r == '-' || r == ' ':
+			upperNext = true
+		default:
+			if upperNext {
+				buf.WriteRune(unicode.ToUpper(r))
+			} else {
+				buf.WriteRune(r)
+			}
+			if unicode.IsDigit(r) {
+				upperNext = true
+			} else {
+				upperNext = false
+			}
 		}
 	}
 	return buf.String()
 }
 
 func goGetterName(field protoField) string {
-	return "Get" + goExportedName(field.Name)
+	name := goExportedName(field.Name)
+	if name == "Size_" {
+		return "Get" + name
+	}
+	if name == "Size" {
+		return "Get" + name + "_"
+	}
+	return "Get" + name
 }
 
 func goExportedName(name string) string {
-	return toPascalCase(name)
+	exported := toPascalCase(name)
+	if exported == "Size" {
+		return "Size_"
+	}
+	return exported
 }
 
 func goScalarGoType(name string) string {
@@ -1968,6 +1883,10 @@ func goPackageName(pkg, protoPath string) string {
 }
 
 func goImportPath(protoPath string) string {
+	switch protoPath {
+	case "google/protobuf/descriptor.proto", "include/google/protobuf/descriptor.proto":
+		return "github.com/gogo/protobuf/protoc-gen-gogo/descriptor"
+	}
 	base := filepath.Base(protoPath)
 	ext := filepath.Ext(base)
 	if ext != "" {

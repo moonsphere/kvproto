@@ -11,7 +11,7 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrKeySpace = C.kvproto_slice_ptrKeySpace
+type SliceGcpbKeySpacePtr = C.kvproto_slice_gcpb_KeySpace_ptr
 
 type Error = C.gcpb_Error
 type GetMinServiceSafePointRequest = C.gcpb_GetMinServiceSafePointRequest

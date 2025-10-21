@@ -11,10 +11,10 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrCommandRequest = C.kvproto_slice_ptrCommandRequest
-type SlicePtrCommandResponse = C.kvproto_slice_ptrCommandResponse
-type SlicePtrraftCmdpbRequest = C.kvproto_slice_ptrraft_cmdpb_Request
-type SlicePtrraftServerpbKeyValue = C.kvproto_slice_ptrraft_serverpb_KeyValue
+type SliceEnginepbCommandRequestPtr = C.kvproto_slice_enginepb_CommandRequest_ptr
+type SliceEnginepbCommandResponsePtr = C.kvproto_slice_enginepb_CommandResponse_ptr
+type SliceRaftCmdpbRequestPtr = C.kvproto_slice_raft_cmdpb_Request_ptr
+type SliceRaftServerpbKeyValuePtr = C.kvproto_slice_raft_serverpb_KeyValue_ptr
 
 type CommandRequest = C.enginepb_CommandRequest
 type CommandRequestBatch = C.enginepb_CommandRequestBatch

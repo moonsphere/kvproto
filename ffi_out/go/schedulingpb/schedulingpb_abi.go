@@ -13,9 +13,9 @@ type BytesView = C.kvproto_bytes_view
 
 type SliceKvprotoBytesView = C.kvproto_slice_kvproto_bytes_view
 type SliceKvprotoStringView = C.kvproto_slice_kvproto_string_view
-type SlicePtrmetapbPeer = C.kvproto_slice_ptrmetapb_Peer
-type SlicePtrpdpbPeerStats = C.kvproto_slice_ptrpdpb_PeerStats
-type SlicePtrpdpbSplitID = C.kvproto_slice_ptrpdpb_SplitID
+type SliceMetapbPeerPtr = C.kvproto_slice_metapb_Peer_ptr
+type SlicePdpbPeerStatsPtr = C.kvproto_slice_pdpb_PeerStats_ptr
+type SlicePdpbSplitIDPtr = C.kvproto_slice_pdpb_SplitID_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type AskBatchSplitRequest = C.schedulingpb_AskBatchSplitRequest

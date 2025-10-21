@@ -11,8 +11,8 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrEvent = C.kvproto_slice_ptrEvent
-type SlicePtrKeyValue = C.kvproto_slice_ptrKeyValue
+type SliceMetaStoragepbEventPtr = C.kvproto_slice_meta_storagepb_Event_ptr
+type SliceMetaStoragepbKeyValuePtr = C.kvproto_slice_meta_storagepb_KeyValue_ptr
 
 type DeleteRequest = C.meta_storagepb_DeleteRequest
 type storagepb_DeleteRequest = C.meta_storagepb_DeleteRequest

@@ -11,7 +11,7 @@ import "C"
 type StringView = C.kvproto_string_view
 
 type SliceKvprotoStringView = C.kvproto_slice_kvproto_string_view
-type SlicePtrKeyspaceGroupMember = C.kvproto_slice_ptrKeyspaceGroupMember
+type SliceTsopbKeyspaceGroupMemberPtr = C.kvproto_slice_tsopb_KeyspaceGroupMember_ptr
 
 type Error = C.tsopb_Error
 type FindGroupByKeyspaceIDRequest = C.tsopb_FindGroupByKeyspaceIDRequest

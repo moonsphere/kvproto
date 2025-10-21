@@ -12,8 +12,8 @@ type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
 type SliceKvprotoBytesView = C.kvproto_slice_kvproto_bytes_view
-type SlicePtrPeer = C.kvproto_slice_ptrPeer
-type SlicePtrStoreLabel = C.kvproto_slice_ptrStoreLabel
+type SliceMetapbPeerPtr = C.kvproto_slice_metapb_Peer_ptr
+type SliceMetapbStoreLabelPtr = C.kvproto_slice_metapb_StoreLabel_ptr
 type SliceUint64T = C.kvproto_slice_uint64_t
 
 type BucketStats = C.metapb_BucketStats

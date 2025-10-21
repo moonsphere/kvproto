@@ -11,10 +11,10 @@ import "C"
 type StringView = C.kvproto_string_view
 type BytesView = C.kvproto_bytes_view
 
-type SlicePtrFlushEvent = C.kvproto_slice_ptrFlushEvent
-type SlicePtrFlushResult = C.kvproto_slice_ptrFlushResult
-type SlicePtrRegionCheckpoint = C.kvproto_slice_ptrRegionCheckpoint
-type SlicePtrRegionIdentity = C.kvproto_slice_ptrRegionIdentity
+type SliceLogbackupFlushEventPtr = C.kvproto_slice_logbackup_FlushEvent_ptr
+type SliceLogbackupFlushResultPtr = C.kvproto_slice_logbackup_FlushResult_ptr
+type SliceLogbackupRegionCheckpointPtr = C.kvproto_slice_logbackup_RegionCheckpoint_ptr
+type SliceLogbackupRegionIdentityPtr = C.kvproto_slice_logbackup_RegionIdentity_ptr
 
 type FlushEvent = C.logbackup_FlushEvent
 type FlushNowRequest = C.logbackup_FlushNowRequest

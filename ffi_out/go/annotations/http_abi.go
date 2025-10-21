@@ -10,7 +10,7 @@ import "C"
 
 type StringView = C.kvproto_string_view
 
-type SlicePtrHttpRule = C.kvproto_slice_ptrHttpRule
+type SliceGoogleApiHttpRulePtr = C.kvproto_slice_google_api_HttpRule_ptr
 
 type CustomHttpPattern = C.google_api_CustomHttpPattern
 type api_CustomHttpPattern = C.google_api_CustomHttpPattern
